@@ -1,15 +1,58 @@
-import type { ReactNode } from 'react'
-import { ratioValue } from './data'
+import { useState, type ReactNode } from 'react'
+import { ratioValue, type SportMoment } from './data'
+import { go, type Tab } from './router'
+import { THEME } from './theme'
 
-export function AppHeader({ where, trailing }: { where: string; trailing?: ReactNode }) {
+export function AppHeader({ where, onBack, trailing }: { where: string; onBack?: () => void; trailing?: ReactNode }) {
   return (
     <header className="app-header">
-      <div>
-        <h1 className="wordmark">MOMENTS</h1>
-        <div className="app-header__where">{where}</div>
+      <div className="app-header__lead">
+        {onBack && (
+          <button type="button" className="round-btn round-btn--sm" onClick={onBack} aria-label="Back">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+          </button>
+        )}
+        <div>
+          <h1 className="wordmark">MOMENTS</h1>
+          <div className="app-header__where">{where}</div>
+        </div>
       </div>
-      {trailing}
+      {trailing ?? <ThemeToggle />}
     </header>
+  )
+}
+
+function isDark() {
+  const t = document.documentElement.dataset.theme
+  return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+function ThemeToggle() {
+  const [dark, setDark] = useState(isDark)
+  const toggle = () => {
+    const next = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    try {
+      localStorage.setItem(THEME, next)
+    } catch {
+      // Private mode: the choice lasts until the page closes.
+    }
+    setDark(!dark)
+  }
+  return (
+    <button
+      type="button"
+      className="round-btn round-btn--sm theme-btn"
+      onClick={toggle}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+    >
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" />
+      </svg>
+    </button>
   )
 }
 
@@ -28,6 +71,29 @@ export function FilmFrame({ aspect }: { aspect: string }) {
   )
 }
 
+/** The sport counterpart of the film frame: a stadium board, letters flipping in. */
+export function Scoreboard({ board }: { board: SportMoment['event']['board'] }) {
+  return (
+    <div className="frame">
+      <div className="board" role="img" aria-label={`${board.top}: ${board.score}. ${board.bottom}`}>
+        <span className="board__top" aria-hidden="true">
+          {board.top}
+        </span>
+        <span className="board__score" aria-hidden="true">
+          {[...board.score].map((c, i) => (
+            <span key={i} className="board__cell" style={{ animationDelay: `${200 + i * 70}ms` }}>
+              {c === ' ' ? ' ' : c}
+            </span>
+          ))}
+        </span>
+        <span className="board__bottom" aria-hidden="true">
+          {board.bottom}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 export function Fields({ rows }: { rows: { label: string; value: string; title?: boolean }[] }) {
   return (
     <dl className="fields">
@@ -41,28 +107,29 @@ export function Fields({ rows }: { rows: { label: string; value: string; title?:
   )
 }
 
-export type Tab = 'today' | 'saved'
+const TABS: { tab: Tab; label: string }[] = [
+  { tab: 'today', label: 'Today' },
+  { tab: 'map', label: 'Map' },
+  { tab: 'passport', label: 'Passport' },
+]
 
-export function TabBar({ active, savedCount = 0 }: { active: Tab; savedCount?: number }) {
+export function TabBar({ active, stamps = 0 }: { active: Tab; stamps?: number }) {
   return (
     <nav className="tabbar" aria-label="Main">
-      <button type="button" className="tab" aria-current={active === 'today' ? 'page' : undefined}>
-        <span className="tab__dot" aria-hidden="true" />
-        Today
-      </button>
-      {/* Saved is built in the next milestone. */}
-      <button
-        type="button"
-        className="tab"
-        aria-current={active === 'saved' ? 'page' : undefined}
-        disabled
-        title="Saved comes next"
-      >
-        <span className="tab__dot" aria-hidden="true">
-          {savedCount > 0 ? savedCount : null}
-        </span>
-        Saved
-      </button>
+      {TABS.map(({ tab, label }) => (
+        <button
+          key={tab}
+          type="button"
+          className="tab"
+          aria-current={active === tab ? 'page' : undefined}
+          onClick={() => go(`/${tab}`)}
+        >
+          <span className={`tab__dot tab__dot--${tab}`} aria-hidden="true">
+            {tab === 'passport' && stamps > 0 ? stamps : null}
+          </span>
+          {label}
+        </button>
+      ))}
     </nav>
   )
 }

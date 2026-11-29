@@ -23,29 +23,29 @@ type Step = {
 const steps: Step[] = [
   {
     eyebrow: 'One a day',
-    title: <>One film.<br />One city.<br />One year.</>,
-    body: 'Every day Moments opens one film at the place and time it happens. Everyone gets the same one, the same day.',
+    title: <>One moment.<br />One place.<br />One year.</>,
+    body: 'Each day, Moments shows one film or sports moment and the place and year it happened. Everyone sees the same moment on the same day.',
     visual: <DayCounter />,
     cta: 'Next',
   },
   {
-    eyebrow: 'Every film has a place',
+    eyebrow: 'Every moment has a place',
     title: <>Find where<br />it happens.</>,
-    body: 'Each moment is pinned to its real city, its streets and its shoreline, down to the coordinates.',
+    body: 'Each moment is shown on a map of the city where it happened, along with its coordinates.',
     visual: <CityMap momentId={MAP_DEMO} label="Hong Kong, 1962" />,
     cta: 'Next',
   },
   {
     eyebrow: 'See it as it was shot',
     title: <>The shape<br />of the frame.</>,
-    body: 'Every film keeps its real aspect ratio, from Academy to Ultra Panavision. How it was shot comes with it.',
+    body: 'Each film is shown in its original aspect ratio, from Academy to Ultra Panavision.',
     visual: <RatioMorph />,
     cta: 'Next',
   },
   {
-    eyebrow: 'Yours alone',
+    eyebrow: 'Privacy',
     title: <>Nothing to<br />sign up for.</>,
-    body: 'No account. No tracking. The trips you save stay on this phone and nowhere else.',
+    body: 'You don’t need an account, and nothing is tracked. Your passport is saved on this phone only.',
     visual: <Ticket />,
     cta: 'Take me there',
   },
@@ -62,7 +62,7 @@ export function Welcome({ onDone, start = -1 }: { onDone: () => void; start?: nu
         <WorldDrift />
         <div className="welcome__center">
           <h1 className="welcome__wordmark">MOMENTS</h1>
-          <p className="welcome__tagline">Take a trip through cinema, one moment at a time.</p>
+          <p className="welcome__tagline">Take a trip through cinema and sport, one moment at a time.</p>
         </div>
         <div className="welcome__foot">
           <button type="button" className="pill welcome__begin" onClick={next}>

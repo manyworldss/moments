@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Fields, FilmFrame, TabBar } from '../components'
-import { momentIndex, schedule } from '../data'
-import { TodayScreen } from '../Today'
+import { dayPick, schedule } from '../data'
+import { MomentScreen } from '../Moment'
 
 type Mode = 'system' | 'light' | 'dark'
 const MODE_KEY = 'moments.design.theme'
@@ -50,7 +50,7 @@ export function Design() {
   const [mode, setMode] = useState<Mode>(readMode)
   const [offset, setOffset] = useState(0)
   const [today] = useState(() => new Date())
-  const moment = schedule[momentIndex(today, offset)]
+  const moment = dayPick(schedule, today, offset)
 
   useEffect(() => {
     const root = document.documentElement
@@ -90,7 +90,7 @@ export function Design() {
         <div className="ds-pair">
           {(['light', 'dark'] as const).map((t) => (
             <div key={t} data-theme={t} className="ds-phone dots">
-              <TodayScreen moment={moment} isToday={offset === 0} onAnother={() => setOffset((o) => o + 1)} date={today} />
+              <MomentScreen moment={moment} tab="today" eyebrow={offset === 0 ? "Today's moment" : 'Another moment'} onAnother={() => setOffset((o) => o + 1)} />
             </div>
           ))}
         </div>
@@ -156,7 +156,7 @@ export function Design() {
             ]}
           />
           <div className="ds-tabbar">
-            <TabBar active="today" savedCount={2} />
+            <TabBar active="today" stamps={2} />
           </div>
         </div>
       </Section>

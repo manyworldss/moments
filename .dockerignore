@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+web/scripts/.osm-cache
+.git
+.env
+.env.*
+**/.DS_Store

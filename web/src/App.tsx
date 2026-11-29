@@ -1,24 +1,25 @@
 import { useCallback, useState } from 'react'
-import { momentIndex, schedule } from './data'
-import { TodayScreen } from './Today'
+import { dayPick, getMoment, kindLabel, listOf, schedule, type Kind } from './data'
+import { Explore } from './Explore'
+import { MomentScreen } from './Moment'
+import { Passport } from './Passport'
+import { back, useRoute, type Tab } from './router'
+import { TodayHub } from './Today'
 import { Countdown, Welcome } from './Welcome'
 
 const WELCOMED = 'moments.welcomed'
 
-/** `?moment=<id>` opens on that moment instead of today's, for previewing. */
-function initialOffset(today: Date): number {
+// `?moment=<id>` (older preview links) opens that moment.
+{
   const id = new URLSearchParams(window.location.search).get('moment')
-  const target = schedule.findIndex((m) => m.id === id)
-  if (target < 0) return 0
-  const n = schedule.length
-  return (((target - momentIndex(today)) % n) + n) % n
+  if (id && !window.location.hash) window.location.replace(`#/today/m/${id}`)
 }
 
-/** First visit (or `?welcome`) starts with the welcome; `?moment=` previews skip it. Stored on this device only. */
+/** First visit (or `?welcome`) starts with the welcome; links to a moment skip it. Stored on this device only. */
 function firstPhase(): 'welcome' | 'app' {
   const q = new URLSearchParams(window.location.search)
   if (q.has('welcome')) return 'welcome'
-  if (q.has('moment')) return 'app'
+  if (q.has('moment') || window.location.hash.length > 2) return 'app'
   try {
     return localStorage.getItem(WELCOMED) ? 'app' : 'welcome'
   } catch {
@@ -32,11 +33,13 @@ function welcomeStart(): number {
   return Number.isInteger(v) && v > 0 ? v - 1 : -1
 }
 
+const fromLabel: Record<Tab, string> = { today: "Today's moment", map: 'From the map', passport: 'Stamped' }
+
 export default function App() {
   const [today] = useState(() => new Date())
-  const [offset, setOffset] = useState(() => initialOffset(today))
   const [phase, setPhase] = useState<'welcome' | 'countdown' | 'app'>(firstPhase)
-  const moment = schedule[momentIndex(today, offset)]
+  const [steps, setSteps] = useState<Record<Kind, number>>({ film: 0, sport: 0 })
+  const route = useRoute()
 
   const finishWelcome = useCallback(() => {
     try {
@@ -49,16 +52,46 @@ export default function App() {
   }, [])
   const finishCountdown = useCallback(() => setPhase('app'), [])
 
+  if (phase === 'welcome') {
+    return (
+      <div className="shell dots">
+        <Welcome onDone={finishWelcome} start={welcomeStart()} />
+      </div>
+    )
+  }
+
+  const [first, a, b] = route
+  const tab: Tab = first === 'map' || first === 'passport' ? first : 'today'
+  let screen
+
+  if (a === 'm' && b && getMoment(b)) {
+    const m = getMoment(b)!
+    const eyebrow = tab === 'today' && m.id === dayPick(schedule, today).id ? fromLabel.today : tab === 'today' ? kindLabel[m.kind] : fromLabel[tab]
+    screen = <MomentScreen moment={m} tab={tab} eyebrow={eyebrow} onBack={() => back(`/${tab}`)} />
+  } else if (tab === 'today' && (a === 'film' || a === 'sport')) {
+    const kind = a
+    const m = dayPick(listOf(kind), today, steps[kind])
+    screen = (
+      <MomentScreen
+        moment={m}
+        tab="today"
+        eyebrow={steps[kind] === 0 ? `Today's ${kind}` : `Another ${kind}`}
+        onBack={() => back('/today')}
+        onAnother={() => setSteps((s) => ({ ...s, [kind]: s[kind] + 1 }))}
+      />
+    )
+  } else if (tab === 'map') {
+    screen = <Explore key={a ?? ''} focus={a && getMoment(a) ? a : undefined} />
+  } else if (tab === 'passport') {
+    screen = <Passport />
+  } else {
+    screen = <TodayHub today={today} />
+  }
+
   return (
     <div className="shell dots">
-      {phase === 'welcome' ? (
-        <Welcome onDone={finishWelcome} start={welcomeStart()} />
-      ) : (
-        <>
-          {phase === 'countdown' && <Countdown onDone={finishCountdown} />}
-          <TodayScreen moment={moment} isToday={offset === 0} onAnother={() => setOffset((o) => o + 1)} date={today} />
-        </>
-      )}
+      {phase === 'countdown' && <Countdown onDone={finishCountdown} />}
+      {screen}
     </div>
   )
 }

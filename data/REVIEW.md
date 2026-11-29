@@ -5,6 +5,8 @@ Delete items as they're resolved.
 
 ## Needs a decision
 
+- [ ] **Sports moments are drafts** (`data/sports.json`, `"draft": true`): Jesse Owens (Berlin 1936), the Rumble in the Jungle (Kinshasa 1974), Andrés Escobar (Medellín 1994). Written to try the design, so check the facts and edit as needed. The app labels them Draft. Kinshasa and Medellín coordinates are city centres, not the stadium or the place he was killed.
+
 - [ ] **The Harder They Fall**: `location_thesis` is empty and `year_set` is `null` (the film never gives a year). The primary city is set to Redwood, one of the film's two invented towns (the other is Maysville). Coordinates point at Santa Fe, where it was shot. Confirm or change.
 - [ ] **Sinners**: `cultural_moment` calls it Coogler's follow-up to Creed III. He produced Creed III but didn't direct it; the last film he directed before Sinners was Black Panther: Wakanda Forever (2022).
 - [ ] **Sinners**: `historical_context` says "colored groups". Worth rewording before this is public.

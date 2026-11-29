@@ -1,0 +1,128 @@
+[
+  {
+    "id": "jesse-owens-berlin-1936",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Berlin",
+      "country": "Germany",
+      "region": "Olympiastadion",
+      "coordinates": [
+        52.5146,
+        13.2394
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1936,
+    "date": "1936-08-03",
+    "location_thesis": "The Nazi government used the 1936 Berlin Olympics to promote its ideas about race. Jesse Owens, a Black American athlete, won four gold medals at the Games. When he returned to the United States, he still faced segregation.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Jesse Owens",
+      "sport": "Athletics",
+      "competition": "Summer Olympics",
+      "venue": "Olympiastadion",
+      "people": [
+        "Jesse Owens",
+        "Luz Long"
+      ],
+      "board": {
+        "top": "Berlin 1936",
+        "score": "4 Gold",
+        "bottom": "100 m / Long jump / 200 m / 4×100 m"
+      }
+    },
+    "facts": {
+      "historical_context": "Germany in 1936, three years after the Nazis came to power. The government used the Olympics as propaganda.",
+      "cultural_moment": "Owens won the 100 m, long jump, 200 m, and 4×100 m relay. Luz Long, the German long jumper who competed against him, congratulated him after the event.",
+      "why_it_matters": "The Games were meant to promote the Nazi government’s ideas about race. Owens’s results are still one of the best-known challenges to them."
+    }
+  },
+  {
+    "id": "rumble-in-the-jungle-kinshasa-1974",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Kinshasa",
+      "country": "Zaire",
+      "region": "Stade du 20 Mai",
+      "coordinates": [
+        -4.325,
+        15.322
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1974,
+    "date": "1974-10-30",
+    "location_thesis": "Muhammad Ali was stripped of his heavyweight title in 1967 after refusing to be drafted during the Vietnam War. In 1974, he fought George Foreman in Kinshasa, Zaire, and won the title back. The crowd supported Ali throughout the fight.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "The Rumble in the Jungle",
+      "sport": "Boxing",
+      "competition": "World heavyweight title",
+      "venue": "Stade du 20 Mai",
+      "people": [
+        "Muhammad Ali",
+        "George Foreman"
+      ],
+      "board": {
+        "top": "Ali vs Foreman",
+        "score": "KO 8",
+        "bottom": "Ali wins the heavyweight title"
+      }
+    },
+    "facts": {
+      "historical_context": "Zaire in 1974, under Mobutu Sese Seko. The government helped fund the fight to raise the country’s international profile.",
+      "cultural_moment": "Ali spent several rounds leaning on the ropes while Foreman threw punches, a strategy he called the rope-a-dope. He knocked Foreman down in the eighth round.",
+      "why_it_matters": "The fight is remembered for Ali’s return as champion and for taking place in Africa, where the crowd strongly supported him."
+    }
+  },
+  {
+    "id": "andres-escobar-medellin-1994",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Medellín",
+      "country": "Colombia",
+      "coordinates": [
+        6.2442,
+        -75.5812
+      ]
+    },
+    "additional_locations": [
+      {
+        "city": "Pasadena",
+        "country": "USA",
+        "region": "Rose Bowl",
+        "coordinates": [
+          34.1613,
+          -118.1676
+        ],
+        "role": "Where the own goal was scored"
+      }
+    ],
+    "year_set": 1994,
+    "date": "1994-07-02",
+    "location_thesis": "Colombia arrived at the 1994 World Cup with a team many people expected to do well. Defender Andrés Escobar scored an own goal against the USA, and Colombia was eliminated in the group stage. Ten days after the match, he was shot and killed in Medellín.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Andrés Escobar",
+      "sport": "Football",
+      "competition": "World Cup",
+      "venue": "Rose Bowl, Pasadena",
+      "people": [
+        "Andrés Escobar"
+      ],
+      "board": {
+        "top": "USA vs Colombia",
+        "score": "2–1",
+        "bottom": "22 June 1994 / Own goal: A. Escobar"
+      }
+    },
+    "facts": {
+      "historical_context": "Colombia in 1994, several months after Pablo Escobar’s death. Drug money was still connected to the country’s football.",
+      "cultural_moment": "Escobar was killed outside a bar in Medellín on 2 July 1994.",
+      "why_it_matters": "His death raised questions about the influence of violence and drug money on Colombian football. The 2010 documentary The Two Escobars covers his story alongside Pablo Escobar’s."
+    }
+  }
+]

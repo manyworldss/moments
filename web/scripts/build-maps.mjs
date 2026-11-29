@@ -34,6 +34,9 @@ const MAPS = {
   'a-clockwork-orange-london-1971': { span: [8, 5.6], lite: true },
   'kill-bill-vol-1-tokyo-2003': { span: [8, 5.6] },
   'beasts-of-no-nation-west-africa-2015': { span: [30, 21] },
+  'jesse-owens-berlin-1936': { center: [52.512, 13.27], span: [8, 5.6], lite: true },
+  'rumble-in-the-jungle-kinshasa-1974': { span: [9, 6.3], lite: true },
+  'andres-escobar-medellin-1994': { span: [8, 5.6], lite: true },
 }
 
 const W = 600 // viewBox width; height follows the span's aspect
@@ -347,6 +350,9 @@ async function build(id, moments) {
   console.log(`  wrote src/maps/${id}.json (${(text.length / 1024).toFixed(0)} KB)`)
 }
 
-const moments = JSON.parse(await readFile(join(root, 'data', 'moments.json'), 'utf8'))
+const moments = [
+  ...JSON.parse(await readFile(join(root, 'data', 'moments.json'), 'utf8')),
+  ...JSON.parse(await readFile(join(root, 'data', 'sports.json'), 'utf8')),
+]
 const only = process.argv[2]
 for (const id of only ? [only] : Object.keys(MAPS)) await build(id, moments)
