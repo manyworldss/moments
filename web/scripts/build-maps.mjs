@@ -37,6 +37,13 @@ const MAPS = {
   'jesse-owens-berlin-1936': { center: [52.512, 13.27], span: [8, 5.6], lite: true },
   'rumble-in-the-jungle-kinshasa-1974': { span: [9, 6.3], lite: true },
   'andres-escobar-medellin-1994': { span: [8, 5.6], lite: true },
+  'drogba-plea-abidjan-2005': { span: [9, 6.3], lite: true },
+  'etoo-zaragoza-2006': { span: [6, 4.2], lite: true },
+  'istanbul-final-istanbul-2005': { span: [8, 5.6], lite: true },
+  'beckham-red-card-saint-etienne-1998': { span: [6, 4.2] },
+  'brazil-germany-belo-horizonte-2014': { span: [8, 5.6], lite: true },
+  'messi-world-cup-lusail-2022': { span: [8, 5.6] },
+  'dani-alves-banana-villarreal-2014': { span: [4, 2.8] },
 }
 
 const W = 600 // viewBox width; height follows the span's aspect

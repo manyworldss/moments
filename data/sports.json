@@ -124,5 +124,286 @@
       "cultural_moment": "Escobar was killed outside a bar in Medellín on 2 July 1994.",
       "why_it_matters": "His death raised questions about the influence of violence and drug money on Colombian football. The 2010 documentary The Two Escobars covers his story alongside Pablo Escobar’s."
     }
+  },
+  {
+    "id": "drogba-plea-abidjan-2005",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Abidjan",
+      "country": "Côte d’Ivoire",
+      "coordinates": [
+        5.3237,
+        -4.0179
+      ]
+    },
+    "additional_locations": [
+      {
+        "city": "Omdurman",
+        "country": "Sudan",
+        "coordinates": [
+          15.6445,
+          32.4777
+        ],
+        "role": "Where the match was played (check)"
+      }
+    ],
+    "year_set": 2005,
+    "date": "2005-10-08",
+    "location_thesis": "Côte d’Ivoire was divided by a civil war when its national team qualified for its first World Cup. In the dressing room after the match, Didier Drogba and his teammates knelt in front of a television camera and asked both sides to put down their weapons. The appeal was broadcast across the country.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Didier Drogba’s plea",
+      "sport": "Football",
+      "competition": "World Cup qualifying",
+      "venue": "Played in Sudan",
+      "people": [
+        "Didier Drogba"
+      ],
+      "board": {
+        "top": "Sudan vs Côte d’Ivoire",
+        "score": "1–3",
+        "bottom": "8 Oct 2005 / Côte d’Ivoire qualify"
+      }
+    },
+    "facts": {
+      "historical_context": "Côte d’Ivoire in 2005, three years into a civil war that split the country between the government in the south and rebel forces in the north.",
+      "cultural_moment": "Côte d’Ivoire beat Sudan away from home, and Cameroon’s draw with Egypt meant they qualified for the 2006 World Cup. The squad recorded the appeal straight after.",
+      "why_it_matters": "A footballer used a sporting moment to speak directly to a country at war. The appeal is often credited with adding pressure for peace talks, though the war did not end that night."
+    }
+  },
+  {
+    "id": "etoo-zaragoza-2006",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Zaragoza",
+      "country": "Spain",
+      "region": "La Romareda",
+      "coordinates": [
+        41.6366,
+        -0.9019
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2006,
+    "date": "2006-02-25",
+    "location_thesis": "Samuel Eto’o was racially abused by home fans during Barcelona’s match at Real Zaragoza. He tried to walk off the pitch. His teammates, his coach and the referee persuaded him to stay, and he finished the match. It forced Spanish football to talk about racism in its stadiums.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Samuel Eto’o",
+      "sport": "Football",
+      "competition": "La Liga",
+      "venue": "La Romareda",
+      "people": [
+        "Samuel Eto’o",
+        "Frank Rijkaard"
+      ],
+      "board": {
+        "top": "Zaragoza vs Barcelona",
+        "score": "0–2",
+        "bottom": "25 Feb 2006 / Eto’o tries to walk off"
+      }
+    },
+    "facts": {
+      "historical_context": "Spain in the mid-2000s, when monkey chants aimed at Black players were common in stadiums and penalties for clubs were small.",
+      "cultural_moment": "Eto’o walked towards the touchline after hearing the chants and had to be talked into staying on.",
+      "why_it_matters": "It was one of the first times a top player in Spain publicly refused to accept the abuse, and it became a reference point in later debates about racism in European football."
+    }
+  },
+  {
+    "id": "istanbul-final-istanbul-2005",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Istanbul",
+      "country": "Türkiye",
+      "region": "Atatürk Olympic Stadium",
+      "coordinates": [
+        41.0744,
+        28.7653
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2005,
+    "date": "2005-05-25",
+    "location_thesis": "Liverpool were 3–0 down to AC Milan at half time in the Champions League final. Steven Gerrard scored the first goal of the comeback, Liverpool scored three times in six minutes, and they won the final on penalties.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "The Miracle of Istanbul",
+      "sport": "Football",
+      "competition": "Champions League final",
+      "venue": "Atatürk Olympic Stadium",
+      "people": [
+        "Steven Gerrard",
+        "Jerzy Dudek"
+      ],
+      "board": {
+        "top": "AC Milan vs Liverpool",
+        "score": "3–3",
+        "bottom": "Liverpool win 3–2 on penalties"
+      }
+    },
+    "facts": {
+      "historical_context": "Liverpool had not won the European Cup since 1984 and were not favourites against an experienced Milan side.",
+      "cultural_moment": "Gerrard scored with a header early in the second half. Vladimír Šmicer and Xabi Alonso scored soon after, and Dudek saved two penalties in the shoot-out.",
+      "why_it_matters": "It is one of the best-known comebacks in football and remains a large part of how Liverpool supporters talk about their club."
+    }
+  },
+  {
+    "id": "beckham-red-card-saint-etienne-1998",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Saint-Étienne",
+      "country": "France",
+      "region": "Stade Geoffroy-Guichard",
+      "coordinates": [
+        45.4608,
+        4.3903
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1998,
+    "date": "1998-06-30",
+    "location_thesis": "David Beckham was sent off against Argentina at the 1998 World Cup for kicking out at Diego Simeone. England went out on penalties. Back home, newspapers and fans blamed him for the defeat, and an effigy of him was hung outside a London pub.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "David Beckham’s red card",
+      "sport": "Football",
+      "competition": "World Cup",
+      "venue": "Stade Geoffroy-Guichard",
+      "people": [
+        "David Beckham",
+        "Diego Simeone"
+      ],
+      "board": {
+        "top": "England vs Argentina",
+        "score": "2–2",
+        "bottom": "Argentina win 4–3 on penalties"
+      }
+    },
+    "facts": {
+      "historical_context": "England and Argentina had a long football rivalry, made sharper by the Falklands War and Maradona’s 1986 goals.",
+      "cultural_moment": "The Daily Mirror’s front page the next day read “10 heroic lions, one stupid boy.”",
+      "why_it_matters": "The reaction showed how much power the British tabloids had over how a player was seen. Beckham’s later free kick against Greece in 2001 is often described as the end of that story."
+    }
+  },
+  {
+    "id": "brazil-germany-belo-horizonte-2014",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Belo Horizonte",
+      "country": "Brazil",
+      "region": "Mineirão",
+      "coordinates": [
+        -19.8658,
+        -43.9711
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2014,
+    "date": "2014-07-08",
+    "location_thesis": "Brazil hosted the 2014 World Cup after a year of protests about its cost. Without Neymar, injured in the quarter-final, and their suspended captain Thiago Silva, Brazil lost the semi-final 7–1 to Germany at home. Germany scored four goals in six minutes in the first half.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "The 7–1",
+      "sport": "Football",
+      "competition": "World Cup semi-final",
+      "venue": "Mineirão",
+      "people": [
+        "Neymar",
+        "Thiago Silva"
+      ],
+      "board": {
+        "top": "Brazil vs Germany",
+        "score": "1–7",
+        "bottom": "8 July 2014 / Semi-final"
+      }
+    },
+    "facts": {
+      "historical_context": "Brazil in 2014, a year after large street protests about public spending on the World Cup while health and education were underfunded.",
+      "cultural_moment": "Neymar fractured a vertebra against Colombia four days earlier. The defeat is Brazil’s heaviest at a World Cup.",
+      "why_it_matters": "Brazilians compare it to the Maracanazo, the 1950 home final loss to Uruguay. It changed how the country saw its national team."
+    }
+  },
+  {
+    "id": "messi-world-cup-lusail-2022",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Lusail",
+      "country": "Qatar",
+      "region": "Lusail Stadium",
+      "coordinates": [
+        25.4207,
+        51.4903
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2022,
+    "date": "2022-12-18",
+    "location_thesis": "Lionel Messi won the World Cup with Argentina at his fifth attempt. He scored twice in a 3–3 final against France and Argentina won on penalties. The tournament itself was criticised for Qatar’s treatment of the migrant workers who built its stadiums.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Messi’s World Cup",
+      "sport": "Football",
+      "competition": "World Cup final",
+      "venue": "Lusail Stadium",
+      "people": [
+        "Lionel Messi",
+        "Kylian Mbappé"
+      ],
+      "board": {
+        "top": "Argentina vs France",
+        "score": "3–3",
+        "bottom": "Argentina win 4–2 on penalties"
+      }
+    },
+    "facts": {
+      "historical_context": "Qatar in 2022, the first World Cup held in the Middle East, with human rights groups reporting on deaths and working conditions among migrant workers.",
+      "cultural_moment": "Kylian Mbappé scored a hat-trick for France. Before lifting the trophy, Messi was given a bisht, a traditional robe, by the Emir of Qatar.",
+      "why_it_matters": "It was Argentina’s first World Cup win since 1986 and completed Messi’s career for many people. The final is often described as one of the best ever played."
+    }
+  },
+  {
+    "id": "dani-alves-banana-villarreal-2014",
+    "kind": "sport",
+    "draft": true,
+    "primary_location": {
+      "city": "Villarreal",
+      "country": "Spain",
+      "region": "El Madrigal",
+      "coordinates": [
+        39.9441,
+        -0.1036
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2014,
+    "date": "2014-04-27",
+    "location_thesis": "A fan threw a banana at Dani Alves as he was about to take a corner for Barcelona at Villarreal. Alves picked it up, ate it and took the corner. Players and fans around the world posted photos of themselves eating bananas in support. Villarreal banned the fan for life.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Dani Alves and the banana",
+      "sport": "Football",
+      "competition": "La Liga",
+      "venue": "El Madrigal",
+      "people": [
+        "Dani Alves",
+        "Neymar"
+      ],
+      "board": {
+        "top": "Villarreal vs Barcelona",
+        "score": "2–3",
+        "bottom": "27 April 2014"
+      }
+    },
+    "facts": {
+      "historical_context": "Spain in 2014, where racist abuse from the stands was still a regular problem for Black players.",
+      "cultural_moment": "Neymar started the online campaign with the phrase “Somos todos macacos” (“We are all monkeys”). It was later reported that an advertising agency helped plan it.",
+      "why_it_matters": "It turned a racist act into a widely shared response. Alves was later convicted of sexual assault in Spain in 2024, and the conviction was overturned on appeal in 2025."
+    }
   }
 ]

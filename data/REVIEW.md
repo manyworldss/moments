@@ -5,7 +5,12 @@ Delete items as they're resolved.
 
 ## Needs a decision
 
-- [ ] **Sports moments are drafts** (`data/sports.json`, `"draft": true`): Jesse Owens (Berlin 1936), the Rumble in the Jungle (Kinshasa 1974), Andrés Escobar (Medellín 1994). Written to try the design, so check the facts and edit as needed. The app labels them Draft. Kinshasa and Medellín coordinates are city centres, not the stadium or the place he was killed.
+- [ ] **Sports moments are drafts** (`data/sports.json`, `"draft": true`). Written to try the design, so check the facts and edit as needed. The app labels them Draft. Things I'm least sure of:
+  - Kinshasa, Medellín and Abidjan pins are city centres, not exact spots.
+  - Drogba: the match against Sudan was in Omdurman, as far as I know. The moment is pinned to Abidjan because the appeal was aimed at the country; Omdurman is listed as a second location.
+  - Eto'o at Zaragoza: the 0–2 score.
+  - Istanbul: Gerrard's goal is described as "early in the second half" rather than the exact minute.
+  - Dani Alves: the line about an ad agency helping plan the campaign is based on press reports at the time. His 2024 conviction and 2025 appeal are included; decide whether that belongs in the moment.
 
 - [ ] **The Harder They Fall**: `location_thesis` is empty and `year_set` is `null` (the film never gives a year). The primary city is set to Redwood, one of the film's two invented towns (the other is Maysville). Coordinates point at Santa Fe, where it was shot. Confirm or change.
 - [ ] **Sinners**: `cultural_moment` calls it Coogler's follow-up to Creed III. He produced Creed III but didn't direct it; the last film he directed before Sinners was Black Panther: Wakanda Forever (2022).
