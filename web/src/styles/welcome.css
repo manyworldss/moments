@@ -217,6 +217,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   fill: var(--ink-mute);
+  /* A paper outline so labels stay readable where they cross a route. */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 0.55;
+  stroke-linejoin: round;
 }
 .drift__traveller { fill: var(--ink); }
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
