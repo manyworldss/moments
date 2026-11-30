@@ -23,9 +23,15 @@ const root = join(here, '..', '..')
 const outDir = join(here, '..', 'src', 'stills')
 const indexPath = join(outDir, 'index.json')
 
-// Hand-picked TMDB image paths, for when the top-voted backdrop isn't the
-// right moment. Leave a film out to take the top-voted one.
-const PICKS = {}
+// Hand-picked TMDB image paths. The top-voted backdrop is often promotional
+// art rather than a frame from the film, so pick a real still, ideally one
+// that shows the place. Leave a film out to take the top-voted one.
+const PICKS = {
+  'kill-bill-vol-1-tokyo-2003': '/pCzubBRvlhj0aXfDNyKVNG6t54o.jpg', // the motorbike through Tokyo
+  'beasts-of-no-nation-west-africa-2015': '/xy0rkAsX9gx0ebsKKjGIPPWAsyR.jpg', // the convoy on a red dirt road
+  'the-harder-they-fall-redwood-2021': '/cl9R9x0ppBTDxfJ3dIWqLIYfRxH.jpg', // Redwood's main street
+  'sinners-clarksdale-2025': '/dA56KiZfqf6gSpmnRM97nuOpgNo.jpg', // a car through the cotton fields
+}
 
 const WIDTH = 1280
 const QUALITY = 74
