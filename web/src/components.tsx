@@ -162,7 +162,7 @@ function toAscii(img: HTMLImageElement, cols: number, ratio: number) {
  * The house look for stills: greyscale mapped onto three of our own colours
  * (near-black, the frame red, paper), so every film reads as part of one set.
  */
-function StillFilter() {
+export function StillFilter() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
       <filter id="still-tone" colorInterpolationFilters="sRGB">

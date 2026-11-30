@@ -1,5 +1,8 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { CityMap } from './CityMap'
+import { StillFilter } from './components'
+import { films, ratioValue } from './data'
+import { stillFor } from './stills'
 import { WorldDrift } from './WorldDrift'
 
 /**
@@ -9,7 +12,14 @@ import { WorldDrift } from './WorldDrift'
  */
 
 const MAP_DEMO = 'in-the-mood-for-love-hong-kong-2000'
-const RATIOS = ['1.37:1', '1.66:1', '1.85:1', '2.39:1', '2.76:1']
+// One film per ratio, narrowest first, from the films in the app.
+const RATIO_FILMS = (() => {
+  const seen = new Set<string>()
+  return films
+    .map((m) => ({ id: m.id, title: m.film.title, ratio: m.film.aspect_ratio, r: ratioValue(m.film.aspect_ratio), still: stillFor(m.id) }))
+    .sort((a, b) => a.r - b.r || Number(!a.still) - Number(!b.still))
+    .filter((f) => !seen.has(f.ratio) && seen.add(f.ratio))
+})()
 const stagger = (n: number) => ({ '--n': n }) as CSSProperties
 
 type Step = {
@@ -38,7 +48,7 @@ const steps: Step[] = [
   {
     eyebrow: 'See it as it was shot',
     title: <>The shape<br />of the frame.</>,
-    body: 'Each film is shown in its original aspect ratio, from Academy to Ultra Panavision.',
+    body: 'Each film is shown in the shape it was shot in, from 1.66:1 for In the Mood for Love to 2.76:1 for Sinners.',
     visual: <RatioMorph />,
     cta: 'Next',
   },
@@ -153,22 +163,44 @@ function DayCounter() {
   )
 }
 
-/** One frame cycling through real ratios, letterboxed the way a projector would. */
+/**
+ * One frame cycling through films in the app, each at its own ratio,
+ * letterboxed the way a projector would. Uses the stills where they're
+ * available (the dev server for now) and the placeholder light otherwise.
+ */
 function RatioMorph() {
   const [k, setK] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setK((v) => (v + 1) % RATIOS.length), 1600)
+    const t = setInterval(() => setK((v) => (v + 1) % RATIO_FILMS.length), 2200)
     return () => clearInterval(t)
   }, [])
-  const ratio = RATIOS[k]
-  const r = parseFloat(ratio)
-  const base = 1.37
-  const bar = (Math.max(0, 1 - base / r) / 2) * 100
+  const film = RATIO_FILMS[k]
+  const base = RATIO_FILMS[0].r
+  const bar = (Math.max(0, 1 - base / film.r) / 2) * 100
+  const clip = { clipPath: `inset(${bar}% 0 ${bar}% 0)` }
   return (
-    <div className="ratiomorph" role="img" aria-label="A frame changing between aspect ratios">
-      <div className="ratiomorph__screen" style={{ clipPath: `inset(${bar}% 0 ${bar}% 0)` }} />
+    <div
+      className="ratiomorph"
+      style={{ aspectRatio: String(base) }}
+      role="img"
+      aria-label={`${film.title} at ${film.ratio}, one of the films changing between aspect ratios`}
+    >
+      <StillFilter />
+      <div className="ratiomorph__screen" style={clip} />
+      {RATIO_FILMS.map((f, i) =>
+        f.still ? (
+          <img
+            key={f.id}
+            className={`ratiomorph__still${i === k ? ' is-on' : ''}`}
+            src={f.still}
+            alt=""
+            style={clip}
+            decoding="async"
+          />
+        ) : null,
+      )}
       <span className="frame__ratio ratiomorph__label" style={{ bottom: `calc(${bar}% + 8px)` }}>
-        {ratio}
+        {film.ratio} · {film.title}
       </span>
     </div>
   )
