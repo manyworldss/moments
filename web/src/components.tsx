@@ -25,8 +25,7 @@ export function AppHeader({ where, onBack, trailing }: { where: string; onBack?:
 }
 
 function isDark() {
-  const t = document.documentElement.dataset.theme
-  return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+  return document.documentElement.dataset.theme === 'dark'
 }
 
 function ThemeToggle() {

@@ -30,21 +30,7 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #0a0907;
-    --paper-raised: #14110e;
-    --ink: #efead9;
-    --ink-mute: #9c9484;
-    --line: #2a241f;
-    --red: #d9552f;
-    --green: #8f9c50;
-    --map-land: #a8a090; /* dimmed so the map doesn't glare at night */
-    --dot: rgba(239, 234, 217, 0.07);
-    color-scheme: dark;
-  }
-}
-
+/* Light is the default for now. Dark only applies when chosen with the switch. */
 [data-theme='dark'] {
   --paper: #0a0907;
   --paper-raised: #14110e;
