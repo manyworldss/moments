@@ -97,6 +97,7 @@ export function FilmFrame({
         {develop && <AsciiDevelop src={still} ratio={ratioValue(aspect)} run={develop === 'run'} />}
         <span className="frame__ratio">{raw ? 'Original' : aspect}</span>
       </button>
+      <p className="frame__credit">Image from TMDB</p>
     </div>
   )
 }

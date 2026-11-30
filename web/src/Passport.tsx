@@ -92,6 +92,10 @@ export function Passport({ start = 'stamps' }: { start?: 'stamps' | 'saved' }) {
             Nothing saved yet. Tap the heart on a moment and it will show up here, saved on this device only.
           </p>
         )}
+        <p className="credits">
+          Film data and images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
+          City maps © OpenStreetMap contributors. Song previews from Apple Music.
+        </p>
       </main>
 
       <TabBar active="passport" stamps={done.length} />

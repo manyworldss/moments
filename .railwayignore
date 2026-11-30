@@ -1,0 +1,3 @@
+# Railway uploads what git tracks, minus these. The film stills are kept out of
+# git but are needed for the build, so they are let back in here.
+!web/src/stills/*.webp

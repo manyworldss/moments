@@ -1,15 +1,11 @@
 /**
- * Film stills from TMDB (npm run stills). For now they only show on the local
- * dev server, so they can be tried out before going on the public site.
- *
- * The glob is lazy and sits behind the DEV check, so a production build drops
- * it and bundles no images. In dev, Vite serves each file at its source path.
+ * Film stills from TMDB (npm run stills). Each one is a hashed file served
+ * from our own site; the browser only fetches it when its frame is shown.
+ * The image files are kept out of git (see .gitignore) and reach Railway
+ * through .railwayignore.
  */
-const have: Set<string> = import.meta.env.DEV
-  ? new Set(Object.keys(import.meta.glob('./stills/*.webp', { query: '?url' })))
-  : new Set()
+const files = import.meta.glob<string>('./stills/*.webp', { eager: true, query: '?url', import: 'default' })
 
 export function stillFor(id: string): string | undefined {
-  const key = `./stills/${id}.webp`
-  return have.has(key) ? `/src/stills/${id}.webp` : undefined
+  return files[`./stills/${id}.webp`]
 }

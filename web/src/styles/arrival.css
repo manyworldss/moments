@@ -216,3 +216,7 @@
 .saved__where { grid-column: 1; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); }
 .saved__go { grid-column: 2; grid-row: 1 / 4; align-self: center; font-size: 18px; color: var(--ink-mute); }
 .saved__empty { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-mute); }
+
+/* ── Credits ────────────────────────────────────────── */
+.frame__credit { margin: 6px 0 0; font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--ink-mute); }
+.credits { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--ink-mute); }
