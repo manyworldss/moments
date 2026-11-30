@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "fonts": "node scripts/build-fonts.mjs",
     "maps": "node scripts/build-maps.mjs",
-    "world": "node scripts/build-world.mjs"
+    "world": "node scripts/build-world.mjs",
+    "stills": "node scripts/build-stills.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
@@ -24,6 +25,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "dejavu-fonts-ttf": "^2.37.3",
     "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
     "subset-font": "^2.9.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"

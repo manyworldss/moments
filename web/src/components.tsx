@@ -56,18 +56,53 @@ function ThemeToggle() {
   )
 }
 
-export function FilmFrame({ aspect }: { aspect: string }) {
+export function FilmFrame({ aspect, still, alt }: { aspect: string; still?: string; alt?: string }) {
+  // Tap the still to compare the filtered look with the original.
+  const [raw, setRaw] = useState(false)
+  const shape = { aspectRatio: String(ratioValue(aspect)) }
+  if (!still) {
+    return (
+      <div className="frame">
+        <div className="frame__image" style={shape} role="img" aria-label={`Frame placeholder at ${aspect}`}>
+          <span className="frame__ratio">{aspect}</span>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="frame">
-      <div
-        className="frame__image"
-        style={{ aspectRatio: String(ratioValue(aspect)) }}
-        role="img"
-        aria-label={`Frame placeholder at ${aspect}`}
+      <StillFilter />
+      <button
+        type="button"
+        className={`frame__image frame__image--still${raw ? ' is-raw' : ''}`}
+        style={shape}
+        onClick={() => setRaw(!raw)}
+        aria-pressed={raw}
+        aria-label={raw ? 'Show the filtered still' : 'Show the original still'}
       >
-        <span className="frame__ratio">{aspect}</span>
-      </div>
+        <img src={still} alt={alt ?? ''} decoding="async" />
+        <span className="frame__ratio">{raw ? 'Original' : aspect}</span>
+      </button>
     </div>
+  )
+}
+
+/**
+ * The house look for stills: greyscale mapped onto three of our own colours
+ * (near-black, the frame red, paper), so every film reads as part of one set.
+ */
+function StillFilter() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <filter id="still-tone" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="saturate" values="0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.06 0.56 0.94" />
+          <feFuncG type="table" tableValues="0.05 0.24 0.92" />
+          <feFuncB type="table" tableValues="0.04 0.19 0.85" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
   )
 }
 

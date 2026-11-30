@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { CityMap, YearRoll } from './CityMap'
+import { stillFor } from './stills'
 import { AppHeader, Fields, FilmFrame, Scoreboard, TabBar } from './components'
 import {
   categoryLabel,
@@ -77,7 +78,13 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where }:
           </p>
         </header>
 
-        {moment.kind === 'film' ? <FilmFrame aspect={moment.film.aspect_ratio} /> : <Scoreboard board={moment.event.board} />}
+        {moment.kind === 'film' ? (
+          <FilmFrame
+            aspect={moment.film.aspect_ratio}
+            still={stillFor(moment.id)}
+            alt={`A still from ${moment.film.title}`}
+          />
+        ) : <Scoreboard board={moment.event.board} />}
 
         <section className="place" aria-label="The place">
           <div className="place__head">

@@ -60,13 +60,23 @@ export function Welcome({ onDone, start = -1 }: { onDone: () => void; start?: nu
     return (
       <div className="welcome welcome--title" key="title">
         <WorldDrift />
-        <div className="welcome__center">
-          <h1 className="welcome__wordmark">MOMENTS</h1>
-          <p className="welcome__tagline">Take a trip through cinema and sport, one moment at a time.</p>
+        <div className="welcome__top">
+          <h1 className="welcome__mark">
+            <span className="welcome__mark-dot" aria-hidden="true" />
+            Moments
+          </h1>
+          <span className="label">{todayLabel()}</span>
         </div>
-        <div className="welcome__foot">
-          <button type="button" className="pill welcome__begin" onClick={next}>
-            Begin
+        <div className="welcome__hero">
+          <h2 className="welcome__headline">
+            Film and
+            <br />sport, on
+            <br />a map.
+          </h2>
+          <p className="welcome__tagline">One moment a day, and the place and year it happened.</p>
+          <button type="button" className="pill pill--filled welcome__begin" onClick={next}>
+            Take a trip
+            <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -114,6 +124,10 @@ export function Welcome({ onDone, start = -1 }: { onDone: () => void; start?: nu
       </div>
     </div>
   )
+}
+
+function todayLabel() {
+  return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 /** Today's date, and the dates around it, on a strip like a reel counter. */

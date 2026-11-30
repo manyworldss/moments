@@ -64,6 +64,32 @@
     radial-gradient(circle, rgba(239, 234, 217, 0.1) 1px, transparent 1.2px) 0 0 / 7px 7px,
     linear-gradient(105deg, #3d351c 0%, #26211a 30%, #121010 50%, #3a1f1c 72%, #8f3d31 100%);
 }
+.frame__image--still {
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.frame__image--still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: url(#still-tone) contrast(1.08);
+  transition: filter 400ms ease;
+}
+.frame__image--still.is-raw img { filter: none; }
+/* Grain, so the still sits in the same paper as everything else. */
+.frame__image--still::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(239, 234, 217, 0.09) 1px, transparent 1.2px) 0 0 / 4px 4px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.frame__image--still.is-raw::after { opacity: 0; }
 .frame__ratio {
   position: absolute;
   right: 8px;
