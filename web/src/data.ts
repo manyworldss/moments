@@ -19,6 +19,10 @@ type Base = {
   category: 'cultural_classic' | 'hidden_gem'
   /** Written to try the design, not yet checked or rewritten by the editor. */
   draft?: boolean
+  /** The short read: two or three paragraphs, about 150 to 200 words. */
+  read?: string[]
+  /** The read is drafted and not yet checked. */
+  read_draft?: boolean
   facts: {
     historical_context: string
     cultural_moment: string

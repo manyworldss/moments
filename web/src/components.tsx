@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { ratioValue, type SportMoment } from './data'
 import { go, type Tab } from './router'
 import { THEME } from './theme'
@@ -55,7 +55,20 @@ function ThemeToggle() {
   )
 }
 
-export function FilmFrame({ aspect, still, alt }: { aspect: string; still?: string; alt?: string }) {
+type Develop = 'hold' | 'run' | undefined
+
+export function FilmFrame({
+  aspect,
+  still,
+  alt,
+  develop,
+}: {
+  aspect: string
+  still?: string
+  alt?: string
+  /** During an arrival: 'hold' keeps the frame dark, 'run' develops it from ASCII. */
+  develop?: Develop
+}) {
   // Tap the still to compare the filtered look with the original.
   const [raw, setRaw] = useState(false)
   const shape = { aspectRatio: String(ratioValue(aspect)) }
@@ -79,11 +92,69 @@ export function FilmFrame({ aspect, still, alt }: { aspect: string; still?: stri
         aria-pressed={raw}
         aria-label={raw ? 'Show the filtered still' : 'Show the original still'}
       >
-        <img src={still} alt={alt ?? ''} decoding="async" />
+        <img src={still} alt={alt ?? ''} decoding="async" className={develop ? `is-${develop}` : undefined} />
+        {develop && <AsciiDevelop src={still} ratio={ratioValue(aspect)} run={develop === 'run'} />}
         <span className="frame__ratio">{raw ? 'Original' : aspect}</span>
       </button>
     </div>
   )
+}
+
+// Dark to light. Drawn light on dark, so a bright pixel gets a dense character.
+const RAMP = ' .:-=+*#%@'
+// Coarse to fine, then the photo fades in over the finest pass.
+const PASSES = [{ cols: 20, at: 0 }, { cols: 40, at: 260 }, { cols: 80, at: 520 }]
+
+/** The still drawn as text in our mono font, sharpening over three passes. */
+function AsciiDevelop({ src, ratio, run }: { src: string; ratio: number; run: boolean }) {
+  const [img, setImg] = useState<HTMLImageElement | null>(null)
+  const [pass, setPass] = useState(-1)
+
+  useEffect(() => {
+    const i = new Image()
+    i.onload = () => setImg(i)
+    i.src = src
+  }, [src])
+
+  useEffect(() => {
+    if (!run || !img) return
+    const timers = PASSES.map((p, k) => setTimeout(() => setPass(k), p.at))
+    return () => timers.forEach(clearTimeout)
+  }, [run, img])
+
+  const text = useMemo(() => (img && pass >= 0 ? toAscii(img, PASSES[pass].cols, ratio) : ''), [img, pass, ratio])
+  if (!text) return null
+  return (
+    <pre className="ascii" style={{ '--cols': PASSES[pass].cols } as CSSProperties} aria-hidden="true">
+      {text}
+    </pre>
+  )
+}
+
+function toAscii(img: HTMLImageElement, cols: number, ratio: number) {
+  // A mono character is about 0.6 wide for 1 tall, so fewer rows than columns.
+  const rows = Math.max(1, Math.round((cols * 0.6) / ratio))
+  const c = document.createElement('canvas')
+  c.width = cols
+  c.height = rows
+  const ctx = c.getContext('2d', { willReadFrequently: true })
+  if (!ctx) return ''
+  // Crop like object-fit: cover.
+  const src = img.width / img.height
+  const sw = src > ratio ? img.height * ratio : img.width
+  const sh = src > ratio ? img.height : img.width / ratio
+  ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, cols, rows)
+  const px = ctx.getImageData(0, 0, cols, rows).data
+  let out = ''
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const k = (y * cols + x) * 4
+      const l = (0.2126 * px[k] + 0.7152 * px[k + 1] + 0.0722 * px[k + 2]) / 255
+      out += RAMP[Math.min(RAMP.length - 1, Math.floor(l * RAMP.length))]
+    }
+    out += '\n'
+  }
+  return out
 }
 
 /**

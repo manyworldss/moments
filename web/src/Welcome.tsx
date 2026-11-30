@@ -4,8 +4,8 @@ import { WorldDrift } from './WorldDrift'
 
 /**
  * First-run welcome. One idea per screen, each one showing the thing it
- * describes: the daily moment, the map, the frame. Ends on a film-leader
- * countdown into today's trip.
+ * describes: the daily moment, the map, the frame. Take a trip opens
+ * today's moment, which arrives on a departure board.
  */
 
 const MAP_DEMO = 'in-the-mood-for-love-hong-kong-2000'
@@ -171,34 +171,6 @@ function RatioMorph() {
         {ratio}
       </span>
     </div>
-  )
-}
-
-/** Academy leader: 3, 2, 1, then the moment. Tap to skip. */
-export function Countdown({ onDone }: { onDone: () => void }) {
-  const [n, setN] = useState(3)
-  useEffect(() => {
-    if (n === 0) {
-      onDone()
-      return
-    }
-    const t = setTimeout(() => setN(n - 1), 800)
-    return () => clearTimeout(t)
-  }, [n, onDone])
-
-  return (
-    <button type="button" className="leader" onClick={onDone} aria-label="Skip countdown">
-      <svg className="leader__svg" viewBox="0 0 200 200" aria-hidden="true">
-        <line x1="0" y1="100" x2="200" y2="100" />
-        <line x1="100" y1="0" x2="100" y2="200" />
-        <circle cx="100" cy="100" r="78" />
-        <circle cx="100" cy="100" r="66" />
-        <circle className="leader__sweep" key={n} cx="100" cy="100" r="33" pathLength="100" />
-      </svg>
-      <span className="leader__n" key={`n${n}`}>
-        {n}
-      </span>
-    </button>
   )
 }
 

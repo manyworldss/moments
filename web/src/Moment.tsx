@@ -1,4 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
+import { DepartureBoard, TypeIn } from './Arrival'
+import { useArrival } from './useArrival'
 import { CityMap, YearRoll } from './CityMap'
 import { stillFor } from './stills'
 import { AppHeader, Fields, FilmFrame, Scoreboard, TabBar } from './components'
@@ -35,13 +37,25 @@ type Props = {
  * event, the place and year its subtitle, then the frame (or scoreboard), the
  * place on its map, and why it matters there.
  */
-export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where }: Props) {
+export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: whereLabel }: Props) {
   const place = moment.primary_location
   const year = yearOf(moment)
   const city = cityName(place) || place.country
 
   // Opening a moment stamps it into the passport.
   useEffect(() => stamp(moment.id, new Date()), [moment.id])
+  const { phase, skip } = useArrival(moment.id)
+  const arriving = phase !== 'done'
+  // Parts that animate on arrival remount when the board lifts, so they play in view.
+  const entered = phase === 'board' ? 'wait' : 'in'
+  const title = titleOf(moment)
+  const where = `${placeLabel(place)} / ${year}`
+  const at = (n: number) => ({ '--n': n }) as CSSProperties
+  // The read, split into sentences that fade in one after another.
+  const sentences = (moment.read ?? []).map((p) => p.split(/(?<=[.!?”])\s+/))
+  const starts = sentences.map((_, i) => sentences.slice(0, i).reduce((sum, s) => sum + s.length, 0))
+  const paras = sentences.map((list, i) => list.map((text, k) => ({ text, n: starts[i] + k })))
+  const line = sentences.reduce((sum, s) => sum + s.length, 0)
 
   const rows =
     moment.kind === 'film'
@@ -59,10 +73,23 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where }:
 
   return (
     <div className="screen">
-      <AppHeader where={where ?? kindLabel[moment.kind]} onBack={onBack} />
+      <AppHeader where={whereLabel ?? kindLabel[moment.kind]} onBack={onBack} />
+      {arriving && (
+        <DepartureBoard
+          city={city}
+          year={String(year)}
+          kind={kindLabel[moment.kind]}
+          leaving={phase === 'enter'}
+          onSkip={skip}
+        />
+      )}
 
-      <main className="today" key={moment.id}>
-        <div className="today__eyebrow">
+      <main
+        className={`today${arriving ? ` arrive arrive--${phase}` : ''}`}
+        key={moment.id}
+        onPointerDownCapture={phase === 'enter' ? skip : undefined}
+      >
+        <div className="today__eyebrow arrive-item" style={at(-6)}>
           <span className="label">{eyebrow}</span>
           <span className={`label label--${moment.kind === 'sport' ? 'sport' : 'red'}`}>
             {moment.draft ? 'Draft · ' : ''}
@@ -71,10 +98,10 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where }:
         </div>
 
         <header className="film-head">
-          <h2 className="film-head__title">{titleOf(moment)}</h2>
+          <h2 className="film-head__title">{arriving ? <TypeIn text={title} /> : title}</h2>
           <p className="film-head__where">
             <span className={`film-head__pin film-head__pin--${moment.kind}`} aria-hidden="true" />
-            {placeLabel(place)} <span className="hero__sep">/</span> {year}
+            {arriving ? <TypeIn text={where} from={title.length + 4} /> : where}
           </p>
         </header>
 
@@ -83,10 +110,30 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where }:
             aspect={moment.film.aspect_ratio}
             still={stillFor(moment.id)}
             alt={`A still from ${moment.film.title}`}
+            develop={phase === 'board' ? 'hold' : phase === 'enter' ? 'run' : undefined}
           />
-        ) : <Scoreboard board={moment.event.board} />}
+        ) : (
+          <Scoreboard key={entered} board={moment.event.board} />
+        )}
 
-        <section className="place" aria-label="The place">
+        {moment.read && (
+          <section className="read" aria-label="About this moment">
+            {moment.read.map((para, i) => (
+              <p key={i}>
+                {arriving
+                  ? paras[i].map((l) => (
+                      <span key={l.n} className="arrive-line" style={at(l.n)}>
+                        {l.text}{' '}
+                      </span>
+                    ))
+                  : para}
+              </p>
+            ))}
+            {moment.read_draft && <p className="read__note label">Draft, not yet checked</p>}
+          </section>
+        )}
+
+        <section className="place arrive-item" style={at(line + 1)} aria-label="The place">
           <div className="place__head">
             <span className="label">The place</span>
             <button type="button" className="textlink" onClick={() => go(`/map/${moment.id}`)}>
@@ -100,9 +147,9 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where }:
               onClick={() => go(`/map/${moment.id}`)}
               aria-label={`Show ${city} on the world map`}
             >
-              <CityMap momentId={moment.id} label={`${city}, ${year}`} />
+              <CityMap key={entered} momentId={moment.id} label={`${city}, ${year}`} />
             </button>
-            <YearRoll year={year} />
+            <YearRoll key={entered} year={year} />
           </div>
           <div className="hero__tags">
             <div>
@@ -119,21 +166,19 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where }:
           </div>
         </section>
 
-        <Fields rows={rows} />
+        <div className="arrive-item" style={at(line + 2)}>
+          <Fields rows={rows} />
+        </div>
 
-        <p className="thesis">{moment.location_thesis}</p>
+        {!moment.read && <p className="thesis">{moment.location_thesis}</p>}
 
-        <div className={onAnother ? 'pill-row' : 'pill-row pill-row--one'}>
-          {onAnother && (
+        {onAnother && (
+          <div className="pill-row pill-row--one">
             <button type="button" className="pill" onClick={onAnother}>
               Another {kindLabel[moment.kind].toLowerCase()}
             </button>
-          )}
-          {/* The trip (deep context) is built in a later milestone. */}
-          <button type="button" className="pill pill--filled" aria-disabled="true" title="The trip comes next">
-            Take the trip
-          </button>
-        </div>
+          </div>
+        )}
       </main>
 
       <TabBar active={tab} stamps={Object.keys(readPassport()).length} />

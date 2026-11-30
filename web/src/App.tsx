@@ -3,9 +3,9 @@ import { dayPick, getMoment, kindLabel, listOf, schedule, type Kind } from './da
 import { Explore } from './Explore'
 import { MomentScreen } from './Moment'
 import { Passport } from './Passport'
-import { back, useRoute, type Tab } from './router'
+import { back, go, useRoute, type Tab } from './router'
 import { TodayHub } from './Today'
-import { Countdown, Welcome } from './Welcome'
+import { Welcome } from './Welcome'
 
 const WELCOMED = 'moments.welcomed'
 
@@ -37,7 +37,7 @@ const fromLabel: Record<Tab, string> = { today: "Today's moment", map: 'From the
 
 export default function App() {
   const [today] = useState(() => new Date())
-  const [phase, setPhase] = useState<'welcome' | 'countdown' | 'app'>(firstPhase)
+  const [phase, setPhase] = useState<'welcome' | 'app'>(firstPhase)
   const [steps, setSteps] = useState<Record<Kind, number>>({ film: 0, sport: 0 })
   const route = useRoute()
 
@@ -47,10 +47,10 @@ export default function App() {
     } catch {
       // Private mode: show the welcome again next time, nothing else breaks.
     }
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setPhase(still ? 'app' : 'countdown')
+    // Take a trip: straight to today's moment, which arrives with its board.
+    go(`/today/m/${dayPick(schedule, new Date()).id}`)
+    setPhase('app')
   }, [])
-  const finishCountdown = useCallback(() => setPhase('app'), [])
 
   if (phase === 'welcome') {
     return (
@@ -90,7 +90,6 @@ export default function App() {
 
   return (
     <div className="shell dots">
-      {phase === 'countdown' && <Countdown onDone={finishCountdown} />}
       {screen}
     </div>
   )

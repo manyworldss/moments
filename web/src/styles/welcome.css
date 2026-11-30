@@ -149,43 +149,6 @@
 }
 .ratiomorph__label { transition: bottom 700ms cubic-bezier(0.6, 0, 0.2, 1); }
 
-/* ── Leader countdown ───────────────────────────────── */
-.leader {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  border: 0;
-  padding: 0;
-  background: #0a0907;
-  color: #efead9;
-  cursor: pointer;
-  animation: leader-in 300ms ease-out both;
-}
-.leader__svg { position: absolute; width: min(86vw, 420px); height: auto; }
-.leader__svg line, .leader__svg circle { fill: none; stroke: #efead9; stroke-opacity: 0.35; stroke-width: 1; }
-/* A circle with a stroke as wide as its radius draws a filled wedge as it sweeps. */
-.leader__sweep {
-  stroke: #efead9 !important;
-  stroke-opacity: 0.16 !important;
-  stroke-width: 66 !important;
-  stroke-dasharray: 100 100;
-  transform: rotate(-90deg);
-  transform-origin: 100px 100px;
-  animation: sweep 800ms linear both;
-}
-.leader__n {
-  position: relative;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: min(36vw, 170px);
-  line-height: 1;
-  animation: flicker 800ms steps(1) both;
-}
-@keyframes sweep { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes flicker { 0% { opacity: 0.6; } 6% { opacity: 1; } 50% { opacity: 0.92; } 56% { opacity: 1; } }
-@keyframes leader-in { from { opacity: 0; } }
 
 /* ── Ticket stub ────────────────────────────────────── */
 .ticket {
