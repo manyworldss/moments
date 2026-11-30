@@ -1,15 +1,21 @@
+import { useState } from 'react'
 import { AppHeader, TabBar } from './components'
-import { cityName, kindLabel, readPassport, schedule, titleOf, yearOf, type Moment } from './data'
+import { cityName, getMoment, kindLabel, placeLabel, readPassport, schedule, titleOf, yearOf, type Moment } from './data'
 import { go } from './router'
+import { useSaved } from './saved'
 
 /**
  * Every moment you open stamps its city and year here, on this device only.
  * Pages fill up as a record of where (and when) you've been.
  */
-export function Passport() {
+export function Passport({ start = 'stamps' }: { start?: 'stamps' | 'saved' }) {
   const book = readPassport()
   const done = schedule.filter((m) => book[m.id])
   const left = schedule.length - done.length
+  const saved = useSaved()
+    .map(getMoment)
+    .filter((m): m is Moment => !!m)
+  const [view, setView] = useState(start)
 
   return (
     <div className="screen">
@@ -27,24 +33,63 @@ export function Passport() {
           </p>
         </div>
 
-        <div className="stamps">
-          {schedule.map((m) =>
-            book[m.id] ? (
-              <StampCard key={m.id} m={m} on={book[m.id]} />
-            ) : (
-              <div key={m.id} className="stamp stamp--blank" aria-hidden="true">
-                <span>?</span>
-              </div>
-            ),
-          )}
+        <div className="segmented" role="group" aria-label="Show">
+          {(['stamps', 'saved'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              className="segmented__opt"
+              aria-pressed={view === v}
+              onClick={() => setView(v)}
+            >
+              {v === 'stamps' ? `Stamps · ${done.length}` : `Saved · ${saved.length}`}
+            </button>
+          ))}
         </div>
 
-        {left > 0 && (
-          <p className="passport__left label">
-            {left} left to visit ·{' '}
-            <button type="button" className="textlink" onClick={() => go('/map')}>
-              View the map →
-            </button>
+        {view === 'stamps' ? (
+          <>
+            <div className="stamps">
+              {schedule.map((m) =>
+                book[m.id] ? (
+                  <StampCard key={m.id} m={m} on={book[m.id]} />
+                ) : (
+                  <div key={m.id} className="stamp stamp--blank" aria-hidden="true">
+                    <span>?</span>
+                  </div>
+                ),
+              )}
+            </div>
+
+            {left > 0 && (
+              <p className="passport__left label">
+                {left} left to visit ·{' '}
+                <button type="button" className="textlink" onClick={() => go('/map')}>
+                  View the map →
+                </button>
+              </p>
+            )}
+          </>
+        ) : saved.length ? (
+          <ul className="saved" aria-label="Saved moments">
+            {saved.map((m) => (
+              <li key={m.id}>
+                <button type="button" className="saved__row" onClick={() => go(`/passport/m/${m.id}`)}>
+                  <span className={`saved__kind saved__kind--${m.kind}`}>{kindLabel[m.kind]}</span>
+                  <span className="saved__title">{titleOf(m)}</span>
+                  <span className="saved__where">
+                    {placeLabel(m.primary_location)} / {yearOf(m)}
+                  </span>
+                  <span className="saved__go" aria-hidden="true">
+                    →
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="saved__empty">
+            Nothing saved yet. Tap the heart on a moment and it will show up here, saved on this device only.
           </p>
         )}
       </main>

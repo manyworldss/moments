@@ -5,7 +5,7 @@ import { CityMap, YearRoll } from './CityMap'
 import { linksFor } from './links'
 import { SongPlayer } from './Song'
 import { stillFor } from './stills'
-import { AppHeader, Fields, FilmFrame, Scoreboard, TabBar } from './components'
+import { AppHeader, Fields, FilmFrame, SaveButton, Scoreboard, TabBar } from './components'
 import {
   categoryLabel,
   cityName,
@@ -106,6 +106,7 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
             <span className={`film-head__pin film-head__pin--${moment.kind}`} aria-hidden="true" />
             {arriving ? <TypeIn text={where} from={title.length + 4} /> : where}
           </p>
+          <SaveButton id={moment.id} title={title} />
         </header>
 
         {moment.kind === 'film' ? (

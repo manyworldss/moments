@@ -9,6 +9,20 @@ import { Welcome } from './Welcome'
 
 const WELCOMED = 'moments.welcomed'
 
+// `?reset` clears everything Moments keeps on this device (welcome, passport,
+// saved, theme, arrivals) and starts again from the opening screen.
+if (new URLSearchParams(window.location.search).has('reset')) {
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('moments.'))
+      .forEach((k) => localStorage.removeItem(k))
+  } catch {
+    // Private mode: nothing was kept anyway.
+  }
+  delete document.documentElement.dataset.theme
+  window.history.replaceState(null, '', '/?welcome')
+}
+
 // `?moment=<id>` (older preview links) opens that moment.
 {
   const id = new URLSearchParams(window.location.search).get('moment')
@@ -83,7 +97,7 @@ export default function App() {
   } else if (tab === 'map') {
     screen = <Explore key={a ?? ''} focus={a && getMoment(a) ? a : undefined} />
   } else if (tab === 'passport') {
-    screen = <Passport />
+    screen = <Passport start={a === 'saved' ? 'saved' : 'stamps'} />
   } else {
     screen = <TodayHub today={today} />
   }

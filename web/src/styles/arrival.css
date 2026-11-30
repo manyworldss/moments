@@ -160,3 +160,59 @@
 /* ── Outside links ──────────────────────────────────── */
 .outlinks { display: flex; gap: 20px; }
 .outlinks a { text-decoration: none; }
+
+/* ── Save (the heart) ───────────────────────────────── */
+.film-head { grid-template-columns: 1fr auto; column-gap: 16px; }
+.film-head > :not(.save-btn) { grid-column: 1; }
+.film-head .save-btn { grid-column: 2; grid-row: 1; align-self: start; }
+.save-btn path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: fill 200ms; }
+.save-btn.is-saved { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+.save-btn.is-saved path { fill: currentColor; }
+.save-btn.is-saved svg { animation: heart-pop 380ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes heart-pop { 40% { transform: scale(1.28); } }
+@media (prefers-reduced-motion: reduce) { .save-btn.is-saved svg { animation: none; } }
+
+/* ── Passport: Stamps / Saved ───────────────────────── */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.segmented__opt {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--t-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.segmented__opt[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+.saved { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.saved li { border-bottom: 1px solid var(--line); }
+.saved__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.saved__kind { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-micro); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--red); }
+.saved__kind--sport { color: var(--green); }
+.saved__title { grid-column: 1; font-family: var(--font-mono); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
+.saved__where { grid-column: 1; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); }
+.saved__go { grid-column: 2; grid-row: 1 / 4; align-self: center; font-size: 18px; color: var(--ink-mute); }
+.saved__empty { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-mute); }

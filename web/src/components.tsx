@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { ratioValue, type SportMoment } from './data'
 import { go, type Tab } from './router'
+import { toggleSaved, useSaved } from './saved'
 import { THEME } from './theme'
 
 export function AppHeader({ where, onBack, trailing }: { where: string; onBack?: () => void; trailing?: ReactNode }) {
@@ -236,5 +237,23 @@ export function TabBar({ active, stamps = 0 }: { active: Tab; stamps?: number })
         </button>
       ))}
     </nav>
+  )
+}
+
+/** The heart: saves a moment to the Saved list in the passport. */
+export function SaveButton({ id, title }: { id: string; title: string }) {
+  const saved = useSaved().includes(id)
+  return (
+    <button
+      type="button"
+      className={`round-btn save-btn${saved ? ' is-saved' : ''}`}
+      onClick={() => toggleSaved(id)}
+      aria-pressed={saved}
+      aria-label={saved ? `Remove ${title} from Saved` : `Save ${title}`}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
+      </svg>
+    </button>
   )
 }
