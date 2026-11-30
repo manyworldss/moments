@@ -2,6 +2,8 @@ import { useEffect, type CSSProperties } from 'react'
 import { DepartureBoard, TypeIn } from './Arrival'
 import { useArrival } from './useArrival'
 import { CityMap, YearRoll } from './CityMap'
+import { linksFor } from './links'
+import { SongPlayer } from './Song'
 import { stillFor } from './stills'
 import { AppHeader, Fields, FilmFrame, Scoreboard, TabBar } from './components'
 import {
@@ -49,6 +51,7 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
   // Parts that animate on arrival remount when the board lifts, so they play in view.
   const entered = phase === 'board' ? 'wait' : 'in'
   const title = titleOf(moment)
+  const links = linksFor(moment.id)
   const where = `${placeLabel(place)} / ${year}`
   const at = (n: number) => ({ '--n': n }) as CSSProperties
   // The read, split into sentences that fade in one after another.
@@ -116,6 +119,12 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
           <Scoreboard key={entered} board={moment.event.board} />
         )}
 
+        {links.song && (
+          <div className="arrive-item" style={at(-1)}>
+            <SongPlayer key={moment.id} song={links.song} />
+          </div>
+        )}
+
         {moment.read && (
           <section className="read" aria-label="About this moment">
             {moment.read.map((para, i) => (
@@ -168,6 +177,20 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
 
         <div className="arrive-item" style={at(line + 2)}>
           <Fields rows={rows} />
+          {(links.tmdb || links.imdb) && (
+            <p className="outlinks">
+              {links.tmdb && (
+                <a className="textlink" href={`https://letterboxd.com/tmdb/${links.tmdb}/`} target="_blank" rel="noopener noreferrer">
+                  Letterboxd ↗
+                </a>
+              )}
+              {links.imdb && (
+                <a className="textlink" href={`https://www.imdb.com/title/${links.imdb}/`} target="_blank" rel="noopener noreferrer">
+                  IMDb ↗
+                </a>
+              )}
+            </p>
+          )}
         </div>
 
         {!moment.read && <p className="thesis">{moment.location_thesis}</p>}

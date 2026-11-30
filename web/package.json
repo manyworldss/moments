@@ -11,7 +11,8 @@
     "fonts": "node scripts/build-fonts.mjs",
     "maps": "node scripts/build-maps.mjs",
     "world": "node scripts/build-world.mjs",
-    "stills": "node scripts/build-stills.mjs"
+    "stills": "node scripts/build-stills.mjs",
+    "links": "node scripts/build-links.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

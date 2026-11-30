@@ -1,0 +1,41 @@
+{
+  "a-clockwork-orange-london-1971": {
+    "tmdb": 185,
+    "imdb": "tt0066921"
+  },
+  "beasts-of-no-nation-west-africa-2015": {
+    "tmdb": 283587,
+    "imdb": "tt1365050"
+  },
+  "drive-my-car-hiroshima-2021": {
+    "tmdb": 758866,
+    "imdb": "tt14039582"
+  },
+  "friday-los-angeles-1995": {
+    "tmdb": 10634,
+    "imdb": "tt0113118"
+  },
+  "in-the-mood-for-love-hong-kong-2000": {
+    "tmdb": 843,
+    "imdb": "tt0118694",
+    "song": {
+      "title": "Yumeji’s Theme",
+      "artist": "Shigeru Umebayashi",
+      "apple_id": 641605071,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/1e/b4/8e1eb4b4-ca41-d608-31b8-b508253cefac/mzaf_12511313421681514115.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/yumejis-theme-theme-from-in-the-mood-for-love/641604420?i=641605071"
+    }
+  },
+  "kill-bill-vol-1-tokyo-2003": {
+    "tmdb": 24,
+    "imdb": "tt0266697"
+  },
+  "sinners-clarksdale-2025": {
+    "tmdb": 1233413,
+    "imdb": "tt31193180"
+  },
+  "the-harder-they-fall-redwood-2021": {
+    "tmdb": 618162,
+    "imdb": "tt10696784"
+  }
+}
