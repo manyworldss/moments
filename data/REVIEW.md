@@ -42,3 +42,14 @@ Other fixes:
 - Connections: empty strings removed, free text turned into ids (for example "Menace to society-1993" to `menace-ii-society-1993`).
 - Spelling and punctuation only, no rewording: heinous, prevalent, tumultuous, "Chris Tucker's delivery", "Ice Cube's delivery", "one of the first", Americans, "so is drug and gang violence", "heat up", Asian, "Jim Crow era", "all the cards", "Coogler shows", Miles Caton, From Dusk Till Dawn.
 - Drive My Car: removed a stray "Avoid Wikipedia tone." from `curator_notes`.
+
+## Added 30 Nov 2026: The Holdovers, Dune, Dune: Part Two
+
+All three have a drafted read (`read_draft: true`). Checked by web search: The Holdovers was shot at 1.66:1; Barton Academy was built from five Massachusetts campuses; the Brattle Book Shop in Boston is a location; Part Two spent about a month in the Liwa desert, Abu Dhabi, and returned to Wadi Rum, Jordan.
+
+Still worth a look:
+
+- Dune and Part Two are pinned at filming locations (Wadi Rum, Liwa), the same way Beasts of No Nation is. Arrakis has no coordinates. `year_set` is the release year.
+- The Holdovers is pinned at the Brattle Book Shop for the Boston trip. The read says Angus visits his father on that trip; check the wording.
+- Dune: "six Oscars" and "in cinemas and on HBO Max in the US on the same day". Part Two: Oscars for Best Sound and Best Visual Effects; Giedi Prime shot with an infrared camera.
+- Part Two's still is the Harkonnen soldiers floating up the rock under an orange sky. The read calls it "early in the film".

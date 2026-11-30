@@ -319,5 +319,129 @@
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in a frontier town in the American West. Lead with the sensory atmosphere — outlaws everywhere, the law nowhere to be found, and Nat Love's name already a legend. Then the cultural significance — this film puts black cowboys at the front of a genre that left them out of its history. Avoid Wikipedia tone.",
     "curator_notes": "Pair this with Django or The Hateful 8. Redwood and Maysville are invented towns, shot at Cerro Pelon Movie Ranch near Santa Fe; the coordinates point at Santa Fe."
+  },
+  {
+    "id": "the-holdovers-boston-1970",
+    "primary_location": {
+      "city": "Boston",
+      "country": "USA",
+      "region": "Massachusetts",
+      "coordinates": [
+        42.3567,
+        -71.061
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1970,
+    "year_released": 2023,
+    "location_thesis": "A boarding school in New England over Christmas 1970, and one day trip to Boston. The school, Barton Academy, isn’t real. It was put together from five real campuses around Massachusetts.",
+    "read": [
+      "The Holdovers takes place over Christmas in 1970, at a boarding school in New England. Paul Hunham, a classics teacher the students can’t stand, has to stay on campus with the boys who can’t go home. One of them, Angus Tully, ends up alone with him and with Mary Lamb, the school’s cook, whose son was recently killed in Vietnam.",
+      "Late in the film the three of them take a trip to Boston, which is where this moment is pinned. They stop at a used bookshop, the Brattle Book Shop in the still above, and Angus visits his father. Barton Academy isn’t a real school. It was put together from five campuses around Massachusetts, and Alexander Payne has said there isn’t a single set in the film.",
+      "It was made to look and sound like a film from the 1970s, down to the old studio logos at the start. Da’Vine Joy Randolph won the Oscar for Best Supporting Actress for playing Mary. It was Dominic Sessa’s first film role."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "The Holdovers",
+      "director": "Alexander Payne",
+      "runtime_minutes": 133,
+      "language": "English",
+      "aspect_ratio": "1.66:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Christmas 1970, with the Vietnam War still going. Mary’s son Curtis was killed there.",
+      "cultural_moment": "Released in 2023 and nominated for Best Picture. Da’Vine Joy Randolph won Best Supporting Actress.",
+      "why_it_matters": "A small, funny, sad film about three people who don’t want to be stuck together, made to feel like it came out in the decade it’s set in."
+    },
+    "curator_notes": "Pinned at the Brattle Book Shop in Boston, from the trip into the city. Barton Academy is fictional, built from Groton, Northfield Mount Hermon, Deerfield, St. Mark’s and Fairhaven High School."
+  },
+  {
+    "id": "dune-wadi-rum-2021",
+    "primary_location": {
+      "city": "Wadi Rum",
+      "country": "Jordan",
+      "region": "Aqaba",
+      "coordinates": [
+        29.5765,
+        35.4206
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2021,
+    "year_released": 2021,
+    "location_thesis": "Arrakis is a desert planet that doesn’t exist, so the moment is pinned where much of its desert was filmed: Wadi Rum, in southern Jordan.",
+    "read": [
+      "Dune follows Paul Atreides, whose family is sent to rule Arrakis, a desert planet and the only source of the most valuable substance in the universe. Soon after they arrive, a rival house and the emperor turn on them, and Paul and his mother escape into the desert.",
+      "Arrakis isn’t a real place, so this moment is pinned where much of its desert was filmed: Wadi Rum, in southern Jordan. Denis Villeneuve also filmed dunes in the desert outside Abu Dhabi. A lot of the rock and sand on screen is real, not only effects.",
+      "Dune came out in October 2021, in cinemas and on HBO Max in the US on the same day. It won six Oscars, including for Greig Fraser’s cinematography and Hans Zimmer’s score. It only covers the first half of the book. Part Two finishes it."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "Dune",
+      "director": "Denis Villeneuve",
+      "runtime_minutes": 155,
+      "language": "English",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Arrakis is fictional. Its desert was filmed in Wadi Rum, Jordan, and near Abu Dhabi.",
+      "cultural_moment": "Released in October 2021, in cinemas and on HBO Max in the US on the same day. It won six Oscars.",
+      "why_it_matters": "Frank Herbert’s 1965 novel had a reputation for being hard to film. This version made it work by splitting the book into two films."
+    },
+    "curator_notes": "Coordinates are an anchor, not the setting: Wadi Rum village, Jordan."
+  },
+  {
+    "id": "dune-part-two-liwa-2024",
+    "primary_location": {
+      "city": "Liwa",
+      "country": "UAE",
+      "region": "Abu Dhabi",
+      "coordinates": [
+        23.1,
+        53.77
+      ]
+    },
+    "additional_locations": [
+      {
+        "city": "Wadi Rum",
+        "country": "Jordan",
+        "coordinates": [
+          29.5765,
+          35.4206
+        ],
+        "role": "Where some of the rockier desert was filmed, as in the first film"
+      }
+    ],
+    "year_set": 2024,
+    "year_released": 2024,
+    "location_thesis": "Arrakis again. This time the moment is pinned in the Liwa desert in Abu Dhabi, where the crew spent about a month filming the dunes.",
+    "read": [
+      "Dune: Part Two picks up right where the first film ends. Paul and his mother are living with the Fremen, the desert people of Arrakis. Paul falls in love with Chani, and more of the Fremen start to treat him as a prophet.",
+      "This moment is pinned in the Liwa desert in Abu Dhabi, where the crew spent about a month filming the dunes. Some of the rockier desert was filmed in Wadi Rum in Jordan again. The scenes on the Harkonnen home world, Giedi Prime, were shot in black and white with an infrared camera.",
+      "Early in the film, Harkonnen soldiers float up a rock face under an orange sky, which is the still above. Dune: Part Two came out in March 2024 and won Oscars for Best Sound and Best Visual Effects."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "Dune: Part Two",
+      "director": "Denis Villeneuve",
+      "runtime_minutes": 166,
+      "language": "English",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Arrakis is fictional. Its dunes were filmed in the Liwa desert in Abu Dhabi, and its rock in Wadi Rum, Jordan.",
+      "cultural_moment": "Released in March 2024. It won Oscars for Best Sound and Best Visual Effects.",
+      "why_it_matters": "It finishes the story the first film started, from the second half of Frank Herbert’s novel."
+    },
+    "curator_notes": "Coordinates are an anchor, not the setting: the Liwa desert, Abu Dhabi."
   }
 ]

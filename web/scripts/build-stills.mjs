@@ -31,6 +31,9 @@ const PICKS = {
   'beasts-of-no-nation-west-africa-2015': '/xy0rkAsX9gx0ebsKKjGIPPWAsyR.jpg', // the convoy on a red dirt road
   'the-harder-they-fall-redwood-2021': '/cl9R9x0ppBTDxfJ3dIWqLIYfRxH.jpg', // Redwood's main street
   'sinners-clarksdale-2025': '/dA56KiZfqf6gSpmnRM97nuOpgNo.jpg', // a car through the cotton fields
+  'the-holdovers-boston-1970': '/fdfJVwWnMVTb3pWcODEKIlROWLP.jpg', // the Brattle Book Shop, Boston
+  'dune-wadi-rum-2021': '/h3HsfV8Kn9Sz2QWUYYdP5ya23hx.jpg', // Paul and Jessica in the rock desert
+  'dune-part-two-liwa-2024': '/imuQ2yxiwgmBLCfqjLuqoqI2Tq8.jpg', // Harkonnen soldiers floating up the rock under an orange sky
 }
 
 const WIDTH = 1280

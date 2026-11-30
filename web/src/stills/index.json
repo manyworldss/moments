@@ -20,6 +20,20 @@
     "width": 1280,
     "height": 719
   },
+  "dune-part-two-liwa-2024": {
+    "tmdb_id": 693134,
+    "tmdb_title": "Dune: Part Two",
+    "file_path": "/imuQ2yxiwgmBLCfqjLuqoqI2Tq8.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "dune-wadi-rum-2021": {
+    "tmdb_id": 438631,
+    "tmdb_title": "Dune",
+    "file_path": "/h3HsfV8Kn9Sz2QWUYYdP5ya23hx.jpg",
+    "width": 1280,
+    "height": 720
+  },
   "friday-los-angeles-1995": {
     "tmdb_id": 10634,
     "tmdb_title": "Friday",
@@ -52,6 +66,13 @@
     "tmdb_id": 618162,
     "tmdb_title": "The Harder They Fall",
     "file_path": "/cl9R9x0ppBTDxfJ3dIWqLIYfRxH.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "the-holdovers-boston-1970": {
+    "tmdb_id": 840430,
+    "tmdb_title": "The Holdovers",
+    "file_path": "/fdfJVwWnMVTb3pWcODEKIlROWLP.jpg",
     "width": 1280,
     "height": 720
   }
