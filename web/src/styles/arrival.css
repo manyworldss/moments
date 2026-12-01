@@ -227,6 +227,11 @@
 /* ── Credits ────────────────────────────────────────── */
 .frame__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; }
 .frame__credit { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--ink-mute); }
+.frame__credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line); }
+/* A sport photo sits under the scoreboard; its credit can run to two lines. */
+.photo { margin: 16px 0 0; }
+.photo .frame__foot { align-items: flex-start; }
+.photo .frame__credit { line-height: 1.5; letter-spacing: 0.02em; }
 .frame__toggle {
   display: inline-flex;
   align-items: center;

@@ -1,8 +1,8 @@
 /**
  * Film stills from TMDB (npm run stills). Each one is a hashed file served
  * from our own site; the browser only fetches it when its frame is shown.
- * The image files are kept out of git (see .gitignore) and reach Railway
- * through .railwayignore.
+ * The image files are kept out of git (see .gitignore). A deploy from this
+ * machine uploads them; a build from GitHub downloads them (npm run fetch-stills).
  */
 const files = import.meta.glob<string>('./stills/*.webp', { eager: true, query: '?url', import: 'default' })
 

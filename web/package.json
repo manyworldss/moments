@@ -13,6 +13,7 @@
     "world": "node scripts/build-world.mjs",
     "stills": "node scripts/build-stills.mjs",
     "fetch-stills": "node scripts/fetch-stills.mjs",
+    "photos": "node scripts/build-photos.mjs",
     "links": "node scripts/build-links.mjs",
     "saveone": "node scripts/build-saveone.mjs"
   },
