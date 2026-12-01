@@ -1,8 +1,9 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { AppHeader, TabBar } from './components'
 import { KINDS, listOf, readPassport, titleOf, yearOf, type Moment } from './data'
 import linksData from './links.json'
 import { back, go } from './router'
+import { sound } from './sound'
 
 /**
  * Save one: six well-known films from one year (or one kind of film in one
@@ -10,11 +11,10 @@ import { back, go } from './router'
  * seeing them together, so posters are shown in their own colours.
  */
 
-type Film = { id: number; t: string; y: number; g: number[]; p: string }
-type Kept = { id: number; t: string; y: number; p: string; at: string }
+type Film = { id: number; t: string; y: number; g: number[]; p: string; r: number; v: number }
 type Round = { key: string; title: string; films: Film[] }
 
-const FIRST = 1960
+const FIRST = 1970
 const LAST = new Date().getFullYear() - 1
 
 const GENRES: { id: number; name: string }[] = [
@@ -53,6 +53,22 @@ function useFilms(): Film[] | null {
   return list
 }
 
+/** The best-rated of a round (more votes breaks a tie). */
+function best(films: Film[]): Film {
+  return films.reduce((a, b) => (b.r > a.r || (b.r === a.r && b.v > a.v) ? b : a))
+}
+
+function verdict(chosen: Film, top: Film, rate: boolean) {
+  if (rate) {
+    return chosen.id === top.id
+      ? `Right. ${top.t} is the highest rated of the six, at ${top.r.toFixed(1)}.`
+      : `It was ${top.t}, at ${top.r.toFixed(1)}. ${chosen.t} has ${chosen.r.toFixed(1)}.`
+  }
+  return chosen.id === top.id
+    ? `You saved ${chosen.t}, and so would the crowd. It’s the highest rated of the six.`
+    : `You saved ${chosen.t} (${chosen.r.toFixed(1)}). The crowd’s favourite was ${top.t} (${top.r.toFixed(1)}).`
+}
+
 function pickSix(pool: Film[]): Film[] {
   const top = pool.slice(0, 18)
   for (let i = top.length - 1; i > 0; i--) {
@@ -81,60 +97,27 @@ function genreRound(all: Film[], g: number, decade: number): Round {
   return { key: `g${g}-${decade}`, title: `${name}, ${decade}s`, films: pickSix(ranked.slice(0, 30)) }
 }
 
-// ── What you've kept, on this device ───────────────────────
-
-const KEPT = 'moments.kept'
-const CHANGED = 'moments:kept'
-const readKept = (): Kept[] => {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEPT) ?? '[]')
-    return Array.isArray(v) ? v : []
-  } catch {
-    return []
-  }
-}
-let keptCache = readKept()
-const subscribeKept = (fn: () => void) => {
-  const update = () => {
-    keptCache = readKept()
-    fn()
-  }
-  window.addEventListener(CHANGED, update)
-  return () => window.removeEventListener(CHANGED, update)
-}
-const useKept = () => useSyncExternalStore(subscribeKept, () => keptCache)
-function keep(f: Film) {
-  const next = [{ id: f.id, t: f.t, y: f.y, p: f.p, at: new Date().toISOString() }, ...readKept().filter((k) => k.id !== f.id)]
-  try {
-    localStorage.setItem(KEPT, JSON.stringify(next.slice(0, 200)))
-  } catch {
-    // Private mode: kept until the page closes.
-  }
-  keptCache = next
-  window.dispatchEvent(new Event(CHANGED))
-}
-
 // ── Screens ────────────────────────────────────────────────
 
-type Mode = { by: 'year'; year: number } | { by: 'genre'; genre: number; decade: number }
+type Game = 'save' | 'rate'
+type Mode = ({ by: 'year'; year: number } | { by: 'genre'; genre: number; decade: number }) & { game: Game }
 
 const randomYear = () => FIRST + Math.floor(Math.random() * (LAST - FIRST + 1))
 
 export function SaveOne() {
   const all = useFilms()
-  const kept = useKept()
   const [mode, setMode] = useState<Mode | null>(null)
 
   return (
     <div className="screen">
-      <AppHeader where="Save one" onBack={() => (mode ? setMode(null) : back('/today'))} />
+      <AppHeader where={mode?.game === 'rate' ? 'Highest rated' : 'Save one'} onBack={() => (mode ? setMode(null) : back('/today'))} />
       <main className="today saveone">
         {!all ? (
           <p className="saveone__loading label">Loading films…</p>
         ) : mode ? (
           <Play all={all} mode={mode} setMode={setMode} />
         ) : (
-          <Start kept={kept} onStart={setMode} />
+          <Start onStart={setMode} />
         )}
       </main>
       <TabBar active="today" stamps={Object.keys(readPassport()).length} />
@@ -142,15 +125,24 @@ export function SaveOne() {
   )
 }
 
-function Start({ kept, onStart }: { kept: Kept[]; onStart: (m: Mode) => void }) {
+function Start({ onStart }: { onStart: (m: Mode) => void }) {
   const [year, setYear] = useState(1994)
-  const decade = () => 1960 + 10 * Math.floor(Math.random() * Math.floor((LAST - 1960) / 10 + 1))
+  const [game, setGame] = useState<Game>('save')
+  const decade = () => 1970 + 10 * Math.floor(Math.random() * Math.floor((LAST - 1970) / 10 + 1))
   return (
     <>
-      <h2 className="headline">Save one.</h2>
+      <h2 className="headline">{game === 'save' ? 'Save one.' : 'Highest rated?'}</h2>
+      <div className="segmented" role="group" aria-label="Game">
+        {(['save', 'rate'] as const).map((g) => (
+          <button key={g} type="button" className="segmented__opt" aria-pressed={game === g} onClick={() => setGame(g)}>
+            {g === 'save' ? 'Save one' : 'Highest rated'}
+          </button>
+        ))}
+      </div>
       <p className="saveone__lede">
-        Six films from one year. You can keep one, and the rest go. Take your time; half the fun is remembering where you
-        were when you saw them.
+        {game === 'save'
+          ? 'Six films from one year. You keep one, and the rest go. Then see how the crowd rated all six. Half the fun is remembering where you were when you saw them.'
+          : 'Six films from one year. Pick the one people rated highest on TMDB, then see the order.'}
       </p>
 
       <section className="saveone__mode">
@@ -174,10 +166,10 @@ function Start({ kept, onStart }: { kept: Kept[]; onStart: (m: Mode) => void }) 
           </button>
         </div>
         <div className="pill-row">
-          <button type="button" className="pill pill--filled" onClick={() => onStart({ by: 'year', year })}>
+          <button type="button" className="pill pill--filled" onClick={() => onStart({ by: 'year', year, game })}>
             Start in {year}
           </button>
-          <button type="button" className="pill" onClick={() => onStart({ by: 'year', year: randomYear() })}>
+          <button type="button" className="pill" onClick={() => onStart({ by: 'year', year: randomYear(), game })}>
             Surprise me
           </button>
         </div>
@@ -187,28 +179,12 @@ function Start({ kept, onStart }: { kept: Kept[]; onStart: (m: Mode) => void }) 
         <span className="label">By kind of film</span>
         <div className="chips saveone__genres">
           {GENRES.map((g) => (
-            <button key={g.id} type="button" className="chip" onClick={() => onStart({ by: 'genre', genre: g.id, decade: decade() })}>
+            <button key={g.id} type="button" className="chip" onClick={() => onStart({ by: 'genre', genre: g.id, decade: decade(), game })}>
               {g.name}
             </button>
           ))}
         </div>
       </section>
-
-      {kept.length > 0 && (
-        <section className="saveone__shelf">
-          <span className="label">Your shelf · {kept.length}</span>
-          <ul className="shelf">
-            {kept.map((k) => (
-              <li key={k.id}>
-                <a href={`https://letterboxd.com/tmdb/${k.id}/`} target="_blank" rel="noreferrer" className="shelf__item">
-                  <img src={poster(k.p, 'w185')} alt={`${k.t} (${k.y})`} loading="lazy" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="saveone__note">Saved on this device only. Tap a poster to open it on Letterboxd.</p>
-        </section>
-      )}
 
       <p className="saveone__credit">Posters and film data from TMDB.</p>
     </>
@@ -226,6 +202,8 @@ function Play({ all, mode, setMode }: { all: Film[]; mode: Mode; setMode: (m: Mo
   const [round, setRound] = useState<Round>(make)
   const [chosen, setChosen] = useState<Film | null>(null)
   const [count, setCount] = useState(1)
+  const [score, setScore] = useState({ right: 0, played: 0 })
+  const rate = mode.game === 'rate'
   const modeKey = mode.by === 'year' ? `y${mode.year}` : `g${mode.genre}-${mode.decade}`
 
   // A new round whenever the year or decade changes.
@@ -240,22 +218,32 @@ function Play({ all, mode, setMode }: { all: Film[]; mode: Mode; setMode: (m: Mo
   const pick = (f: Film) => {
     if (chosen) return
     setChosen(f)
-    keep(f)
+    if (rate) {
+      const won = f.id === best(round.films).id
+      setScore((s) => ({ right: s.right + (won ? 1 : 0), played: s.played + 1 }))
+      if (won) sound.right()
+      else sound.wrong()
+    } else {
+      sound.stamp()
+    }
+    // The ratings tick in one by one.
+    round.films.forEach((_, i) => sound.click(0.5 + i * 0.09))
   }
 
   const next = () => {
     if (mode.by === 'year') setMode({ ...mode, year: mode.year >= LAST ? FIRST : mode.year + 1 })
-    else setMode({ ...mode, decade: mode.decade + 10 > LAST ? 1960 : mode.decade + 10 })
+    else setMode({ ...mode, decade: mode.decade + 10 > LAST ? 1970 : mode.decade + 10 })
   }
   const prev = () => {
     if (mode.by === 'year') setMode({ ...mode, year: Math.max(FIRST, mode.year - 1) })
-    else setMode({ ...mode, decade: Math.max(1960, mode.decade - 10) })
+    else setMode({ ...mode, decade: Math.max(1970, mode.decade - 10) })
   }
   const again = () => {
     setRound(make())
     setChosen(null)
   }
 
+  const top = best(round.films)
   const year = mode.by === 'year' ? mode.year : null
   const ours = year ? alsoThen(year) : undefined
   const moment = chosen ? momentByTmdb.get(chosen.id) : undefined
@@ -264,12 +252,14 @@ function Play({ all, mode, setMode }: { all: Film[]; mode: Mode; setMode: (m: Mo
     <>
       <div className="today__eyebrow">
         <span className="label">Round {count}</span>
-        <span className="label label--red">{chosen ? 'Saved' : 'Pick one'}</span>
+        <span className="label label--red">
+          {rate ? (score.played ? `${score.right} of ${score.played} right` : 'Pick the top one') : chosen ? 'Saved' : 'Pick one'}
+        </span>
       </div>
       <h2 className="saveone__title">{round.title}</h2>
 
-      <ul className={`posters${chosen ? ' is-chosen' : ''}`}>
-        {round.films.map((f) => (
+      <ul className={`posters${chosen ? ' is-chosen is-revealed' : ''}`}>
+        {round.films.map((f, i) => (
           <li key={f.id}>
             <button
               type="button"
@@ -283,7 +273,13 @@ function Play({ all, mode, setMode }: { all: Film[]; mode: Mode; setMode: (m: Mo
                 {f.t}
                 {mode.by === 'genre' && <span className="poster__year"> · {f.y}</span>}
               </span>
-              {chosen?.id === f.id && <span className="poster__stamp">Saved</span>}
+              {chosen?.id === f.id && <span className="poster__stamp">{rate ? (f.id === top.id ? 'Right' : 'Your pick') : 'Saved'}</span>}
+              {chosen && (
+                <span className={`poster__rating${f.id === top.id ? ' is-top' : ''}`} style={{ '--i': i, '--r': f.r / 10 } as CSSProperties}>
+                  <span className="poster__bar" />
+                  <span className="poster__score">{f.r.toFixed(1)}</span>
+                </span>
+              )}
             </button>
           </li>
         ))}
@@ -291,9 +287,8 @@ function Play({ all, mode, setMode }: { all: Film[]; mode: Mode; setMode: (m: Mo
 
       {chosen && (
         <div className="saveone__after">
-          <p className="saveone__line">
-            You saved <strong>{chosen.t}</strong>. It’s on your shelf.
-          </p>
+          <p className="saveone__line">{verdict(chosen, top, rate)}</p>
+          <p className="saveone__note">Audience ratings out of 10, from TMDB users.</p>
           {moment && (
             <button type="button" className="textlink" onClick={() => go(`/today/m/${moment}`)}>
               There’s a moment for {chosen.t} →

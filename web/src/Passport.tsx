@@ -4,6 +4,7 @@ import { cityName, getMoment, kindLabel, placeLabel, readPassport, schedule, tit
 import { go } from './router'
 import { useNotes } from './notes'
 import { useSaved } from './saved'
+import { setSound, useSoundOn } from './sound'
 
 /**
  * Every moment you open stamps its city and year here, on this device only.
@@ -19,6 +20,7 @@ export function Passport({ start = 'stamps' }: { start?: View }) {
     .map(getMoment)
     .filter((m): m is Moment => !!m)
   const notes = useNotes()
+  const soundOn = useSoundOn()
   const noted = Object.entries(notes)
     .sort(([, a], [, b]) => b.updated.localeCompare(a.updated))
     .map(([id, n]) => ({ m: getMoment(id), n }))
@@ -122,6 +124,9 @@ export function Passport({ start = 'stamps' }: { start?: View }) {
             Nothing saved yet. Tap the heart on a moment and it will show up here, saved on this device only.
           </p>
         )}
+        <button type="button" className="textlink passport__sound" onClick={() => setSound(!soundOn)}>
+          Sounds: {soundOn ? 'on' : 'off'}
+        </button>
         <p className="credits">
           Film data and images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
           City maps © OpenStreetMap contributors. Song previews from Apple Music.

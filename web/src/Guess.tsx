@@ -14,6 +14,7 @@ import {
   type GuessRecord,
 } from './extras'
 import { back, go } from './router'
+import { sound } from './sound'
 
 /**
  * Guess the moment: today's map with no names on it, and the year. Pick the
@@ -35,6 +36,8 @@ export function Guess({ today }: { today: Date }) {
     const next = { id: m.id, tries: [...rec.tries, p], solved: p === right }
     setRec(next)
     saveGuess(day, next)
+    if (next.solved) sound.right()
+    else sound.wrong()
   }
 
   const share = async () => {
@@ -51,8 +54,8 @@ export function Guess({ today }: { today: Date }) {
   }
 
   const clues = [
-    `It’s a ${kindLabel[m.kind].toLowerCase()} moment.`,
-    `It’s in ${m.primary_location.country}.`,
+    `It’s a ${kindLabel[m.kind].toLowerCase()} moment. The map now shows parks, stadiums and famous places.`,
+    `It’s in ${m.primary_location.country}. The map has pulled back to show the towns around it.`,
   ]
 
   return (
@@ -71,7 +74,12 @@ export function Guess({ today }: { today: Date }) {
 
         <div className="hero">
           <div className="hero__map guess__map">
-            <CityMap momentId={m.id} label={over ? right : 'today’s mystery place'} />
+            <CityMap
+              key={over ? 'over' : wrong}
+              momentId={m.id}
+              label={over ? right : 'today’s mystery place'}
+              detail={over ? 'full' : wrong === 0 ? 'bare' : wrong === 1 ? 'landmarks' : 'wide'}
+            />
           </div>
           <YearRoll year={yearOf(m)} />
         </div>

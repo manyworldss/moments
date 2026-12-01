@@ -50,6 +50,7 @@
   font-weight: 700;
   text-transform: uppercase;
   text-align: center;
+  container-type: inline-size;
 }
 .board__top, .board__bottom { font-size: var(--t-label); letter-spacing: 0.16em; color: #9c9484; }
 .board__top { color: #8f9c50; }
@@ -60,7 +61,8 @@
   place-items: center;
   min-width: 0.78em;
   padding: 0.08em 0.06em;
-  font-size: clamp(34px, 11vw, 48px);
+  /* Long names shrink so they always fit across the board. */
+  font-size: min(48px, calc(88cqw / (var(--len, 6) * 0.9)));
   line-height: 1;
   border-radius: 3px;
   background:

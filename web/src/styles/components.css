@@ -377,3 +377,29 @@
 /* ── The place: map, year and location ──────────────── */
 .place { display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
 .place .hero__tags { margin-top: 0; }
+
+/* Clue layers: landmarks, and the zoomed-out view */
+.citymap__park { fill: var(--green); opacity: 0.55; }
+.citymap__stadium { fill: var(--paper); opacity: 0.5; }
+.citymap__landmark rect { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
+.citymap__landmark text, .citymap__place text {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--paper);
+  stroke: var(--map-land, var(--ink));
+  stroke-width: 3.5px;
+  paint-order: stroke;
+}
+.citymap__place circle { fill: var(--paper); }
+.citymap__river { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-opacity: 0.55; }
+.citymap__frame { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.citymap__clue, .citymap__landmark { animation: line-in 600ms ease-out both; }
+.citymap__wide { animation: pull-back 1100ms cubic-bezier(0.3, 0.6, 0.2, 1) both; }
+.citymap__wide .citymap__place { animation: line-in 500ms ease-out 900ms both; }
+@keyframes pull-back { from { transform: scale(var(--zoom)); } }
+@media (prefers-reduced-motion: reduce) {
+  .citymap__clue, .citymap__landmark, .citymap__wide, .citymap__wide .citymap__place { animation: none; }
+}

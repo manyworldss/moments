@@ -119,7 +119,7 @@ export function TodayHub({ today }: { today: Date }) {
         ) : (
           <button type="button" className="feature feature--guess" onClick={() => go('/today/guess')}>
             <span className="feature__map">
-              <CityMap momentId={highlight.id} label="today’s mystery place" />
+              <CityMap momentId={highlight.id} label="today’s mystery place" detail="bare" />
             </span>
             <span className="feature__body">
               <span className="label">Moments #{day}</span>
@@ -150,7 +150,7 @@ export function TodayHub({ today }: { today: Date }) {
             <span className="label label--red">On this day</span>
             <span className="onthisday__title">{titleOf(a)}</span>
             <span className="onthisday__when">
-              {today.getFullYear() - yearOf(a)} years ago today · {cityName(a.primary_location) || a.primary_location.country}
+              {today.getFullYear() - Number(a.date.slice(0, 4))} years ago today · {cityName(a.primary_location) || a.primary_location.country}
             </span>
           </button>
         ))}

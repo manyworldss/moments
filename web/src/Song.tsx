@@ -2,17 +2,35 @@ import { useEffect, useRef, useState } from 'react'
 import type { Song } from './links'
 
 /**
- * A song to play while reading. It streams Apple's 30-second preview, and
- * only when someone presses play, so nothing is fetched from Apple before
- * that. The full song is one tap away in Apple Music.
+ * A song to play while reading. It streams a 30-second preview from Apple or
+ * Deezer, and the audio only loads when someone presses play. The full song
+ * is one tap away.
  */
 export function SongPlayer({ song }: { song: Song }) {
   const audio = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
 
+  const [src, setSrc] = useState(song.preview)
+  const source = song.deezer ? 'Deezer' : 'Apple Music'
+
   // Stop when the moment changes or the screen closes.
   useEffect(() => () => audio.current?.pause(), [])
+
+  // Deezer links expire after a few minutes, so ask for a fresh one now.
+  useEffect(() => {
+    if (!song.deezer) return
+    let live = true
+    fetch(`/deezer/track/${song.deezer}`)
+      .then((r) => r.json())
+      .then((d: { preview?: string }) => {
+        if (live && d.preview) setSrc(d.preview)
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [song.deezer])
 
   const toggle = () => {
     const a = audio.current
@@ -40,18 +58,18 @@ export function SongPlayer({ song }: { song: Song }) {
         <span className="song__artist">{song.artist}</span>
       </div>
       <a className="textlink song__link" href={song.url} target="_blank" rel="noopener noreferrer">
-        Apple Music ↗
+        {source} ↗
       </a>
       <audio
         ref={audio}
-        src={song.preview}
+        src={src}
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setProgress(0)}
         onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 30))}
       />
-      <p className="song__note">30-second preview from Apple Music. It only loads when you press play.</p>
+      <p className="song__note">30-second preview from {source}. The audio only loads when you press play.</p>
     </section>
   )
 }

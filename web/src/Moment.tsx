@@ -3,7 +3,7 @@ import { DepartureBoard, TypeIn } from './Arrival'
 import { useArrival } from './useArrival'
 import { CityMap, YearRoll } from './CityMap'
 import { linksFor } from './links'
-import { AlsoHere, WhereWereYou } from './MomentExtras'
+import { AlsoHere, PairedWith, WhereWereYou } from './MomentExtras'
 import { SongPlayer } from './Song'
 import { focusFor, stillFor } from './stills'
 import { AppHeader, Fields, FilmFrame, SaveButton, Scoreboard, TabBar } from './components'
@@ -77,9 +77,9 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
           ]
         : [
             { label: 'Artist', value: moment.event.people.join(', ') },
-            { label: 'Event', value: moment.event.competition },
-            { label: 'Venue', value: moment.event.venue },
-            { label: 'Date', value: formatDay(moment.date) },
+            { label: moment.event.date_label ? 'Album' : 'Event', value: moment.event.competition },
+            { label: moment.event.date_label ? 'Where' : 'Venue', value: moment.event.venue },
+            { label: moment.event.date_label ?? 'Date', value: formatDay(moment.date) },
           ]
 
   return (
@@ -206,6 +206,8 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
         {!moment.read && <p className="thesis">{moment.location_thesis}</p>}
 
         <WhereWereYou key={moment.id} moment={moment} />
+
+        <PairedWith moment={moment} tab={tab} />
 
         <AlsoHere moment={moment} tab={tab} />
 

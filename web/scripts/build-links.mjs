@@ -22,6 +22,29 @@ const out = join(here, '..', 'src', 'links.json')
 const SONGS = {
   'in-the-mood-for-love-hong-kong-2000': 641605071, // Yumeji's Theme, Shigeru Umebayashi
   'dmx-woodstock-rome-1999': 1434901439, // Ruff Ryders' Anthem, DMX
+  'lauryn-hill-kingston-1998': 1276760748, // Doo Wop (That Thing)
+  'outkast-source-awards-new-york-1995': 266365447, // Player's Ball
+  'wu-tang-staten-island-1993': 1746566980, // C.R.E.A.M.
+  'mobb-deep-queensbridge-1995': 255345554, // Shook Ones, Pt. II
+  'fleetwood-mac-sausalito-1976': 594061856, // Dreams
+  'sade-live-aid-wembley-1985': 1756137099, // Your Love Is King, live at Live Aid
+  'mac-miller-pittsburgh-2011': 1846449965, // Frick Park Market
+  'daft-punk-coachella-indio-2006': 697196125, // Veridis Quo
+  'dangelo-voodoo-new-york-2000': 1440841917, // Untitled (How Does It Feel)
+  'kate-bush-east-wickham-1985': 1675375090, // Running Up That Hill
+  'the-weeknd-house-of-balloons-toronto-2011': 1558942156, // House of Balloons / Glass Table Girls (Original)
+  'leon-thomas-grammys-los-angeles-2024': 1770205275, // MUTT
+  'raye-brits-london-2024': 1668176885, // Escapism.
+  'steve-lacy-compton-2017': 1207820258, // Dark Red
+  'madvillainy-los-angeles-2004': 887699511, // Accordion
+  'khruangbin-burton-2015': 1098176721, // People Everywhere (Still Alive)
+  'tame-impala-currents-fremantle-2015': 1440838060, // Let It Happen
+}
+
+// Songs Apple doesn't have previews for: moment id → Deezer track id. Find one
+// with https://api.deezer.com/search?q=artist:"<artist>" track:"<song>"
+const DEEZER = {
+  'frank-ocean-fallon-new-york-2012': 97328578, // Pyramids, Frank Ocean
 }
 
 async function token() {
@@ -69,7 +92,7 @@ async function main() {
     links[id] = {
       ...links[id],
       song: {
-        title: curly(t.trackName.replace(/\s*\((?:Theme )?From .*\)$/i, '')),
+        title: curly(t.trackName.replace(/\s*\((?:Theme )?From .*\)$/i, '').replace(/\s*[([](?:feat\.|with ).*?[)\]]/i, '').replace(/\s*\(Live at .*\)$/i, ' (live)')),
         artist: curly(t.artistName),
         apple_id: t.trackId,
         preview: t.previewUrl,
@@ -77,6 +100,16 @@ async function main() {
       },
     }
     console.log(`${id}: ${t.trackName}, ${t.artistName}`)
+  }
+
+  for (const [id, track] of Object.entries(DEEZER)) {
+    const t = await getJson(`https://api.deezer.com/track/${track}`)
+    if (!t.id) {
+      console.log(`${id}: Deezer track ${track} not found`)
+      continue
+    }
+    links[id] = { ...links[id], song: { title: curly(t.title), artist: curly(t.artist.name), deezer: t.id, url: t.link } }
+    console.log(`${id}: ${t.title}, ${t.artist.name} (Deezer)`)
   }
 
   await writeFile(out, JSON.stringify(links, null, 2) + '\n')

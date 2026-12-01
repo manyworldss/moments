@@ -204,7 +204,7 @@ export function Scoreboard({ board, kind = 'sport' }: { board: SportMoment['even
         <span className="board__top" aria-hidden="true">
           {board.top}
         </span>
-        <span className="board__score" aria-hidden="true">
+        <span className="board__score" aria-hidden="true" style={{ '--len': board.score.length } as CSSProperties}>
           {[...board.score].map((c, i) => (
             <span key={i} className="board__cell" style={{ animationDelay: `${200 + i * 70}ms` }}>
               {c === ' ' ? ' ' : c}

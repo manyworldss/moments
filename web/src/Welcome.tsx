@@ -3,6 +3,7 @@ import { CityMap } from './CityMap'
 import { StillFilter } from './components'
 import { films, ratioValue } from './data'
 import { stillFor } from './stills'
+import { FlapTicker } from './FlapTicker'
 import { WorldDrift } from './WorldDrift'
 
 /**
@@ -78,12 +79,10 @@ export function Welcome({ onDone, start = -1 }: { onDone: () => void; start?: nu
           <span className="label">{todayLabel()}</span>
         </div>
         <div className="welcome__hero">
-          <h2 className="welcome__headline">
-            Film, sport
-            <br />and music,
-            <br />on a map.
-          </h2>
-          <p className="welcome__tagline">One moment a day, and the place and year it happened.</p>
+          <span className="label welcome__kicker">Now departing</span>
+          <FlapTicker />
+          <h2 className="welcome__headline">Film, sport and music, pinned to the place it happened.</h2>
+          <p className="welcome__tagline">One moment a day. A short read, a map, and a guess.</p>
           <button type="button" className="pill pill--filled welcome__begin" onClick={next}>
             Take a trip
             <span aria-hidden="true">→</span>

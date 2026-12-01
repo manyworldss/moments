@@ -1,15 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
-import { cityName, kindLabel, titleOf, yearOf, type Moment } from './data'
+import { cityName, getMoment, kindLabel, titleOf, yearOf, type Moment } from './data'
 import { aroundTheSameTime, nearby, type Related } from './extras'
 import { useNotes, writeNote } from './notes'
 import { go, type Tab } from './router'
 
+/** A hand-picked partner: two moments that belong together. */
+export function PairedWith({ moment, tab }: { moment: Moment; tab: Tab }) {
+  const p = moment.pairs_with
+  const other = p && getMoment(p.id)
+  if (!p || !other) return null
+  return (
+    <button type="button" className="pair" onClick={() => go(`/${tab}/m/${other.id}`)}>
+      <span className="pair__marks" aria-hidden="true">
+        <span className={`pair__mark pair__mark--${moment.kind}`} />
+        <span className={`pair__mark pair__mark--${other.kind}`} />
+      </span>
+      <span className="pair__body">
+        <span className="label label--red">Pairs with</span>
+        <span className="pair__title">{titleOf(other)}</span>
+        <span className="pair__note">{p.note}</span>
+      </span>
+      <span className="saved__go" aria-hidden="true">
+        →
+      </span>
+    </button>
+  )
+}
+
 /** Around the same time, and nearby: a few doors out of this moment, then it ends. */
 export function AlsoHere({ moment, tab }: { moment: Moment; tab: Tab }) {
+  const skip = (r: Related) => r.m.id !== moment.pairs_with?.id
   const groups: { title: string; items: Related[] }[] = [
-    { title: `Around ${yearOf(moment)}`, items: aroundTheSameTime(moment) },
-    { title: `Near ${cityName(moment.primary_location) || moment.primary_location.country}`, items: nearby(moment) },
-  ]
+    { title: `Around ${yearOf(moment)}`, items: aroundTheSameTime(moment, 3).filter(skip).slice(0, 2) },
+    { title: `Near ${cityName(moment.primary_location) || moment.primary_location.country}`, items: nearby(moment, 3).filter(skip).slice(0, 2) },
+  ].filter((g) => g.items.length > 0)
+  if (!groups.length) return null
   return (
     <section className="also" aria-label="Related moments">
       {groups.map((g) => (

@@ -4,7 +4,8 @@
 //
 // For each year, the 30 films with the most votes on TMDB (votes, not
 // ratings: the films most people saw, which is what brings memories back).
-// Stores the title, year, genres and poster path. Posters load from TMDB's
+// Stores the title, year, genres, poster path, and TMDB's audience rating
+// (out of 10) and vote count, for the reveal after you pick. Posters load from TMDB's
 // image server when shown. Needs TMDB_TOKEN in web/.env.local.
 
 import { readFile, writeFile } from 'node:fs/promises'
@@ -13,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, '..', 'src', 'saveone.json')
-const FROM = 1960
+const FROM = 1970
 const TO = new Date().getFullYear() - 1
 const PER_YEAR = 30
 
@@ -47,7 +48,7 @@ async function main() {
       const { results } = await get(`https://api.themoviedb.org/3/discover/movie?${q}`)
       for (const r of results) if (r.poster_path && got.length < PER_YEAR) got.push(r)
     }
-    for (const r of got) films.push({ id: r.id, t: curly(r.title), y, g: r.genre_ids, p: r.poster_path })
+    for (const r of got) films.push({ id: r.id, t: curly(r.title), y, g: r.genre_ids, p: r.poster_path, r: Math.round(r.vote_average * 10) / 10, v: r.vote_count })
     process.stdout.write(`${y} `)
   }
   await writeFile(out, JSON.stringify(films) + '\n')

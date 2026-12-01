@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { readPassport, titleOf, yearOf } from './data'
+import { readPassport, titleOf } from './data'
 import { dayNumber, MAX_TRIES, onThisDay, readGuess } from './extras'
 
 function greeting(d: Date) {
@@ -22,7 +22,7 @@ function personalLine(today: Date): string {
   }
   const anniversary = onThisDay(today)[0]
   if (anniversary) {
-    const years = today.getFullYear() - yearOf(anniversary)
+    const years = today.getFullYear() - Number(anniversary.date.slice(0, 4))
     return `${years} years ago today: ${titleOf(anniversary)}.`
   }
   const places = Object.keys(readPassport()).length

@@ -24,6 +24,8 @@ type Base = {
   read?: string[]
   /** The read is drafted and not yet checked. */
   read_draft?: boolean
+  /** A hand-picked partner moment, shown as a pair. */
+  pairs_with?: { id: string; note: string }
   facts: {
     historical_context: string
     cultural_moment: string
@@ -75,6 +77,8 @@ export type MusicMoment = Base & {
     people: string[]
     /** What the board shows: a heading, the big line, a footer. */
     board: { top: string; score: string; bottom: string }
+    /** "Released" when `date` is a release date rather than the day of the moment itself. */
+    date_label?: string
   }
 }
 
@@ -140,6 +144,8 @@ export function yearOf(m: Moment): number {
 
 /** "1936-08-03" → "3 Aug 1936" */
 export function formatDay(iso: string): string {
+  // Some moments only know the year.
+  if (/^\d{4}$/.test(iso)) return iso
   const [y, mo, d] = iso.split('-').map(Number)
   return new Date(Date.UTC(y, mo - 1, d)).toLocaleDateString('en-GB', {
     day: 'numeric',

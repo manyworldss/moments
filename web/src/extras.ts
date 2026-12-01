@@ -43,9 +43,9 @@ export function todaysMoment(today: Date): Moment {
 export const dayNumber = (today: Date) => daysSinceStart(today) + 1
 
 /** Sport and music moments whose date falls on today's month and day. */
-export function onThisDay(today: Date): Moment[] {
+export function onThisDay(today: Date): (Moment & { date: string })[] {
   const md = `${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
-  return schedule.filter((m) => m.kind !== 'film' && m.date.slice(5) === md)
+  return schedule.filter((m): m is Moment & { date: string } => m.kind !== 'film' && m.date.slice(5) === md)
 }
 
 // ── Related: around the same time, and nearby ──────────────
@@ -63,6 +63,7 @@ export function aroundTheSameTime(m: Moment, n = 2): Related[] {
   return schedule
     .filter((o) => o.id !== m.id)
     .map((o) => ({ o, d: yearOf(o) - y }))
+    .filter(({ d }) => Math.abs(d) <= 10)
     .sort((a, b) => Math.abs(a.d) - Math.abs(b.d) || a.d - b.d)
     .slice(0, n)
     .map(({ o, d }) => ({
@@ -76,6 +77,8 @@ export function nearby(m: Moment, n = 2): Related[] {
   return schedule
     .filter((o) => o.id !== m.id)
     .map((o) => ({ o, d: km(here, o.primary_location.coordinates) }))
+    // Only what's really nearby; a far-off "nearest" is just confusing.
+    .filter(({ d }) => d <= 1500)
     .sort((a, b) => a.d - b.d)
     .slice(0, n)
     .map(({ o, d }) => ({
