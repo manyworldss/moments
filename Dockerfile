@@ -7,7 +7,8 @@ COPY web/package.json web/package-lock.json ./web/
 RUN cd web && npm ci
 COPY data ./data
 COPY web ./web
-RUN cd web && npm run build
+# Stills are kept out of git; a build from GitHub downloads them here.
+RUN cd web && npm run fetch-stills && npm run build
 
 FROM caddy:2-alpine
 COPY Caddyfile /etc/caddy/Caddyfile
