@@ -6,7 +6,9 @@ import links from './links.json'
  * track id; its preview links expire, so a fresh one is fetched through our
  * server when the moment opens).
  */
-export type Song = { title: string; artist: string; url: string; apple_id?: number; preview?: string; deezer?: number }
+export type Song = { title: string; artist: string; url: string; apple_id?: number; preview?: string; deezer?: number
+  /** The album it's from: name, cover art URL, year. */
+  album?: string; art?: string; year?: string }
 export type Links = { tmdb?: number; imdb?: string | null; song?: Song }
 
 export function linksFor(id: string): Links {

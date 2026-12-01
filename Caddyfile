@@ -24,7 +24,7 @@
 	header {
 		# The only outside requests: TMDB posters, and song previews from Apple and
 		# Deezer when someone presses play. This makes the browser hold it to that.
-		Content-Security-Policy "default-src 'self'; img-src 'self' data: https://image.tmdb.org; media-src 'self' https://audio-ssl.itunes.apple.com https://*.dzcdn.net; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: https://image.tmdb.org https://*.mzstatic.com https://*.dzcdn.net; media-src 'self' https://audio-ssl.itunes.apple.com https://*.dzcdn.net; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 		Referrer-Policy "no-referrer"
 		X-Content-Type-Options "nosniff"
 		Permissions-Policy "geolocation=(), camera=(), microphone=()"

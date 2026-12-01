@@ -23,7 +23,10 @@
       "artist": "Shigeru Umebayashi",
       "apple_id": 641605071,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/1e/b4/8e1eb4b4-ca41-d608-31b8-b508253cefac/mzaf_12511313421681514115.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/yumejis-theme-theme-from-in-the-mood-for-love/641604420?i=641605071"
+      "url": "https://music.apple.com/us/album/yumejis-theme-theme-from-in-the-mood-for-love/641604420?i=641605071",
+      "album": "Yumeji’s Theme",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4c/91/18/4c911843-e35e-6710-b611-8cd48eb19ec6/cover.jpg/600x600bb.jpg",
+      "year": "2001"
     }
   },
   "kill-bill-vol-1-tokyo-2003": {
@@ -64,7 +67,10 @@
       "artist": "DMX",
       "apple_id": 1434901439,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/f6/0e/4af60eb1-1a21-4735-cc01-1f94f8786f49/mzaf_6613141070557975112.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/ruff-ryders-anthem/1434901425?i=1434901439"
+      "url": "https://music.apple.com/us/album/ruff-ryders-anthem/1434901425?i=1434901439",
+      "album": "It’s Dark and Hell Is Hot",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/13/34/46/13344685-5091-63b1-a1e1-d4eedd80867d/14UMGIM37102.rgb.jpg/600x600bb.jpg",
+      "year": "1998"
     }
   },
   "lauryn-hill-kingston-1998": {
@@ -73,7 +79,10 @@
       "artist": "Lauryn Hill",
       "apple_id": 1276760748,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/2c/70/d92c708f-1a4a-d022-e188-a75ecd762b75/mzaf_926740419110213225.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/doo-wop-that-thing/1276760743?i=1276760748"
+      "url": "https://music.apple.com/us/album/doo-wop-that-thing/1276760743?i=1276760748",
+      "album": "The Miseducation of Lauryn Hill",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/09/6b/55/096b55c4-ee8f-23bd-df8f-0ca0821f3028/886446727189.jpg/600x600bb.jpg",
+      "year": "1998"
     }
   },
   "outkast-source-awards-new-york-1995": {
@@ -82,7 +91,10 @@
       "artist": "Outkast",
       "apple_id": 266365447,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/9d/aa/eb9daa02-39f1-ca49-1ac1-9d86136c4b44/mzaf_13360985370741016954.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/players-ball/266365233?i=266365447"
+      "url": "https://music.apple.com/us/album/players-ball/266365233?i=266365447",
+      "album": "Southernplayalisticadillacmuzik",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/3a/06/3a3a066d-6e67-76e5-755c-b6488bf82912/730082601023.jpg/600x600bb.jpg",
+      "year": "1993"
     }
   },
   "wu-tang-staten-island-1993": {
@@ -91,7 +103,10 @@
       "artist": "Wu-Tang Clan",
       "apple_id": 1746566980,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/93/4b/52934bb9-33eb-ad5f-7eb2-e886c2cc2bfe/mzaf_12107165361818762194.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/c-r-e-a-m-feat-method-man-raekwon-inspectah-deck-buddha-monk/1746566237?i=1746566980"
+      "url": "https://music.apple.com/us/album/c-r-e-a-m-feat-method-man-raekwon-inspectah-deck-buddha-monk/1746566237?i=1746566980",
+      "album": "Enter the Wu-Tang (36 Chambers)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/20/1f/8c201f03-7617-2d8b-3d8d-e0ba2d55041b/196872123784.jpg/600x600bb.jpg",
+      "year": "1993"
     }
   },
   "mobb-deep-queensbridge-1995": {
@@ -100,7 +115,10 @@
       "artist": "Mobb Deep",
       "apple_id": 255345554,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/10/60/571060ce-34c0-5cfc-1fd7-c8561e3dbb01/mzaf_9181753456332060179.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/shook-ones-pt-ii/255342338?i=255345554"
+      "url": "https://music.apple.com/us/album/shook-ones-pt-ii/255342338?i=255345554",
+      "album": "The Infamous",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b0/2f/97/b02f976b-be3c-8f63-491e-f6503aacde02/078636648026.jpg/600x600bb.jpg",
+      "year": "1995"
     }
   },
   "fleetwood-mac-sausalito-1976": {
@@ -109,7 +127,10 @@
       "artist": "Fleetwood Mac",
       "apple_id": 594061856,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/37/e7/d437e72a-c41b-332c-f196-bee295a9d673/mzaf_11574904347171701919.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/dreams/594061854?i=594061856"
+      "url": "https://music.apple.com/us/album/dreams/594061854?i=594061856",
+      "album": "Rumours",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/600x600bb.jpg",
+      "year": "1977"
     }
   },
   "sade-live-aid-wembley-1985": {
@@ -118,7 +139,10 @@
       "artist": "Sade",
       "apple_id": 1756137099,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/5a/46/055a46dd-041c-4dc6-9ce2-4fdea0e796ad/mzaf_11442266122123003701.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/your-love-is-king-live-at-live-aid-wembley-stadium/1756134310?i=1756137099"
+      "url": "https://music.apple.com/us/album/your-love-is-king-live-at-live-aid-wembley-stadium/1756134310?i=1756137099",
+      "album": "Live Aid (Live, 13th July 1985)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/45/25/3a4525cd-46e8-7e44-5b81-ae9ca6300166/cover.jpg/600x600bb.jpg",
+      "year": "1985"
     }
   },
   "mac-miller-pittsburgh-2011": {
@@ -127,7 +151,10 @@
       "artist": "Mac Miller",
       "apple_id": 1846449965,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/aa/e9/55aae901-79dd-58f3-6fa1-1568298a1252/mzaf_13587016542011287692.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/frick-park-market/1846449959?i=1846449965"
+      "url": "https://music.apple.com/us/album/frick-park-market/1846449959?i=1846449965",
+      "album": "Blue Slide Park",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/9c/2f/e69c2f37-db93-bf74-2429-569d408c51da/881034912541.jpg/600x600bb.jpg",
+      "year": "2011"
     }
   },
   "daft-punk-coachella-indio-2006": {
@@ -136,7 +163,10 @@
       "artist": "Daft Punk",
       "apple_id": 697196125,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/cc/c4/e0ccc4af-ad90-59fe-9a7c-9c32d1a3c380/mzaf_2643765405421046671.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/veridis-quo/697194953?i=697196125"
+      "url": "https://music.apple.com/us/album/veridis-quo/697194953?i=697196125",
+      "album": "Discovery",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
+      "year": "2001"
     }
   },
   "dangelo-voodoo-new-york-2000": {
@@ -145,7 +175,10 @@
       "artist": "D’Angelo",
       "apple_id": 1440841917,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/cf/73/7bcf7371-4602-7fc5-1abb-271ad12793cd/mzaf_14567856399701536994.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/untitled-how-does-it-feel/1440841365?i=1440841917"
+      "url": "https://music.apple.com/us/album/untitled-how-does-it-feel/1440841365?i=1440841917",
+      "album": "Voodoo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/fd/be/cd/fdbecdf2-5bf5-09fc-8fab-6e93250ebda4/13ULAIM54464.rgb.jpg/600x600bb.jpg",
+      "year": "2000"
     }
   },
   "kate-bush-east-wickham-1985": {
@@ -154,7 +187,10 @@
       "artist": "Kate Bush",
       "apple_id": 1675375090,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/b4/87/9db487bc-9aa6-390d-911d-7e234bc227f0/mzaf_571823162673168934.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/running-up-that-hill-a-deal-with-god/1675375084?i=1675375090"
+      "url": "https://music.apple.com/us/album/running-up-that-hill-a-deal-with-god/1675375084?i=1675375090",
+      "album": "Hounds of Love",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2c/3e/c9/2c3ec991-0f6e-bec3-7eff-750f50c5b3a6/cover.jpg/600x600bb.jpg",
+      "year": "1985"
     }
   },
   "the-weeknd-house-of-balloons-toronto-2011": {
@@ -163,7 +199,10 @@
       "artist": "The Weeknd",
       "apple_id": 1558942156,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/e6/d9/d3e6d98c-8c62-f684-a231-0dbe32098272/mzaf_11979396189984577800.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/house-of-balloons-glass-table-girls-original/1558941834?i=1558942156"
+      "url": "https://music.apple.com/us/album/house-of-balloons-glass-table-girls-original/1558941834?i=1558942156",
+      "album": "House of Balloons",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/31/18/fa/3118fab0-90ea-2ae5-cf6c-bc64054ab9e3/21UMGIM21449.rgb.jpg/600x600bb.jpg",
+      "year": "2011"
     }
   },
   "leon-thomas-grammys-los-angeles-2024": {
@@ -172,7 +211,10 @@
       "artist": "Leon Thomas",
       "apple_id": 1770205275,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/84/88/df/8488df60-8511-75f1-aa5c-4e646c7d2e54/mzaf_15736667809532656061.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/mutt/1770204463?i=1770205275"
+      "url": "https://music.apple.com/us/album/mutt/1770204463?i=1770205275",
+      "album": "MUTT",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fe/ca/fb/fecafba2-eadc-75df-2758-28baa11b9f59/24UMGIM84760.rgb.jpg/600x600bb.jpg",
+      "year": "2024"
     }
   },
   "raye-brits-london-2024": {
@@ -181,7 +223,10 @@
       "artist": "RAYE & 070 Shake",
       "apple_id": 1668176885,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/5a/89/135a893e-034b-1d11-71c8-a1e6f848d169/mzaf_12638001538529638232.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/escapism/1668176872?i=1668176885"
+      "url": "https://music.apple.com/us/album/escapism/1668176872?i=1668176885",
+      "album": "Escapism.",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/5e/4d/87/5e4d87e1-2692-4262-f029-150cf601f2f5/197187195879.jpg/600x600bb.jpg",
+      "year": "2022"
     }
   },
   "steve-lacy-compton-2017": {
@@ -190,7 +235,10 @@
       "artist": "Steve Lacy",
       "apple_id": 1207820258,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/6d/b4/996db4d7-8541-a5b9-adb3-fc7b28874405/mzaf_14818602634994681575.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/dark-red/1207820151?i=1207820258"
+      "url": "https://music.apple.com/us/album/dark-red/1207820151?i=1207820258",
+      "album": "Steve Lacy’s Demo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6d/c2/86/6dc286d1-057e-c014-e42f-dbf4e829867b/5054526102712.jpg/600x600bb.jpg",
+      "year": "2017"
     }
   },
   "madvillainy-los-angeles-2004": {
@@ -199,7 +247,10 @@
       "artist": "Madvillain",
       "apple_id": 887699511,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/e1/ae/c8e1aefd-ad79-00f2-ef97-8cd50dee0fdd/mzaf_17712197089744905580.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/accordion/887699504?i=887699511"
+      "url": "https://music.apple.com/us/album/accordion/887699504?i=887699511",
+      "album": "Madvillainy",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2d/33/99/2d33992f-4550-269a-bab2-a2558996e5c3/816.jpg/600x600bb.jpg",
+      "year": "2004"
     }
   },
   "khruangbin-burton-2015": {
@@ -208,7 +259,10 @@
       "artist": "Khruangbin",
       "apple_id": 1098176721,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/dd/9e/74dd9ed2-e028-1d5f-e93c-97d8a1a2f4ce/mzaf_16110595999947330588.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/people-everywhere-still-alive/1098176465?i=1098176721"
+      "url": "https://music.apple.com/us/album/people-everywhere-still-alive/1098176465?i=1098176721",
+      "album": "The Universe Smiles Upon You",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/08/d9/24/08d924cf-3f00-268c-c772-58b7f96b5797/5060391090474_cover.jpg/600x600bb.jpg",
+      "year": "2015"
     }
   },
   "tame-impala-currents-fremantle-2015": {
@@ -217,7 +271,10 @@
       "artist": "Tame Impala",
       "apple_id": 1440838060,
       "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/68/1f/77681ffc-56e6-813c-e1bc-d94a9b5893c1/mzaf_570579359857462588.plus.aac.p.m4a",
-      "url": "https://music.apple.com/us/album/let-it-happen/1440838039?i=1440838060"
+      "url": "https://music.apple.com/us/album/let-it-happen/1440838039?i=1440838060",
+      "album": "Currents",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg",
+      "year": "2015"
     }
   },
   "frank-ocean-fallon-new-york-2012": {
@@ -225,7 +282,10 @@
       "title": "Pyramids",
       "artist": "Frank Ocean",
       "deezer": 97328578,
-      "url": "https://www.deezer.com/track/97328578"
+      "url": "https://www.deezer.com/track/97328578",
+      "album": "channel ORANGE",
+      "art": "https://cdn-images.dzcdn.net/images/cover/519400e29d268f449cf00af879e71af6/1000x1000-000000-80-0-0.jpg",
+      "year": "2012"
     }
   }
 }
