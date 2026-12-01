@@ -4,7 +4,7 @@ import { useArrival } from './useArrival'
 import { CityMap, YearRoll } from './CityMap'
 import { linksFor } from './links'
 import { SongPlayer } from './Song'
-import { stillFor } from './stills'
+import { focusFor, stillFor } from './stills'
 import { AppHeader, Fields, FilmFrame, SaveButton, Scoreboard, TabBar } from './components'
 import {
   categoryLabel,
@@ -113,6 +113,7 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
           <FilmFrame
             aspect={moment.film.aspect_ratio}
             still={stillFor(moment.id)}
+            focus={focusFor(moment.id)}
             alt={`A still from ${moment.film.title}`}
             develop={phase === 'board' ? 'hold' : phase === 'enter' ? 'run' : undefined}
           />

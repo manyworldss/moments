@@ -61,11 +61,14 @@ type Develop = 'hold' | 'run' | undefined
 export function FilmFrame({
   aspect,
   still,
+  focus = '50% 50%',
   alt,
   develop,
 }: {
   aspect: string
   still?: string
+  /** Where the still is anchored in the frame, as CSS object-position. */
+  focus?: string
   alt?: string
   /** During an arrival: 'hold' keeps the frame dark, 'run' develops it from ASCII. */
   develop?: Develop
@@ -93,11 +96,26 @@ export function FilmFrame({
         aria-pressed={raw}
         aria-label={raw ? 'Show the filtered still' : 'Show the original still'}
       >
-        <img src={still} alt={alt ?? ''} decoding="async" className={develop ? `is-${develop}` : undefined} />
+        <img
+          src={still}
+          alt={alt ?? ''}
+          decoding="async"
+          className={develop ? `is-${develop}` : undefined}
+          style={{ objectPosition: focus, transformOrigin: focus }}
+        />
         {develop && <AsciiDevelop src={still} ratio={ratioValue(aspect)} run={develop === 'run'} />}
         <span className="frame__ratio">{raw ? 'Original' : aspect}</span>
       </button>
-      <p className="frame__credit">Image from TMDB</p>
+      <div className="frame__foot">
+        <span className="frame__credit">Image from TMDB</span>
+        <button type="button" className="frame__toggle" onClick={() => setRaw(!raw)} aria-pressed={raw}>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" />
+          </svg>
+          {raw ? 'Moments colours' : 'Original colours'}
+        </button>
+      </div>
     </div>
   )
 }

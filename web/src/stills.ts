@@ -9,3 +9,17 @@ const files = import.meta.glob<string>('./stills/*.webp', { eager: true, query: 
 export function stillFor(id: string): string | undefined {
   return files[`./stills/${id}.webp`]
 }
+
+/**
+ * Where each still is anchored when the frame crops it (CSS object-position).
+ * The slow push-in zooms toward the same point, so what matters stays in view.
+ * Stills not listed are centred.
+ */
+const FOCUS: Record<string, string> = {
+  // Keeps all three soldiers in the 2.39:1 frame, including the highest one.
+  'dune-part-two-liwa-2024': '50% 30%',
+}
+
+export function focusFor(id: string): string {
+  return FOCUS[id] ?? '50% 50%'
+}

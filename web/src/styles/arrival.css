@@ -218,5 +218,27 @@
 .saved__empty { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-mute); }
 
 /* ── Credits ────────────────────────────────────────── */
-.frame__credit { margin: 6px 0 0; font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--ink-mute); }
+.frame__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; }
+.frame__credit { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--ink-mute); }
+.frame__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* The slow push-in: every still drifts closer over about 20 seconds and back. */
+.frame__image--still img { animation: push-in 20s ease-in-out infinite alternate; }
+@keyframes push-in { to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .frame__image--still img { animation: none; } }
 .credits { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--ink-mute); }
