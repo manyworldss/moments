@@ -68,6 +68,16 @@
 * { box-sizing: border-box; }
 
 html, body { margin: 0; }
+/* Feel like an app, not a web page: no double-tap zoom, no rubber-band bounce
+   past the ends, no grey flash when tapping. */
+html {
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* iOS zooms into any field with text under 16px; keep them at 16. */
+textarea, input, select { font-size: max(16px, 1em); }
 
 body {
   background-color: var(--paper);
