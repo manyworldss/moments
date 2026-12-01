@@ -26,7 +26,7 @@ export function AppHeader({ where, onBack, trailing }: { where: string; onBack?:
 }
 
 function isDark() {
-  return document.documentElement.dataset.theme === 'dark'
+  return document.documentElement.dataset.theme !== 'light'
 }
 
 function ThemeToggle() {
