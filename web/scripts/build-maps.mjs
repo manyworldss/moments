@@ -34,6 +34,40 @@ const MAPS = {
   'a-clockwork-orange-london-1971': { span: [8, 5.6], lite: true },
   'kill-bill-vol-1-tokyo-2003': { span: [8, 5.6] },
   'beasts-of-no-nation-west-africa-2015': { span: [30, 21] },
+  'the-holdovers-boston-1970': { span: [8, 5.6], lite: true },
+  'memories-of-murder-hwaseong-1986': { span: [8, 5.6], lite: true },
+  'the-thing-antarctica-1982': { span: [6, 4.2], lite: true },
+  'dmx-woodstock-rome-1999': { span: [9, 6.3] },
+  'lauryn-hill-kingston-1998': { span: [8, 5.6] },
+  'outkast-source-awards-new-york-1995': { span: [6, 4.2], lite: true },
+  'wu-tang-staten-island-1993': { span: [8, 5.6], lite: true },
+  'mobb-deep-queensbridge-1995': { span: [6, 4.2], lite: true },
+  'fleetwood-mac-sausalito-1976': { span: [8, 5.6] },
+  'sade-live-aid-wembley-1985': { span: [8, 5.6], lite: true },
+  'mac-miller-pittsburgh-2011': { span: [6, 4.2], lite: true },
+  'daft-punk-coachella-indio-2006': { span: [8, 5.6] },
+  'frank-ocean-fallon-new-york-2012': { span: [5, 3.5], lite: true },
+  'dangelo-voodoo-new-york-2000': { span: [5, 3.5], lite: true },
+  'kate-bush-east-wickham-1985': { span: [6, 4.2], lite: true },
+  'the-weeknd-house-of-balloons-toronto-2011': { span: [5, 3.5], lite: true },
+  'leon-thomas-grammys-los-angeles-2024': { span: [6, 4.2], lite: true },
+  'raye-brits-london-2024': { span: [6, 4.2], lite: true },
+  'steve-lacy-compton-2017': { span: [6, 4.2], lite: true },
+  'madvillainy-los-angeles-2004': { span: [8, 5.6], lite: true },
+  'khruangbin-burton-2015': { span: [8, 5.6] },
+  'tame-impala-currents-fremantle-2015': { span: [6, 4.2] },
+  'dune-wadi-rum-2021': { span: [14, 9.8] },
+  'dune-part-two-liwa-2024': { span: [16, 11.2] },
+  'jesse-owens-berlin-1936': { center: [52.512, 13.27], span: [8, 5.6], lite: true },
+  'rumble-in-the-jungle-kinshasa-1974': { span: [9, 6.3], lite: true },
+  'andres-escobar-medellin-1994': { span: [8, 5.6], lite: true },
+  'drogba-plea-abidjan-2005': { span: [9, 6.3], lite: true },
+  'etoo-zaragoza-2006': { span: [6, 4.2], lite: true },
+  'istanbul-final-istanbul-2005': { span: [8, 5.6], lite: true },
+  'beckham-red-card-saint-etienne-1998': { span: [6, 4.2] },
+  'brazil-germany-belo-horizonte-2014': { span: [8, 5.6], lite: true },
+  'messi-world-cup-lusail-2022': { span: [8, 5.6] },
+  'dani-alves-banana-villarreal-2014': { span: [4, 2.8] },
 }
 
 const W = 600 // viewBox width; height follows the span's aspect
@@ -44,12 +78,12 @@ const MINOR = new Set(['tertiary', 'secondary_link', 'tertiary_link', 'residenti
 
 // ── Fetch ────────────────────────────────────────────────
 
-async function overpass(id, bbox) {
-  const file = join(cacheDir, `${id}.json`)
-  if (existsSync(file)) return JSON.parse(await readFile(file, 'utf8'))
+const bboxOf = (bbox) => bbox.map((v) => v.toFixed(5)).join(',')
 
-  const [s, w, n, e] = bbox.map((v) => v.toFixed(5))
-  const query = `[out:json][timeout:180][bbox:${s},${w},${n},${e}];
+async function overpass(id, bbox) {
+  return fetchOverpass(
+    `${id}.json`,
+    `[out:json][timeout:180][bbox:${bboxOf(bbox)}];
 (
   way["natural"="coastline"];
   way["natural"="water"]; relation["natural"="water"];
@@ -57,7 +91,50 @@ async function overpass(id, bbox) {
   way["highway"~"^(${[...MAJOR, ...MINOR].join('|')})$"];
   way["railway"="rail"];
 );
-out geom;`
+out geom;`,
+  )
+}
+
+// Landmarks inside the frame: parks, stadiums and notable named places
+// (ones with a Wikidata entry), for the guess's first clue.
+async function overpassLandmarks(id, bbox) {
+  return fetchOverpass(
+    `${id}.landmarks.json`,
+    `[out:json][timeout:180][bbox:${bboxOf(bbox)}];
+(
+  way["leisure"="park"]["name"]; relation["leisure"="park"]["name"];
+  way["leisure"="stadium"]; relation["leisure"="stadium"];
+  way["aeroway"="aerodrome"];
+  nwr["wikidata"]["name"]["tourism"~"^(attraction|museum)$"];
+  nwr["wikidata"]["name"]["historic"~"^(monument|memorial|castle|fort|palace)$"];
+  nwr["wikidata"]["name"]["leisure"="stadium"];
+  nwr["wikidata"]["name"]["man_made"~"^(tower|lighthouse|bridge)$"];
+  nwr["wikidata"]["name"]["amenity"~"^(place_of_worship|university)$"];
+);
+out geom;`,
+  )
+}
+
+// The zoomed-out view, for the guess's last clue: coast, big roads, rivers,
+// named lakes and the towns around.
+async function overpassWide(id, bbox) {
+  return fetchOverpass(
+    `${id}.wide.json`,
+    `[out:json][timeout:180][bbox:${bboxOf(bbox)}];
+(
+  way["natural"="coastline"];
+  way["highway"~"^(motorway|trunk)$"];
+  way["waterway"="river"];
+  way["natural"="water"]["name"]; relation["natural"="water"]["name"];
+  node["place"~"^(city|town)$"]["name"];
+);
+out geom;`,
+  )
+}
+
+async function fetchOverpass(name, query) {
+  const file = join(cacheDir, name)
+  if (existsSync(file)) return JSON.parse(await readFile(file, 'utf8'))
 
   for (let attempt = 1, wait = 10; attempt <= 6; attempt++, wait *= 2) {
     const res = await fetch(OVERPASS, {
@@ -239,6 +316,9 @@ function seaPolygons(pieces, w, h) {
   return polys
 }
 
+// Long landmark names run off the map; keep the first few words.
+const short = (n) => (n.length <= 22 ? n : n.slice(0, 21).replace(/\s+\S*$/, '') + '…')
+
 // ── Build one map ────────────────────────────────────────
 
 async function build(id, moments) {
@@ -340,6 +420,109 @@ async function build(id, moments) {
     attribution: '© OpenStreetMap contributors',
   }
 
+  // ── Clue 1: landmarks inside the frame ──
+  const lm = await overpassLandmarks(id, bbox)
+  const parks = []
+  const stadiums = []
+  const spots = []
+  const ringsOf = (el) =>
+    el.type === 'way'
+      ? [el.geometry]
+      : (el.members ?? []).filter((m) => m.type === 'way' && m.role !== 'inner' && m.geometry).map((m) => m.geometry)
+  for (const el of lm.elements) {
+    const t = el.tags ?? {}
+    const rings = el.geometry || el.members ? joinWays(ringsOf(el).filter(Boolean)) : []
+    const projected = rings.map((r) => r.map(project)).filter((r) => r.length > 3)
+    if (t.leisure === 'park') projected.forEach((r) => parks.push(simplify(r, tol)))
+    if (t.leisure === 'stadium' || t.aeroway === 'aerodrome') projected.forEach((r) => stadiums.push(simplify(r, tol)))
+    if (t.wikidata && t.name) {
+      const pts = el.type === 'node' ? [project(el)] : projected.flat()
+      if (!pts.length) continue
+      const x = pts.reduce((a, p) => a + p[0], 0) / pts.length
+      const y = pts.reduce((a, p) => a + p[1], 0) / pts.length
+      if (x < 12 || x > W - 12 || y < 12 || y > H - 12) continue
+      // Famous first: stadiums and sights, then universities, then churches.
+      const weight = t.leisure === 'stadium' ? 0 : t.amenity === 'university' ? 2 : t.amenity ? 3 : 1
+      spots.push({ x: r1(x), y: r1(y), name: short(t['name:en'] ?? t.name), rank: weight + (t.wikipedia ? 0 : 2) })
+    }
+  }
+  // A few, spread out, best-known first.
+  spots.sort((a, b) => a.rank - b.rank)
+  const kept = []
+  for (const sp of spots) {
+    if (kept.length >= 6) break
+    if (kept.some((k) => Math.hypot(k.x - sp.x, k.y - sp.y) < 70)) continue
+    if (Math.hypot(sp.x - out.dot[0], sp.y - out.dot[1]) < 24) continue
+    kept.push(sp)
+  }
+  out.parks = pathD(parks.map((r) => simplify(r, 0.8)), true)
+  out.stadiums = pathD(stadiums, true)
+  out.landmarks = kept.map(({ x, y, name }) => ({ x, y, name }))
+
+  // ── Clue 2: the zoomed-out view, same shape, ZOOM times wider ──
+  const ZOOM = Math.max(5, 40 / spanW)
+  const wpx = W / (spanW * ZOOM)
+  const wproject = (p) => [W / 2 + (p.lon - lon0) * kmPerDegLon * wpx, H / 2 - (p.lat - lat0) * kmPerDegLat * wpx]
+  const wbbox = [lat0 - padLat * ZOOM, lon0 - padLon * ZOOM, lat0 + padLat * ZOOM, lon0 + padLon * ZOOM]
+  const wide = await overpassWide(id, wbbox)
+  const wcoast = []
+  const wroads = []
+  const wrivers = []
+  const wlakes = []
+  const places = []
+  const here = (moment.primary_location.city ?? '').replace(/\s*\(.*\)/, '').split(',')[0].trim().toLowerCase()
+  for (const el of wide.elements) {
+    const t = el.tags ?? {}
+    if (el.type === 'node' && t.place) {
+      const [x, y] = wproject(el)
+      if (x < 20 || x > W - 20 || y < 14 || y > H - 14) continue
+      const name = t['name:en'] ?? t.name
+      // Never name the answer, or anything inside the close-up frame.
+      const inFrame = Math.abs(x - W / 2) < W / ZOOM / 2 + 6 && Math.abs(y - H / 2) < H / ZOOM / 2 + 6
+      if (inFrame || name.toLowerCase().includes(here) || (t.name ?? '').toLowerCase().includes(here)) continue
+      places.push({ x: r1(x), y: r1(y), name, big: t.place === 'city', pop: Number(t.population) || 0 })
+    } else if (el.type === 'way' && el.geometry) {
+      if (t.natural === 'coastline') wcoast.push(el.geometry)
+      else if (t.highway) wroads.push(el.geometry)
+      else if (t.waterway === 'river') wrivers.push(el.geometry)
+      else if (t.natural === 'water') wlakes.push(el.geometry.map(wproject))
+    } else if (el.type === 'relation' && t.natural === 'water') {
+      joinWays(ringsOf(el)).forEach((r) => wlakes.push(r.map(wproject)))
+    }
+  }
+  const wpieces = []
+  const wislands = []
+  for (const chain of joinWays(wcoast, { flip: false })) {
+    const pts = chain.map(wproject)
+    if (key(chain[0]) === key(chain.at(-1)) && pts.every(inside)) {
+      wislands.push(simplify(pts, 0.6))
+      continue
+    }
+    for (const piece of clipPolyline(pts, W, H)) {
+      const onEdge = (p) => p[0] <= 0.01 || p[0] >= W - 0.01 || p[1] <= 0.01 || p[1] >= H - 0.01
+      if (onEdge(piece[0]) && onEdge(piece.at(-1))) wpieces.push(simplify(piece, 0.6))
+    }
+  }
+  places.sort((a, b) => Number(b.big) - Number(a.big) || b.pop - a.pop)
+  const labels = []
+  for (const p of places) {
+    if (labels.length >= 7) break
+    if (labels.some((l) => Math.abs(l.x - p.x) < 110 && Math.abs(l.y - p.y) < 26)) continue
+    labels.push({ x: p.x, y: p.y, name: p.name })
+  }
+  const wlines = (ways) => ways.flatMap((w) => clipPolyline(w.map(wproject), W, H)).map((l) => simplify(l, 2.5))
+  out.wide = {
+    zoom: r1(ZOOM),
+    base: wpieces.length === 0 && wislands.length > 0 ? 'sea' : 'land',
+    sea: pathD(seaPolygons(wpieces, W, H), true),
+    land: pathD(wislands, true),
+    water: pathD(wlakes.filter((r) => r.length > 3).map((r) => simplify(r, 2.5)), true),
+    roads: pathD(wlines(wroads)),
+    rivers: pathD(wlines(wrivers)),
+    places: labels,
+    dot: wproject({ lat: dotLat, lon: dotLon }).map(r1),
+  }
+
   await mkdir(outDir, { recursive: true })
   const file = join(outDir, `${id}.json`)
   const text = JSON.stringify(out)
@@ -347,6 +530,10 @@ async function build(id, moments) {
   console.log(`  wrote src/maps/${id}.json (${(text.length / 1024).toFixed(0)} KB)`)
 }
 
-const moments = JSON.parse(await readFile(join(root, 'data', 'moments.json'), 'utf8'))
-const only = process.argv[2]
-for (const id of only ? [only] : Object.keys(MAPS)) await build(id, moments)
+const moments = [
+  ...JSON.parse(await readFile(join(root, 'data', 'moments.json'), 'utf8')),
+  ...JSON.parse(await readFile(join(root, 'data', 'sports.json'), 'utf8')),
+  ...JSON.parse(await readFile(join(root, 'data', 'music.json'), 'utf8')),
+]
+const only = process.argv.slice(2)
+for (const id of only.length ? only : Object.keys(MAPS)) await build(id, moments)

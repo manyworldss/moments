@@ -25,3 +25,6 @@ dist-ssr
 
 # Raw OpenStreetMap downloads (npm run maps)
 scripts/.osm-cache/
+
+# Film stills from TMDB (npm run stills): local testing only for now
+src/stills/*.webp

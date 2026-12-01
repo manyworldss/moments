@@ -5,7 +5,10 @@
       "city": "London",
       "country": "United Kingdom",
       "region": "Greater London",
-      "coordinates": [51.5074, -0.1278]
+      "coordinates": [
+        51.5074,
+        -0.1278
+      ]
     },
     "additional_locations": [],
     "year_set": 1971,
@@ -29,11 +32,20 @@
     },
     "connections": {
       "influenced_by": [],
-      "influenced": ["the-dark-knight-2008", "trainspotting-1996"],
+      "influenced": [
+        "the-dark-knight-2008",
+        "trainspotting-1996"
+      ],
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in London, 1971. Lead with the sensory atmosphere — a neo-futuristic London, the ultraviolence, the Ludovico technique. Then the cultural significance — Kubrick's adaptation of Anthony Burgess's novel became a flashpoint in the argument over violence, free will, and how much control a society should have over the people in it. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Drive My Car (2021) as a study of male consciousness and its discontents, though worlds apart in style and tone. Both films, in their own way, ask what it means to be human in a world that seems determined to strip us of our free will."
+    "curator_notes": "Pair this with Drive My Car (2021) as a study of male consciousness and its discontents, though worlds apart in style and tone. Both films, in their own way, ask what it means to be human in a world that seems determined to strip us of our free will. Withdrawal was Kubrick's own decision, not a ban (BBFC case study). UK release January 1972, US December 1971.",
+    "read": [
+      "A Clockwork Orange is set in a London a little in the future. Alex, played by Malcolm McDowell, leads a gang who beat and rob people at night and talk in a slang of their own. He loves Beethoven. After he’s caught, he’s offered a way out of prison: a treatment that makes him sick at the thought of violence, and at Beethoven too.",
+      "Stanley Kubrick made it from Anthony Burgess’s 1962 novel, and shot it around London and its edges, in buildings that were new at the time. Alex lives in the concrete blocks of Thamesmead, by the lake. The treatment centre is Brunel University in Uxbridge. The music is Beethoven, Rossini and Wendy Carlos’s synthesizer versions of them.",
+      "It came out at the end of 1971 and caused an argument right away, about whether films like it made people violent. In 1973, after threats against his family, Kubrick had it pulled from British cinemas himself. It wasn’t shown in the UK again until 2000, the year after he died."
+    ],
+    "read_draft": true
   },
   {
     "id": "beasts-of-no-nation-west-africa-2015",
@@ -41,7 +53,10 @@
       "city": "(Unnamed)",
       "country": "West Africa",
       "region": null,
-      "coordinates": [7.9465, -1.0232]
+      "coordinates": [
+        7.9465,
+        -1.0232
+      ]
     },
     "additional_locations": [],
     "year_set": 2015,
@@ -64,12 +79,24 @@
       "formal_innovation": "The film's cinematography is stunning, with sweeping shots of the West African landscape that contrast sharply with the brutal violence of the conflict. It also features an incredible performance by Idris Elba as the brutal warlord. The color grading is amongst the best ever from a movie set in Africa."
     },
     "connections": {
-      "influenced_by": ["beasts-of-no-nation-novel-2005", "apocalypse-now-1979"],
-      "influenced": ["12-years-a-slave-2013", "moonlight-2016"],
+      "influenced_by": [
+        "beasts-of-no-nation-novel-2005",
+        "apocalypse-now-1979"
+      ],
+      "influenced": [
+        "12-years-a-slave-2013",
+        "moonlight-2016"
+      ],
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in an unnamed West African country at war. Lead with the sensory atmosphere — the lush landscape, the brutal violence, the moment Agu is forced to become a soldier. Then the cultural significance — this is a Western film that tells the story of African children brutalized by war. Never name the country, the war, or a year. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Apocalypse Now as a study of the dehumanizing effects of war. Consider this when sequencing daily moments. Shot in Ghana, mostly around Koforidua; the coordinates are an anchor, not the setting."
+    "curator_notes": "Pair this with Apocalypse Now as a study of the dehumanizing effects of war. Consider this when sequencing daily moments. Shot in Ghana, mostly around Koforidua; the coordinates are an anchor, not the setting. Attah won the Marcello Mastroianni Award at Venice. 'Found playing football in Accra' is the common casting story; check wording. Elba's SAG win (Supporting Actor, 2016) not used; confirm before adding.",
+    "read": [
+      "Beasts of No Nation is about Agu, a boy in a West African country the film never names. When war reaches his village, soldiers kill his father and his brother. He runs into the bush and is found by a rebel unit led by a man everyone calls the Commandant, played by Idris Elba. The Commandant makes him a soldier.",
+      "The film doesn’t look away from what Agu is made to do, and doesn’t make him a hero either. It’s based on Uzodinma Iweala’s 2005 novel. Cary Joji Fukunaga directed it and filmed it himself, in Ghana, mostly around Koforidua. Abraham Attah, who plays Agu, had never acted before. He was found playing football in Accra.",
+      "It was Netflix’s first original film. It came out in October 2015, online and in a few cinemas on the same day, and the big American cinema chains refused to show it. Attah won a prize for young actors at the Venice festival."
+    ],
+    "read_draft": true
   },
   {
     "id": "drive-my-car-hiroshima-2021",
@@ -77,13 +104,19 @@
       "city": "Hiroshima",
       "country": "Japan",
       "region": "Chūgoku",
-      "coordinates": [34.4155, 132.4576]
+      "coordinates": [
+        34.4155,
+        132.4576
+      ]
     },
     "additional_locations": [
       {
         "city": "Tokyo",
         "country": "Japan",
-        "coordinates": [35.6762, 139.6503],
+        "coordinates": [
+          35.6762,
+          139.6503
+        ],
         "role": "Yusuke's life before Hiroshima"
       }
     ],
@@ -107,12 +140,22 @@
       "formal_innovation": "Hamaguchi's deliberate pacing and understated direction create a contemplative atmosphere that invites viewers to immerse themselves in the characters' emotional journeys. The film's use of Chekhov's plays as a recurring motif adds layers of metatheatrical depth, exploring themes of identity, performance, and the search for meaning."
     },
     "connections": {
-      "influenced_by": ["chekhov-plays"],
+      "influenced_by": [
+        "chekhov-plays"
+      ],
       "influenced": [],
-      "contemporaries": ["oldboy-2003"]
+      "contemporaries": [
+        "oldboy-2003"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Hiroshima, 2021. Lead with the sensory atmosphere — the back seat of a red Saab 900 moving through a city that carries the weight of its history, and silences that say more than the dialogue. Then the weight of it — Yusuke rebuilding his life after a loss, one conversation at a time, while his cast rehearses Chekhov's Uncle Vanya in several languages at once. Avoid Wikipedia tone.",
-    "curator_notes": "This film is a must-watch for anyone interested in Japanese cinema, or in films that explore the complexities of the human condition and grief, communication, and the healing power of art."
+    "curator_notes": "This film is a must-watch for anyone interested in Japanese cinema, or in films that explore the complexities of the human condition and grief, communication, and the healing power of art. Busan to Hiroshima switch: several sources (Korea JoongAng Daily, Screen Daily). The incineration plant scene is the Naka plant by Yoshio Taniguchi; check the wording.",
+    "read": [
+      "Drive My Car follows Yusuke Kafuku, a stage actor and director. Two years after his wife dies, he goes to Hiroshima to put on Uncle Vanya at a theatre festival, with actors who each speak a different language. The festival won’t let him drive himself, so they give him a driver, a quiet young woman called Misaki, and she drives him back and forth in his red Saab.",
+      "Most of the film is the two of them in that car, mostly not talking, and then slowly talking. It’s based on a short story by Haruki Murakami. It’s three hours long, and the opening credits don’t come up until about forty minutes in.",
+      "It was meant to be set in Busan, in South Korea. The pandemic stopped that, so Ryusuke Hamaguchi moved it to Hiroshima. In one scene Misaki takes him to see the city’s waste plant, built in line with the Peace Memorial Park. It won the Oscar for Best International Feature in 2022, and was nominated for Best Picture."
+    ],
+    "read_draft": true
   },
   {
     "id": "friday-los-angeles-1995",
@@ -120,7 +163,10 @@
       "city": "Los Angeles",
       "country": "USA",
       "region": "California",
-      "coordinates": [34.0522, -118.2437]
+      "coordinates": [
+        34.0522,
+        -118.2437
+      ]
     },
     "additional_locations": [],
     "year_set": 1995,
@@ -143,12 +189,21 @@
       "formal_innovation": "Friday was one of the first movies to showcase black culture from a comedic standpoint. The movie was a comedy but when it got real, it got real. The balance was immaculate."
     },
     "connections": {
-      "influenced_by": ["do-the-right-thing-1989", "menace-ii-society-1993"],
+      "influenced_by": [
+        "do-the-right-thing-1989",
+        "menace-ii-society-1993"
+      ],
       "influenced": [],
       "contemporaries": []
     },
     "llm_narrative_seed": "Imagine it's a hot day in South Central Los Angeles, 1995. Hip hop culture is thriving and so is drug and gang violence. The perfect time for a stoner comedy about two friends who just want to chill on their porch, on their day off. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Menace II Society (1993) as 'the duality of life in the hood.'"
+    "curator_notes": "Pair this with Menace II Society (1993) as 'the duality of life in the hood.' 126th Street between Normandie and Halldale: Mental Floss and Cheat Sheet. Ice Cube's 'other side of the hood' intent is often quoted; wording is paraphrased.",
+    "read": [
+      "Friday is one day on one street in South Central Los Angeles. Craig has just been fired, on his day off. His friend Smokey has smoked the weed he was meant to sell, and now owes Big Worm $200 by ten o’clock that night. They sit on the porch and try to work out how to get it.",
+      "Ice Cube wrote it with DJ Pooh. He has said he wanted to show the other side of the neighbourhood, the funny everyday side, after a run of films about it that were all about violence. It was shot on 126th Street, the street where the director, F. Gary Gray, grew up, in about 20 days, for about $3.5 million. It was Gray’s first film. He’d made music videos before it, including Ice Cube’s It Was a Good Day.",
+      "It came out in April 1995 and made about $28 million. Chris Tucker as Smokey made him a star. It gave everyone a lot of lines, including “Bye, Felicia,” and two sequels."
+    ],
+    "read_draft": true
   },
   {
     "id": "in-the-mood-for-love-hong-kong-2000",
@@ -156,24 +211,39 @@
       "city": "Hong Kong",
       "country": "China",
       "region": "Wan Chai / Central",
-      "coordinates": [22.3193, 114.1694]
+      "coordinates": [
+        22.3193,
+        114.1694
+      ]
     },
     "additional_locations": [
       {
         "city": "Angkor Wat",
         "country": "Cambodia",
-        "coordinates": [13.4125, 103.867],
+        "coordinates": [
+          13.4125,
+          103.867
+        ],
         "role": "Where Chow Mo-wan goes to bury his secret — the physical end of longing"
       },
       {
         "city": "Singapore",
         "country": "Singapore",
-        "coordinates": [1.3521, 103.8198],
+        "coordinates": [
+          1.3521,
+          103.8198
+        ],
         "role": "Exile. The city where the affair that never happened is finally left behind"
       }
     ],
     "year_set": 1962,
     "year_released": 2000,
+    "read": [
+      "In the Mood for Love takes place in Hong Kong in 1962, among families who had moved there from Shanghai. Chow Mo-wan and Su Li-zhen rent rooms next door to each other in a crowded building. Slowly they work out that her husband and his wife are having an affair.",
+      "Most of the film happens in tight spaces: hallways, stairwells, rented rooms and the narrow street to a noodle stall. The two pass each other on the stairs again and again, often in slow motion, to the same piece of music, Shigeru Umebayashi’s “Yumeji’s Theme”. We never clearly see the faces of the husband and wife. The film is about what Chow and Su choose not to do.",
+      "Much of it was shot in Bangkok, because the Hong Kong streets of the early 1960s had mostly been rebuilt. Tony Leung won Best Actor at Cannes in 2000. In 2022, critics placed it fifth in Sight and Sound’s poll of the greatest films ever made."
+    ],
+    "read_draft": true,
     "location_thesis": "This is 1962 Hong Kong but it's really a specific pocket of it — Shanghainese expats living in identical cramped apartments, sharing walls, sharing silence. The geography of the film is claustrophobia by design.",
     "film": {
       "title": "In the Mood for Love",
@@ -187,14 +257,23 @@
     "category": "cultural_classic",
     "facts": {
       "historical_context": "Hong Kong 1962 — a Shanghainese diaspora community displaced by the Communist revolution, transplanted into a colony still under British rule. These are people carrying an entire culture in rented rooms. The political situation is backdrop, never stated. It's felt in every piece of furniture.",
-      "cultural_moment": "Wong Kar-wai shot for 15 months without a complete script. Maggie Cheung and Tony Leung were often told what to feel, not what to say. The film won Best Director at Cannes 2000 and landed like something that had always existed — immediately canonical.",
+      "cultural_moment": "Wong Kar-wai shot for 15 months without a complete script. Maggie Cheung and Tony Leung were often told what to feel, not what to say. Tony Leung won Best Actor at Cannes in 2000, and the film landed like something that had always existed — immediately canonical.",
       "why_it_matters": "It redefined what romantic cinema could do. This isn't about consummation, it's about restraint — what two people choose not to do and what that costs them. Shigeru Umebayashi's 'Yumeji's Theme' became one of the most recognizable cues in world cinema. The qipaos Maggie Cheung wears — 20 of them, all custom — became a cultural reference point for an entire aesthetic.",
       "formal_innovation": "Slow-motion used as emotional punctuation, not stylistic decoration. The camera never shows the spouses' faces — you feel their presence, never see them. The framing is almost suffocating: doorframes, staircases, narrow corridors. Space mirrors feeling."
     },
     "connections": {
-      "influenced_by": ["chungking-express-1994", "days-of-being-wild-1990"],
-      "influenced": ["2046-2004", "the-grandmaster-2013"],
-      "contemporaries": ["yi-yi-2000", "crouching-tiger-hidden-dragon-2000"]
+      "influenced_by": [
+        "chungking-express-1994",
+        "days-of-being-wild-1990"
+      ],
+      "influenced": [
+        "2046-2004",
+        "the-grandmaster-2013"
+      ],
+      "contemporaries": [
+        "yi-yi-2000",
+        "crouching-tiger-hidden-dragon-2000"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Hong Kong 1962. Lead with the sensory details — the stairwell they pass each other on, the smell of her food, the sound of rain on close walls. Then the weight of it — two people who have decided something without saying it out loud. No Wikipedia tone. Make it feel like standing in a narrow hallway.",
     "curator_notes": "Pair with Chungking Express to show Wong Kar-wai's evolution — from kinetic longing to still longing. The Yumeji's Theme cue alone is worth building a sequence around. Consider this as the entry point for the 'distance as intimacy' thread in the collection."
@@ -205,13 +284,19 @@
       "city": "Tokyo",
       "country": "Japan",
       "region": "Kantō",
-      "coordinates": [35.6762, 139.6503]
+      "coordinates": [
+        35.6762,
+        139.6503
+      ]
     },
     "additional_locations": [
       {
         "city": "Los Angeles",
         "country": "USA",
-        "coordinates": [34.0522, -118.2437],
+        "coordinates": [
+          34.0522,
+          -118.2437
+        ],
         "role": "Beatrix's American life — the past she's avenging"
       }
     ],
@@ -235,12 +320,26 @@
       "formal_innovation": "Anime sequence (animated by Production I.G), black-and-white shift during the climax, deliberate aspect-ratio play."
     },
     "connections": {
-      "influenced_by": ["lady-snowblood-1973", "lone-wolf-and-cub-1972"],
-      "influenced": ["atomic-blonde-2017", "john-wick-2014"],
-      "contemporaries": ["oldboy-2003"]
+      "influenced_by": [
+        "lady-snowblood-1973",
+        "lone-wolf-and-cub-1972"
+      ],
+      "influenced": [
+        "atomic-blonde-2017",
+        "john-wick-2014"
+      ],
+      "contemporaries": [
+        "oldboy-2003"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Tokyo 2003. Lead with the sensory atmosphere — neon, the House of Blue Leaves, the moment Beatrix arrives. Then the cultural significance — this is a Western film that takes Japanese cinema seriously. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Oldboy (2003) as 'the year Asian genre cinema went global.' Consider this when sequencing daily moments."
+    "curator_notes": "Pair this with Oldboy (2003) as 'the year Asian genre cinema went global.' Consider this when sequencing daily moments. Gonpachi is in Nishi-Azabu, Tokyo; one source wrongly says Shanghai. The set itself was built at a studio in Beijing (not yet confirmed by source). Eight weeks for the fight: Wikipedia.",
+    "read": [
+      "Kill Bill starts with a woman, the Bride, shot in the head at her own wedding rehearsal by her old gang. She wakes from a coma four years later, makes a list of the five people who did it, and goes after them one by one. Vol. 1 ends in Tokyo, with O-Ren Ishii, who now runs the city’s underworld.",
+      "The last half hour is one fight, at a restaurant called the House of Blue Leaves. The set was based on Gonpachi, a real restaurant in Nishi-Azabu in Tokyo. The Bride fights O-Ren’s gang, the Crazy 88, while the 5.6.7.8’s, a garage band from Tokyo, play on stage. It took eight weeks to film. Part of it switches to black and white.",
+      "Quentin Tarantino filled the film with the Japanese and Hong Kong films he grew up on, and O-Ren’s backstory is told as anime, made by Production I.G. It was meant to be one film. It came out in two, Vol. 1 in October 2003 and Vol. 2 the next spring."
+    ],
+    "read_draft": true
   },
   {
     "id": "sinners-clarksdale-2025",
@@ -248,7 +347,10 @@
       "city": "Clarksdale",
       "country": "USA",
       "region": "Mississippi",
-      "coordinates": [34.2001, -90.5709]
+      "coordinates": [
+        34.2001,
+        -90.5709
+      ]
     },
     "additional_locations": [],
     "year_set": 1932,
@@ -273,10 +375,18 @@
     "connections": {
       "influenced_by": [],
       "influenced": [],
-      "contemporaries": ["oldboy-2003"]
+      "contemporaries": [
+        "oldboy-2003"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in 1932 Mississippi delta. Lead with the sensory atmosphere — the juke joint, the music, the collision of black and asian cultures. Then the cultural significance — this is a Western film that takes Asian and Black culture seriously. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with From Dusk Till Dawn or Django."
+    "curator_notes": "Pair this with From Dusk Till Dawn or Django. Set around Clarksdale; filmed mostly in Louisiana, around New Orleans (to confirm). Shot on IMAX film and Ultra Panavision 70 (to confirm). 16 nominations: PBS, NBC, Variety.",
+    "read": [
+      "Sinners takes place over one day and one night in 1932, around Clarksdale, in the Mississippi Delta. Twin brothers, Smoke and Stack, both played by Michael B. Jordan, come home from Chicago with money they made working for gangsters. They buy an old sawmill from a white man and turn it into a juke joint for the Black people who work the fields around town.",
+      "Their young cousin Sammie plays the blues there on opening night. He’s so good that the music pulls in something from outside: a vampire called Remmick, who wants Sammie’s gift and starts turning people. Grace and Bo Chow, who run the Chinese grocery in town, are in it with them.",
+      "Ryan Coogler has said the film started with his uncle, who was from Mississippi and loved the blues. It came out in April 2025, was a big hit, and got 16 Oscar nominations, more than any film before it."
+    ],
+    "read_draft": true
   },
   {
     "id": "the-harder-they-fall-redwood-2021",
@@ -284,7 +394,10 @@
       "city": "Redwood (fictional)",
       "country": "USA",
       "region": "The American West",
-      "coordinates": [35.687, -105.9378]
+      "coordinates": [
+        35.687,
+        -105.9378
+      ]
     },
     "additional_locations": [],
     "year_set": null,
@@ -312,6 +425,212 @@
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in a frontier town in the American West. Lead with the sensory atmosphere — outlaws everywhere, the law nowhere to be found, and Nat Love's name already a legend. Then the cultural significance — this film puts black cowboys at the front of a genre that left them out of its history. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Django or The Hateful 8. Redwood and Maysville are invented towns, shot at Cerro Pelon Movie Ranch near Santa Fe; the coordinates point at Santa Fe."
+    "curator_notes": "Pair this with Django or The Hateful 8. Redwood and Maysville are invented towns, shot at Cerro Pelon Movie Ranch near Santa Fe; the coordinates point at Santa Fe. Not in rotation (no year_set). Title card wording: 'While the events of this story are fictional… These. People. Existed.' Real Nat Love was a cowboy, not an outlaw (Netflix Tudum).",
+    "read": [
+      "The Harder They Fall is a western. Nat Love is an outlaw who has spent his life looking for Rufus Buck, the man who killed his parents in front of him when he was a boy. When Buck gets out of prison, Nat gets his gang back together to go after him, in a town called Redwood.",
+      "The story is made up. The people mostly aren’t. Nat Love, Rufus Buck, Stagecoach Mary, Cherokee Bill, Bass Reeves and others were real Black men and women of the American West, a part of the West that westerns mostly left out. The film puts them together in a story that never happened, and says so on a title card at the start.",
+      "Jeymes Samuel, a British musician, directed it and wrote much of the music. Redwood isn’t real either. The town was built at a movie ranch outside Santa Fe, in New Mexico. It came out on Netflix in November 2021."
+    ],
+    "read_draft": true
+  },
+  {
+    "id": "the-holdovers-boston-1970",
+    "primary_location": {
+      "city": "Boston",
+      "country": "USA",
+      "region": "Massachusetts",
+      "coordinates": [
+        42.3567,
+        -71.061
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1970,
+    "year_released": 2023,
+    "location_thesis": "A boarding school in New England over Christmas 1970, and one day trip to Boston. The school, Barton Academy, isn’t real. It was put together from five real campuses around Massachusetts.",
+    "read": [
+      "The Holdovers takes place over Christmas in 1970, at a boarding school in New England. Paul Hunham, a classics teacher the students can’t stand, has to stay on campus with the boys who can’t go home. One of them, Angus Tully, ends up alone with him and with Mary Lamb, the school’s cook, whose son was recently killed in Vietnam.",
+      "Late in the film the three of them take a trip to Boston, which is where this moment is pinned. They stop at a used bookshop, the Brattle Book Shop in the still above, and Angus visits his father. Barton Academy isn’t a real school. It was put together from five campuses around Massachusetts, and Alexander Payne has said there isn’t a single set in the film.",
+      "It was made to look and sound like a film from the 1970s, down to the old studio logos at the start. Da’Vine Joy Randolph won the Oscar for Best Supporting Actress for playing Mary. It was Dominic Sessa’s first film role."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "The Holdovers",
+      "director": "Alexander Payne",
+      "runtime_minutes": 133,
+      "language": "English",
+      "aspect_ratio": "1.66:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Christmas 1970, with the Vietnam War still going. Mary’s son Curtis was killed there.",
+      "cultural_moment": "Released in 2023 and nominated for Best Picture. Da’Vine Joy Randolph won Best Supporting Actress.",
+      "why_it_matters": "A small, funny, sad film about three people who don’t want to be stuck together, made to feel like it came out in the decade it’s set in."
+    },
+    "curator_notes": "Pinned at the Brattle Book Shop in Boston, from the trip into the city. Barton Academy is fictional, built from Groton, Northfield Mount Hermon, Deerfield, St. Mark’s and Fairhaven High School."
+  },
+  {
+    "id": "dune-wadi-rum-2021",
+    "primary_location": {
+      "city": "Wadi Rum",
+      "country": "Jordan",
+      "region": "Aqaba",
+      "coordinates": [
+        29.5765,
+        35.4206
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2021,
+    "year_released": 2021,
+    "location_thesis": "Arrakis is a desert planet that doesn’t exist, so the moment is pinned where much of its desert was filmed: Wadi Rum, in southern Jordan.",
+    "read": [
+      "Dune follows Paul Atreides, whose family is sent to rule Arrakis, a desert planet and the only source of the most valuable substance in the universe. Soon after they arrive, a rival house and the emperor turn on them, and Paul and his mother escape into the desert.",
+      "Arrakis isn’t a real place, so this moment is pinned where much of its desert was filmed: Wadi Rum, in southern Jordan. Denis Villeneuve also filmed dunes in the desert outside Abu Dhabi. A lot of the rock and sand on screen is real, not only effects.",
+      "Dune came out in October 2021, in cinemas and on HBO Max in the US on the same day. It won six Oscars, including for Greig Fraser’s cinematography and Hans Zimmer’s score. It only covers the first half of the book. Part Two finishes it."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "Dune",
+      "director": "Denis Villeneuve",
+      "runtime_minutes": 155,
+      "language": "English",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Arrakis is fictional. Its desert was filmed in Wadi Rum, Jordan, and near Abu Dhabi.",
+      "cultural_moment": "Released in October 2021, in cinemas and on HBO Max in the US on the same day. It won six Oscars.",
+      "why_it_matters": "Frank Herbert’s 1965 novel had a reputation for being hard to film. This version made it work by splitting the book into two films."
+    },
+    "curator_notes": "Coordinates are an anchor, not the setting: Wadi Rum village, Jordan."
+  },
+  {
+    "id": "dune-part-two-liwa-2024",
+    "primary_location": {
+      "city": "Liwa",
+      "country": "UAE",
+      "region": "Abu Dhabi",
+      "coordinates": [
+        23.1,
+        53.77
+      ]
+    },
+    "additional_locations": [
+      {
+        "city": "Wadi Rum",
+        "country": "Jordan",
+        "coordinates": [
+          29.5765,
+          35.4206
+        ],
+        "role": "Where some of the rockier desert was filmed, as in the first film"
+      }
+    ],
+    "year_set": 2024,
+    "year_released": 2024,
+    "location_thesis": "Arrakis again. This time the moment is pinned in the Liwa desert in Abu Dhabi, where the crew spent about a month filming the dunes.",
+    "read": [
+      "Dune: Part Two picks up right where the first film ends. Paul and his mother are living with the Fremen, the desert people of Arrakis. Paul falls in love with Chani, and more of the Fremen start to treat him as a prophet.",
+      "This moment is pinned in the Liwa desert in Abu Dhabi, where the crew spent about a month filming the dunes. Some of the rockier desert was filmed in Wadi Rum in Jordan again. The scenes on the Harkonnen home world, Giedi Prime, were shot in black and white with an infrared camera.",
+      "Early in the film, Harkonnen soldiers float up a rock face under an orange sky, which is the still above. Dune: Part Two came out in March 2024 and won Oscars for Best Sound and Best Visual Effects."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "Dune: Part Two",
+      "director": "Denis Villeneuve",
+      "runtime_minutes": 166,
+      "language": "English",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Arrakis is fictional. Its dunes were filmed in the Liwa desert in Abu Dhabi, and its rock in Wadi Rum, Jordan.",
+      "cultural_moment": "Released in March 2024. It won Oscars for Best Sound and Best Visual Effects.",
+      "why_it_matters": "It finishes the story the first film started, from the second half of Frank Herbert’s novel."
+    },
+    "curator_notes": "Coordinates are an anchor, not the setting: the Liwa desert, Abu Dhabi."
+  },
+  {
+    "id": "memories-of-murder-hwaseong-1986",
+    "primary_location": {
+      "city": "Hwaseong",
+      "country": "South Korea",
+      "region": "Gyeonggi",
+      "coordinates": [
+        37.2087,
+        127.0
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1986,
+    "year_released": 2003,
+    "location_thesis": "Farm fields outside Hwaseong in 1986, where a string of real murders went unsolved for 33 years.",
+    "read": [
+      "Memories of Murder is set in Hwaseong, a farming area south of Seoul, starting in 1986. Women are being killed in the fields along the roads, and two detectives are trying to catch whoever is doing it. Park Doo-man is a local cop who thinks he can tell a guilty man by looking at him. Seo Tae-yoon comes down from Seoul and wants evidence. Neither way works.",
+      "The killings in the film really happened. Between 1986 and 1991, ten women were murdered in Hwaseong, and nobody was caught. Bong Joon-ho made the film while the case was still open. He chose not to film at the real sites out of respect for the families, so the tunnel scenes were shot in Jinju, far to the south.",
+      "At the end, years later, Park goes back to the ditch where the first body was found and looks straight into the camera. Bong has said that look was meant for the killer, in case he was watching. In 2019 police used DNA to identify him: Lee Choon-jae, already in prison for another murder. He confessed to 14 killings, but too much time had passed to try him for them."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "Memories of Murder",
+      "director": "Bong Joon-ho",
+      "runtime_minutes": 131,
+      "language": "Korean",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "South Korea in the late 1980s, under military rule, with civil-defence drills and blackouts running through the story.",
+      "cultural_moment": "Released in 2003, it was Bong Joon-ho’s second feature. In 2019, the year Parasite came out, the real killer was identified.",
+      "why_it_matters": "A detective film where nobody wins, about a real case that stayed open for most of the time people have been watching it."
+    },
+    "curator_notes": "Pinned in the Taean area of Hwaseong, where most of the real killings happened. It marks the area, not a film location: the film avoided the real sites. Criterion lists 131 minutes and 1.85:1."
+  },
+  {
+    "id": "the-thing-antarctica-1982",
+    "primary_location": {
+      "city": "Stewart",
+      "country": "Canada",
+      "region": "British Columbia",
+      "coordinates": [
+        55.9386,
+        -129.9878
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1982,
+    "year_released": 1982,
+    "location_thesis": "An American research station in Antarctica, winter 1982. The outside was a set built on a glacier above Stewart, British Columbia.",
+    "read": [
+      "The Thing opens with a Norwegian helicopter chasing a dog across the snow toward an American research station in Antarctica. The twelve men at the station take the dog in. It isn’t a dog. It’s something that can copy any living thing it touches, and soon none of them can be sure who is still human.",
+      "The film says Antarctica, winter 1982, but the outside of the station was built near Stewart, a small port in British Columbia, up on the Salmon Glacier north of town. The crew put the set up in the summer and waited for the snow to bury it. The inside scenes were shot on refrigerated sets in Los Angeles, cold enough that you can see the actors’ breath.",
+      "It came out in June 1982, two weeks after E.T., and most critics and audiences hated it. The creature effects by Rob Bottin were called disgusting, and they were meant to be. It found its audience later on video, and is now one of the best-loved horror films ever made. Ennio Morricone wrote the score."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "The Thing",
+      "director": "John Carpenter",
+      "runtime_minutes": 109,
+      "language": "English",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Set at a US research station in Antarctica during the polar winter of 1982.",
+      "cultural_moment": "A flop in the summer of E.T.; rediscovered on home video and cable.",
+      "why_it_matters": "A film about not being able to trust the people around you, made with practical effects that still hold up."
+    },
+    "curator_notes": "Pinned at Stewart, BC, the town the crew worked from. The outpost set was on the Salmon Glacier, about 25 to 40 km north depending on the source. Some sources give 2.35:1; IMDb and the 4K release give 2.39:1."
   }
 ]

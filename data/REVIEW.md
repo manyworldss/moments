@@ -5,6 +5,13 @@ Delete items as they're resolved.
 
 ## Needs a decision
 
+- [ ] **Sports moments are drafts** (`data/sports.json`, `"draft": true`). Written to try the design, so check the facts and edit as needed. The app labels them Draft. Things I'm least sure of:
+  - Kinshasa, Medellín and Abidjan pins are city centres, not exact spots.
+  - Drogba: the match against Sudan was in Omdurman, as far as I know. The moment is pinned to Abidjan because the appeal was aimed at the country; Omdurman is listed as a second location.
+  - Eto'o at Zaragoza: the 0–2 score.
+  - Istanbul: Gerrard's goal is described as "early in the second half" rather than the exact minute.
+  - Dani Alves: the line about an ad agency helping plan the campaign is based on press reports at the time. His 2024 conviction and 2025 appeal are included; decide whether that belongs in the moment.
+
 - [ ] **The Harder They Fall**: `location_thesis` is empty and `year_set` is `null` (the film never gives a year). The primary city is set to Redwood, one of the film's two invented towns (the other is Maysville). Coordinates point at Santa Fe, where it was shot. Confirm or change.
 - [ ] **Sinners**: `cultural_moment` calls it Coogler's follow-up to Creed III. He produced Creed III but didn't direct it; the last film he directed before Sinners was Black Panther: Wakanda Forever (2022).
 - [ ] **Sinners**: `historical_context` says "colored groups". Worth rewording before this is public.
@@ -35,3 +42,42 @@ Other fixes:
 - Connections: empty strings removed, free text turned into ids (for example "Menace to society-1993" to `menace-ii-society-1993`).
 - Spelling and punctuation only, no rewording: heinous, prevalent, tumultuous, "Chris Tucker's delivery", "Ice Cube's delivery", "one of the first", Americans, "so is drug and gang violence", "heat up", Asian, "Jim Crow era", "all the cards", "Coogler shows", Miles Caton, From Dusk Till Dawn.
 - Drive My Car: removed a stray "Avoid Wikipedia tone." from `curator_notes`.
+
+## Added 30 Nov 2026: The Holdovers, Dune, Dune: Part Two
+
+All three have a drafted read (`read_draft: true`). Checked by web search: The Holdovers was shot at 1.66:1; Barton Academy was built from five Massachusetts campuses; the Brattle Book Shop in Boston is a location; Part Two spent about a month in the Liwa desert, Abu Dhabi, and returned to Wadi Rum, Jordan.
+
+Still worth a look:
+
+- Dune and Part Two are pinned at filming locations (Wadi Rum, Liwa), the same way Beasts of No Nation is. Arrakis has no coordinates. `year_set` is the release year.
+- The Holdovers is pinned at the Brattle Book Shop for the Boston trip. The read says Angus visits his father on that trip; check the wording.
+- Dune: "six Oscars" and "in cinemas and on HBO Max in the US on the same day". Part Two: Oscars for Best Sound and Best Visual Effects; Giedi Prime shot with an infrared camera.
+- Part Two's still is the Harkonnen soldiers floating up the rock under an orange sky. The read calls it "early in the film".
+
+## Added 30 Nov 2026: first music moment, DMX at Woodstock ’99
+
+Draft (`draft: true`, `read_draft: true`). Checked by web search: Woodstock ’99 ran 22–25 July 1999 at the former Griffiss Air Force Base in Rome, New York; more than 200,000 attended.
+
+Still worth a look:
+
+- DMX's date, Friday 23 July, comes from a fan-run concert archive.
+- "Often named as one of the best sets of the festival" is a judgement; keep or cut.
+- No free photo of the set exists on Wikimedia Commons, so it uses the board. Photos of DMX from other shows exist but would be misleading here.
+
+## Themed weeks (`data/weeks.json`)
+
+Parked on 1 Dec 2026 until there are more users; the list is empty, so the daily rotation runs as normal. The code is still there: add a week (id, title, start, days, intro, moment ids) and it takes over the daily pick for its days.
+
+## Added 1 Dec 2026: Memories of Murder and The Thing
+
+Both drafts (`read_draft: true`). Checked by web search: Memories of Murder is 1.85:1 and 131 min (Criterion); the Hwaseong killings ran 1986–1991; Lee Choon-jae was identified by DNA in 2019 and confessed to 14 killings; the statute of limitations had run out in 2006; the tunnel scenes were shot at Jukbong tunnel in Jinju. The Thing is 109 min (BFI) and 2.39:1 (IMDb; some say 2.35:1); the outpost was a set on the Salmon Glacier north of Stewart, BC; interiors on refrigerated sets in LA.
+
+Still worth a look:
+
+- Memories of Murder is pinned in the Taean area of Hwaseong, the area of the real case, not a film location.
+- “Bong has said that look was meant for the killer” is widely reported; worth a quote to back it.
+- The Thing: “you can see the actors’ breath” on the cold sets, and “twelve men”.
+
+## Save one
+
+Film list from `npm run saveone`: the 30 most-voted films on TMDB for each year from 1960. Posters load from TMDB’s image server (allowed in the Caddyfile’s CSP).

@@ -7,6 +7,14 @@ export default defineConfig({
     // data/moments.json lives one level up, outside web/
     fs: { allow: ['..'] },
     host: true,
+    // Same as the Caddyfile: a fresh Deezer preview link for a track.
+    proxy: {
+      '/deezer/track': {
+        target: 'https://api.deezer.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/deezer/, ''),
+      },
+    },
   },
   build: {
     rollupOptions: {

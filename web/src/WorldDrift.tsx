@@ -16,6 +16,35 @@ const stops = schedule.map((m) => {
   return { id: m.id, x, y, label: `${cityName(m.primary_location) || m.primary_location.country} ${m.year_set}` }
 })
 
+// Labels are placed so they never overlap each other or another city's pin.
+// Each one tries four spots around its pin; if none is free (Europe is
+// crowded), the pin stays and the label is left out.
+const CHAR = 0.92 // width of one label character in map units, with its tracking
+const TEXT_H = 1.3
+type Box = { x0: number; y0: number; x1: number; y1: number }
+const hit = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1
+const taken: Box[] = stops.map((s) => ({ x0: s.x - 1.7, y0: s.y - 1.7, x1: s.x + 1.7, y1: s.y + 1.7 }))
+const labels = new Map<string, { x: number; y: number; end: boolean }>()
+for (const s of stops) {
+  const w = s.label.length * CHAR
+  const spots = [
+    { x: s.x + 1.9, y: s.y - 1.1, end: false },
+    { x: s.x + 1.9, y: s.y + 2.3, end: false },
+    { x: s.x - 1.9, y: s.y - 1.1, end: true },
+    { x: s.x - 1.9, y: s.y + 2.3, end: true },
+  ]
+  for (const p of spots) {
+    const x0 = p.end ? p.x - w : p.x
+    const box = { x0: x0 - 0.3, y0: p.y - TEXT_H, x1: x0 + w + 0.3, y1: p.y + 0.3 }
+    // The pin's own circle is allowed; everything else must be clear.
+    const own = taken[stops.indexOf(s)]
+    if (taken.some((b) => b !== own && hit(box, b))) continue
+    taken.push(box)
+    labels.set(s.id, p)
+    break
+  }
+}
+
 // Gentle arcs between stops, lifted like flight paths, closing the loop.
 const route = stops
   .map((s, i) => {
@@ -31,15 +60,22 @@ function WorldSheet({ traveller }: { traveller: boolean }) {
     <svg className="drift__sheet" viewBox={`0 0 ${world.cols} ${world.rows}`} aria-hidden="true">
       <path className="drift__land" d={world.dots} />
       <path className="drift__route" d={route} />
-      {stops.map((s, i) => (
+      {stops.map((s) => (
         <g key={s.id} transform={`translate(${s.x} ${s.y})`}>
           <circle className="drift__ring" r="1.6" />
           <circle className="drift__pin" r="0.55" />
-          <text className="drift__label" x="1.6" y={i % 2 ? 2.4 : -1.2}>
-            {s.label}
-          </text>
         </g>
       ))}
+      {stops.map((s) => {
+        const l = labels.get(s.id)
+        return (
+          l && (
+            <text key={s.id} className="drift__label" x={l.x} y={l.y} textAnchor={l.end ? 'end' : 'start'}>
+              {s.label}
+            </text>
+          )
+        )
+      })}
       {traveller && (
         <circle className="drift__traveller" r="0.7">
           <animateMotion dur="36s" repeatCount="indefinite" path={route} rotate="auto" />

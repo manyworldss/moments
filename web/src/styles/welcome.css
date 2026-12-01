@@ -9,34 +9,59 @@
   padding: calc(20px + env(safe-area-inset-top, 0px)) var(--gutter) calc(24px + env(safe-area-inset-bottom, 0px));
 }
 
-/* ── Title card (from the original prototype) ───────── */
-.welcome--title { text-align: center; }
-.welcome__center {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* ── Title card: the drifting map is the picture, the words sit below it ── */
+.welcome__mark {
+  display: inline-flex;
   align-items: center;
-  gap: 18px;
-}
-.welcome__wordmark {
+  gap: 8px;
   margin: 0;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: clamp(44px, 13vw, 56px);
-  letter-spacing: 0.02em;
-  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+.welcome__mark-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 25%, transparent);
+}
+.welcome--title .welcome__top { animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.welcome__hero {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.welcome__headline {
+  margin: 4px 0 0;
+  max-width: 11em;
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-weight: 600;
+  font-size: clamp(30px, 8.6vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) 200ms both;
 }
 .welcome__tagline {
   margin: 0;
-  max-width: 19em;
+  max-width: 21em;
   color: var(--ink-mute);
   font-size: var(--t-body);
-  line-height: 1.45;
-  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) 250ms both;
+  line-height: 1.5;
+  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) 350ms both;
 }
-.welcome--title .welcome__foot { justify-content: center; animation: rise 900ms ease 600ms both; }
-.welcome__begin { min-width: 9.5rem; }
+.welcome__begin {
+  align-self: stretch;
+  justify-content: space-between;
+  margin-top: 8px;
+  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) 500ms both;
+}
+.welcome__begin span { font-size: 18px; letter-spacing: 0; }
 
 /* ── Steps ──────────────────────────────────────────── */
 .welcome__top { display: flex; justify-content: space-between; align-items: center; }
@@ -112,9 +137,20 @@
 /* ── Ratio morph: one screen, letterboxed ───────────── */
 .ratiomorph {
   position: relative;
-  aspect-ratio: 1.37;
+  overflow: hidden;
   background: var(--ink);
 }
+.ratiomorph__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: url(#still-tone) contrast(1.08);
+  transition: opacity 600ms ease, clip-path 700ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+.ratiomorph__still.is-on { opacity: 1; }
 .ratiomorph__screen {
   position: absolute;
   inset: 0;
@@ -125,43 +161,6 @@
 }
 .ratiomorph__label { transition: bottom 700ms cubic-bezier(0.6, 0, 0.2, 1); }
 
-/* ── Leader countdown ───────────────────────────────── */
-.leader {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  border: 0;
-  padding: 0;
-  background: #0a0907;
-  color: #efead9;
-  cursor: pointer;
-  animation: leader-in 300ms ease-out both;
-}
-.leader__svg { position: absolute; width: min(86vw, 420px); height: auto; }
-.leader__svg line, .leader__svg circle { fill: none; stroke: #efead9; stroke-opacity: 0.35; stroke-width: 1; }
-/* A circle with a stroke as wide as its radius draws a filled wedge as it sweeps. */
-.leader__sweep {
-  stroke: #efead9 !important;
-  stroke-opacity: 0.16 !important;
-  stroke-width: 66 !important;
-  stroke-dasharray: 100 100;
-  transform: rotate(-90deg);
-  transform-origin: 100px 100px;
-  animation: sweep 800ms linear both;
-}
-.leader__n {
-  position: relative;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: min(36vw, 170px);
-  line-height: 1;
-  animation: flicker 800ms steps(1) both;
-}
-@keyframes sweep { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes flicker { 0% { opacity: 0.6; } 6% { opacity: 1; } 50% { opacity: 0.92; } 56% { opacity: 1; } }
-@keyframes leader-in { from { opacity: 0; } }
 
 /* ── Ticket stub ────────────────────────────────────── */
 .ticket {
@@ -196,18 +195,20 @@
 
 /* ── World drift: the welcome backdrop ──────────────── */
 .welcome--title { position: relative; isolation: isolate; }
+.welcome--title .welcome__top { align-items: center; }
 .welcome--title > :not(.drift) { position: relative; z-index: 1; }
 .drift {
   position: fixed;
   inset: 0;
   z-index: 0;
   display: flex;
-  align-items: center;
   overflow: hidden;
   pointer-events: none;
-  /* Quiet behind the title, fully there at the edges. */
-  -webkit-mask-image: radial-gradient(ellipse 60% 22% at 50% 47%, rgba(0, 0, 0, 0.18), #000 100%);
-  mask-image: radial-gradient(ellipse 60% 22% at 50% 47%, rgba(0, 0, 0, 0.18), #000 100%);
+  align-items: flex-start;
+  padding-top: 9vh;
+  /* Fully there at the top, fading out behind the words at the bottom. */
+  -webkit-mask-image: linear-gradient(#000 40%, rgba(0, 0, 0, 0.1) 60%, transparent 72%);
+  mask-image: linear-gradient(#000 40%, rgba(0, 0, 0, 0.1) 60%, transparent 72%);
   animation: drift-in 1600ms ease-out both;
 }
 .drift__strip {
@@ -218,7 +219,7 @@
 }
 .drift__sheet { height: 100%; width: auto; flex: none; overflow: visible; }
 .drift__land { fill: var(--ink); opacity: 0.2; }
-.drift__route { fill: none; stroke: var(--red); stroke-width: 0.18; stroke-dasharray: 0.6 0.6; opacity: 0.7; }
+.drift__route { fill: none; stroke: var(--red); stroke-width: 0.14; stroke-dasharray: 0.6 0.6; opacity: 0.45; }
 .drift__pin { fill: var(--red); }
 .drift__ring { fill: none; stroke: var(--red); stroke-width: 0.15; opacity: 0.6; }
 .drift__label {
@@ -228,7 +229,39 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   fill: var(--ink-mute);
+  /* A paper outline so labels stay readable where they cross a route. */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 0.55;
+  stroke-linejoin: round;
 }
 .drift__traveller { fill: var(--ink); }
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes drift-in { from { opacity: 0; } }
+
+/* The flap board on the title card */
+.welcome__kicker { color: var(--red); animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) 100ms both; }
+.welcome__hero { gap: 14px; }
+.ticker {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(var(--cells), 1fr);
+  gap: 3px;
+  container-type: inline-size;
+  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.1, 1) 150ms both;
+}
+.ticker__cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.72;
+  border-radius: 3px;
+  background:
+    linear-gradient(#0a0907, #0a0907) center / 100% 1px no-repeat,
+    linear-gradient(#24201b, #17140f);
+  color: #efead9;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: min(30px, calc(100cqw / var(--cells) * 0.72));
+  line-height: 1;
+}
+.ticker__cell.is-blank { background: linear-gradient(#17140f, #120f0c); }

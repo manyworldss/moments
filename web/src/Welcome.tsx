@@ -1,15 +1,26 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { CityMap } from './CityMap'
+import { StillFilter } from './components'
+import { films, ratioValue } from './data'
+import { stillFor } from './stills'
+import { FlapTicker } from './FlapTicker'
 import { WorldDrift } from './WorldDrift'
 
 /**
  * First-run welcome. One idea per screen, each one showing the thing it
- * describes: the daily moment, the map, the frame. Ends on a film-leader
- * countdown into today's trip.
+ * describes: the daily moment, the map, the frame. Take a trip opens
+ * today's moment, which arrives on a departure board.
  */
 
 const MAP_DEMO = 'in-the-mood-for-love-hong-kong-2000'
-const RATIOS = ['1.37:1', '1.66:1', '1.85:1', '2.39:1', '2.76:1']
+// One film per ratio, narrowest first, from the films in the app.
+const RATIO_FILMS = (() => {
+  const seen = new Set<string>()
+  return films
+    .map((m) => ({ id: m.id, title: m.film.title, ratio: m.film.aspect_ratio, r: ratioValue(m.film.aspect_ratio), still: stillFor(m.id) }))
+    .sort((a, b) => a.r - b.r || Number(!a.still) - Number(!b.still))
+    .filter((f) => !seen.has(f.ratio) && seen.add(f.ratio))
+})()
 const stagger = (n: number) => ({ '--n': n }) as CSSProperties
 
 type Step = {
@@ -23,29 +34,29 @@ type Step = {
 const steps: Step[] = [
   {
     eyebrow: 'One a day',
-    title: <>One film.<br />One city.<br />One year.</>,
-    body: 'Every day Moments opens one film at the place and time it happens. Everyone gets the same one, the same day.',
+    title: <>One moment.<br />One place.<br />One year.</>,
+    body: 'Each day, Moments shows one moment from film, sport or music, and the place and year it happened. Everyone sees the same moment on the same day.',
     visual: <DayCounter />,
     cta: 'Next',
   },
   {
-    eyebrow: 'Every film has a place',
+    eyebrow: 'Every moment has a place',
     title: <>Find where<br />it happens.</>,
-    body: 'Each moment is pinned to its real city, its streets and its shoreline, down to the coordinates.',
+    body: 'Each moment is shown on a map of the city where it happened, along with its coordinates.',
     visual: <CityMap momentId={MAP_DEMO} label="Hong Kong, 1962" />,
     cta: 'Next',
   },
   {
     eyebrow: 'See it as it was shot',
     title: <>The shape<br />of the frame.</>,
-    body: 'Every film keeps its real aspect ratio, from Academy to Ultra Panavision. How it was shot comes with it.',
+    body: 'Each film is shown in the shape it was shot in, from 1.66:1 for In the Mood for Love to 2.76:1 for Sinners.',
     visual: <RatioMorph />,
     cta: 'Next',
   },
   {
-    eyebrow: 'Yours alone',
+    eyebrow: 'Privacy',
     title: <>Nothing to<br />sign up for.</>,
-    body: 'No account. No tracking. The trips you save stay on this phone and nowhere else.',
+    body: 'You don’t need an account, and nothing is tracked. Your passport is saved on this phone only.',
     visual: <Ticket />,
     cta: 'Take me there',
   },
@@ -60,13 +71,21 @@ export function Welcome({ onDone, start = -1 }: { onDone: () => void; start?: nu
     return (
       <div className="welcome welcome--title" key="title">
         <WorldDrift />
-        <div className="welcome__center">
-          <h1 className="welcome__wordmark">MOMENTS</h1>
-          <p className="welcome__tagline">Take a trip through cinema, one moment at a time.</p>
+        <div className="welcome__top">
+          <h1 className="welcome__mark">
+            <span className="welcome__mark-dot" aria-hidden="true" />
+            Moments
+          </h1>
+          <span className="label">{todayLabel()}</span>
         </div>
-        <div className="welcome__foot">
-          <button type="button" className="pill welcome__begin" onClick={next}>
-            Begin
+        <div className="welcome__hero">
+          <span className="label welcome__kicker">Now departing</span>
+          <FlapTicker />
+          <h2 className="welcome__headline">Film, sport and music, pinned to the place it happened.</h2>
+          <p className="welcome__tagline">One moment a day. A short read, a map, and a guess.</p>
+          <button type="button" className="pill pill--filled welcome__begin" onClick={next}>
+            Take a trip
+            <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -116,6 +135,10 @@ export function Welcome({ onDone, start = -1 }: { onDone: () => void; start?: nu
   )
 }
 
+function todayLabel() {
+  return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
 /** Today's date, and the dates around it, on a strip like a reel counter. */
 function DayCounter() {
   const [days] = useState(() => {
@@ -139,52 +162,46 @@ function DayCounter() {
   )
 }
 
-/** One frame cycling through real ratios, letterboxed the way a projector would. */
+/**
+ * One frame cycling through films in the app, each at its own ratio,
+ * letterboxed the way a projector would. Uses the stills where they're
+ * available (the dev server for now) and the placeholder light otherwise.
+ */
 function RatioMorph() {
   const [k, setK] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setK((v) => (v + 1) % RATIOS.length), 1600)
+    const t = setInterval(() => setK((v) => (v + 1) % RATIO_FILMS.length), 2200)
     return () => clearInterval(t)
   }, [])
-  const ratio = RATIOS[k]
-  const r = parseFloat(ratio)
-  const base = 1.37
-  const bar = (Math.max(0, 1 - base / r) / 2) * 100
+  const film = RATIO_FILMS[k]
+  const base = RATIO_FILMS[0].r
+  const bar = (Math.max(0, 1 - base / film.r) / 2) * 100
+  const clip = { clipPath: `inset(${bar}% 0 ${bar}% 0)` }
   return (
-    <div className="ratiomorph" role="img" aria-label="A frame changing between aspect ratios">
-      <div className="ratiomorph__screen" style={{ clipPath: `inset(${bar}% 0 ${bar}% 0)` }} />
+    <div
+      className="ratiomorph"
+      style={{ aspectRatio: String(base) }}
+      role="img"
+      aria-label={`${film.title} at ${film.ratio}, one of the films changing between aspect ratios`}
+    >
+      <StillFilter />
+      <div className="ratiomorph__screen" style={clip} />
+      {RATIO_FILMS.map((f, i) =>
+        f.still ? (
+          <img
+            key={f.id}
+            className={`ratiomorph__still${i === k ? ' is-on' : ''}`}
+            src={f.still}
+            alt=""
+            style={clip}
+            decoding="async"
+          />
+        ) : null,
+      )}
       <span className="frame__ratio ratiomorph__label" style={{ bottom: `calc(${bar}% + 8px)` }}>
-        {ratio}
+        {film.ratio} · {film.title}
       </span>
     </div>
-  )
-}
-
-/** Academy leader: 3, 2, 1, then the moment. Tap to skip. */
-export function Countdown({ onDone }: { onDone: () => void }) {
-  const [n, setN] = useState(3)
-  useEffect(() => {
-    if (n === 0) {
-      onDone()
-      return
-    }
-    const t = setTimeout(() => setN(n - 1), 800)
-    return () => clearTimeout(t)
-  }, [n, onDone])
-
-  return (
-    <button type="button" className="leader" onClick={onDone} aria-label="Skip countdown">
-      <svg className="leader__svg" viewBox="0 0 200 200" aria-hidden="true">
-        <line x1="0" y1="100" x2="200" y2="100" />
-        <line x1="100" y1="0" x2="100" y2="200" />
-        <circle cx="100" cy="100" r="78" />
-        <circle cx="100" cy="100" r="66" />
-        <circle className="leader__sweep" key={n} cx="100" cy="100" r="33" pathLength="100" />
-      </svg>
-      <span className="leader__n" key={`n${n}`}>
-        {n}
-      </span>
-    </button>
   )
 }
 

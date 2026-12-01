@@ -16,32 +16,8 @@
   font-display: swap;
 }
 
+/* Dark is the default. Light only applies when chosen with the switch. */
 :root,
-[data-theme='light'] {
-  --paper: #efead9;        /* background */
-  --paper-raised: #e5dfcb; /* frames, cards, active tab */
-  --ink: #1a1614;          /* text, filled buttons */
-  --ink-mute: #6b6258;     /* secondary text */
-  --line: #cfc7b2;         /* hairlines */
-  --red: #b23a1b;          /* labels and accents (darker in light mode to pass 4.5:1 on paper) */
-  --dot: rgba(26, 22, 20, 0.14);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #0a0907;
-    --paper-raised: #14110e;
-    --ink: #efead9;
-    --ink-mute: #9c9484;
-    --line: #2a241f;
-    --red: #d9552f;
-    --map-land: #a8a090; /* dimmed so the map doesn't glare at night */
-    --dot: rgba(239, 234, 217, 0.07);
-    color-scheme: dark;
-  }
-}
-
 [data-theme='dark'] {
   --paper: #0a0907;
   --paper-raised: #14110e;
@@ -49,9 +25,25 @@
   --ink-mute: #9c9484;
   --line: #2a241f;
   --red: #d9552f;
+  --green: #8f9c50;
+  --blue: #8ea7d6;
   --map-land: #a8a090; /* dimmed so the map doesn't glare at night */
   --dot: rgba(239, 234, 217, 0.07);
   color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --paper: #efead9;        /* background */
+  --paper-raised: #e5dfcb; /* frames, cards, active tab */
+  --ink: #1a1614;          /* text, filled buttons */
+  --ink-mute: #6b6258;     /* secondary text */
+  --line: #cfc7b2;         /* hairlines */
+  --red: #b23a1b;          /* labels and accents (darker in light mode to pass 4.5:1 on paper) */
+  --green: #56652a;        /* olive, from the old frame: sport, and a tint in the map (5.3:1 on paper) */
+  --blue: #3a5a8c;         /* music (5.8:1 on paper) */
+  --map-land: #262a1a;     /* city maps: ink with a little olive in it */
+  --dot: rgba(26, 22, 20, 0.14);
+  color-scheme: light;
 }
 
 :root {
