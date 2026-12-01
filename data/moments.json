@@ -39,7 +39,13 @@
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in London, 1971. Lead with the sensory atmosphere — a neo-futuristic London, the ultraviolence, the Ludovico technique. Then the cultural significance — Kubrick's adaptation of Anthony Burgess's novel became a flashpoint in the argument over violence, free will, and how much control a society should have over the people in it. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Drive My Car (2021) as a study of male consciousness and its discontents, though worlds apart in style and tone. Both films, in their own way, ask what it means to be human in a world that seems determined to strip us of our free will."
+    "curator_notes": "Pair this with Drive My Car (2021) as a study of male consciousness and its discontents, though worlds apart in style and tone. Both films, in their own way, ask what it means to be human in a world that seems determined to strip us of our free will. Withdrawal was Kubrick's own decision, not a ban (BBFC case study). UK release January 1972, US December 1971.",
+    "read": [
+      "A Clockwork Orange is set in a London a little in the future. Alex, played by Malcolm McDowell, leads a gang who beat and rob people at night and talk in a slang of their own. He loves Beethoven. After he’s caught, he’s offered a way out of prison: a treatment that makes him sick at the thought of violence, and at Beethoven too.",
+      "Stanley Kubrick made it from Anthony Burgess’s 1962 novel, and shot it around London and its edges, in buildings that were new at the time. Alex lives in the concrete blocks of Thamesmead, by the lake. The treatment centre is Brunel University in Uxbridge. The music is Beethoven, Rossini and Wendy Carlos’s synthesizer versions of them.",
+      "It came out at the end of 1971 and caused an argument right away, about whether films like it made people violent. In 1973, after threats against his family, Kubrick had it pulled from British cinemas himself. It wasn’t shown in the UK again until 2000, the year after he died."
+    ],
+    "read_draft": true
   },
   {
     "id": "beasts-of-no-nation-west-africa-2015",
@@ -84,7 +90,13 @@
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in an unnamed West African country at war. Lead with the sensory atmosphere — the lush landscape, the brutal violence, the moment Agu is forced to become a soldier. Then the cultural significance — this is a Western film that tells the story of African children brutalized by war. Never name the country, the war, or a year. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Apocalypse Now as a study of the dehumanizing effects of war. Consider this when sequencing daily moments. Shot in Ghana, mostly around Koforidua; the coordinates are an anchor, not the setting."
+    "curator_notes": "Pair this with Apocalypse Now as a study of the dehumanizing effects of war. Consider this when sequencing daily moments. Shot in Ghana, mostly around Koforidua; the coordinates are an anchor, not the setting. Attah won the Marcello Mastroianni Award at Venice. 'Found playing football in Accra' is the common casting story; check wording. Elba's SAG win (Supporting Actor, 2016) not used; confirm before adding.",
+    "read": [
+      "Beasts of No Nation is about Agu, a boy in a West African country the film never names. When war reaches his village, soldiers kill his father and his brother. He runs into the bush and is found by a rebel unit led by a man everyone calls the Commandant, played by Idris Elba. The Commandant makes him a soldier.",
+      "The film doesn’t look away from what Agu is made to do, and doesn’t make him a hero either. It’s based on Uzodinma Iweala’s 2005 novel. Cary Joji Fukunaga directed it and filmed it himself, in Ghana, mostly around Koforidua. Abraham Attah, who plays Agu, had never acted before. He was found playing football in Accra.",
+      "It was Netflix’s first original film. It came out in October 2015, online and in a few cinemas on the same day, and the big American cinema chains refused to show it. Attah won a prize for young actors at the Venice festival."
+    ],
+    "read_draft": true
   },
   {
     "id": "drive-my-car-hiroshima-2021",
@@ -137,7 +149,13 @@
       ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Hiroshima, 2021. Lead with the sensory atmosphere — the back seat of a red Saab 900 moving through a city that carries the weight of its history, and silences that say more than the dialogue. Then the weight of it — Yusuke rebuilding his life after a loss, one conversation at a time, while his cast rehearses Chekhov's Uncle Vanya in several languages at once. Avoid Wikipedia tone.",
-    "curator_notes": "This film is a must-watch for anyone interested in Japanese cinema, or in films that explore the complexities of the human condition and grief, communication, and the healing power of art."
+    "curator_notes": "This film is a must-watch for anyone interested in Japanese cinema, or in films that explore the complexities of the human condition and grief, communication, and the healing power of art. Busan to Hiroshima switch: several sources (Korea JoongAng Daily, Screen Daily). The incineration plant scene is the Naka plant by Yoshio Taniguchi; check the wording.",
+    "read": [
+      "Drive My Car follows Yusuke Kafuku, a stage actor and director. Two years after his wife dies, he goes to Hiroshima to put on Uncle Vanya at a theatre festival, with actors who each speak a different language. The festival won’t let him drive himself, so they give him a driver, a quiet young woman called Misaki, and she drives him back and forth in his red Saab.",
+      "Most of the film is the two of them in that car, mostly not talking, and then slowly talking. It’s based on a short story by Haruki Murakami. It’s three hours long, and the opening credits don’t come up until about forty minutes in.",
+      "It was meant to be set in Busan, in South Korea. The pandemic stopped that, so Ryusuke Hamaguchi moved it to Hiroshima. In one scene Misaki takes him to see the city’s waste plant, built in line with the Peace Memorial Park. It won the Oscar for Best International Feature in 2022, and was nominated for Best Picture."
+    ],
+    "read_draft": true
   },
   {
     "id": "friday-los-angeles-1995",
@@ -179,7 +197,13 @@
       "contemporaries": []
     },
     "llm_narrative_seed": "Imagine it's a hot day in South Central Los Angeles, 1995. Hip hop culture is thriving and so is drug and gang violence. The perfect time for a stoner comedy about two friends who just want to chill on their porch, on their day off. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Menace II Society (1993) as 'the duality of life in the hood.'"
+    "curator_notes": "Pair this with Menace II Society (1993) as 'the duality of life in the hood.' 126th Street between Normandie and Halldale: Mental Floss and Cheat Sheet. Ice Cube's 'other side of the hood' intent is often quoted; wording is paraphrased.",
+    "read": [
+      "Friday is one day on one street in South Central Los Angeles. Craig has just been fired, on his day off. His friend Smokey has smoked the weed he was meant to sell, and now owes Big Worm $200 by ten o’clock that night. They sit on the porch and try to work out how to get it.",
+      "Ice Cube wrote it with DJ Pooh. He has said he wanted to show the other side of the neighbourhood, the funny everyday side, after a run of films about it that were all about violence. It was shot on 126th Street, the street where the director, F. Gary Gray, grew up, in about 20 days, for about $3.5 million. It was Gray’s first film. He’d made music videos before it, including Ice Cube’s It Was a Good Day.",
+      "It came out in April 1995 and made about $28 million. Chris Tucker as Smokey made him a star. It gave everyone a lot of lines, including “Bye, Felicia,” and two sequels."
+    ],
+    "read_draft": true
   },
   {
     "id": "in-the-mood-for-love-hong-kong-2000",
@@ -309,7 +333,13 @@
       ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Tokyo 2003. Lead with the sensory atmosphere — neon, the House of Blue Leaves, the moment Beatrix arrives. Then the cultural significance — this is a Western film that takes Japanese cinema seriously. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Oldboy (2003) as 'the year Asian genre cinema went global.' Consider this when sequencing daily moments."
+    "curator_notes": "Pair this with Oldboy (2003) as 'the year Asian genre cinema went global.' Consider this when sequencing daily moments. Gonpachi is in Nishi-Azabu, Tokyo; one source wrongly says Shanghai. The set itself was built at a studio in Beijing (not yet confirmed by source). Eight weeks for the fight: Wikipedia.",
+    "read": [
+      "Kill Bill starts with a woman, the Bride, shot in the head at her own wedding rehearsal by her old gang. She wakes from a coma four years later, makes a list of the five people who did it, and goes after them one by one. Vol. 1 ends in Tokyo, with O-Ren Ishii, who now runs the city’s underworld.",
+      "The last half hour is one fight, at a restaurant called the House of Blue Leaves. The set was based on Gonpachi, a real restaurant in Nishi-Azabu in Tokyo. The Bride fights O-Ren’s gang, the Crazy 88, while the 5.6.7.8’s, a garage band from Tokyo, play on stage. It took eight weeks to film. Part of it switches to black and white.",
+      "Quentin Tarantino filled the film with the Japanese and Hong Kong films he grew up on, and O-Ren’s backstory is told as anime, made by Production I.G. It was meant to be one film. It came out in two, Vol. 1 in October 2003 and Vol. 2 the next spring."
+    ],
+    "read_draft": true
   },
   {
     "id": "sinners-clarksdale-2025",
@@ -350,7 +380,13 @@
       ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in 1932 Mississippi delta. Lead with the sensory atmosphere — the juke joint, the music, the collision of black and asian cultures. Then the cultural significance — this is a Western film that takes Asian and Black culture seriously. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with From Dusk Till Dawn or Django."
+    "curator_notes": "Pair this with From Dusk Till Dawn or Django. Set around Clarksdale; filmed mostly in Louisiana, around New Orleans (to confirm). Shot on IMAX film and Ultra Panavision 70 (to confirm). 16 nominations: PBS, NBC, Variety.",
+    "read": [
+      "Sinners takes place over one day and one night in 1932, around Clarksdale, in the Mississippi Delta. Twin brothers, Smoke and Stack, both played by Michael B. Jordan, come home from Chicago with money they made working for gangsters. They buy an old sawmill from a white man and turn it into a juke joint for the Black people who work the fields around town.",
+      "Their young cousin Sammie plays the blues there on opening night. He’s so good that the music pulls in something from outside: a vampire called Remmick, who wants Sammie’s gift and starts turning people. Grace and Bo Chow, who run the Chinese grocery in town, are in it with them.",
+      "Ryan Coogler has said the film started with his uncle, who was from Mississippi and loved the blues. It came out in April 2025, was a big hit, and got 16 Oscar nominations, more than any film before it."
+    ],
+    "read_draft": true
   },
   {
     "id": "the-harder-they-fall-redwood-2021",
@@ -389,7 +425,13 @@
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in a frontier town in the American West. Lead with the sensory atmosphere — outlaws everywhere, the law nowhere to be found, and Nat Love's name already a legend. Then the cultural significance — this film puts black cowboys at the front of a genre that left them out of its history. Avoid Wikipedia tone.",
-    "curator_notes": "Pair this with Django or The Hateful 8. Redwood and Maysville are invented towns, shot at Cerro Pelon Movie Ranch near Santa Fe; the coordinates point at Santa Fe."
+    "curator_notes": "Pair this with Django or The Hateful 8. Redwood and Maysville are invented towns, shot at Cerro Pelon Movie Ranch near Santa Fe; the coordinates point at Santa Fe. Not in rotation (no year_set). Title card wording: 'While the events of this story are fictional… These. People. Existed.' Real Nat Love was a cowboy, not an outlaw (Netflix Tudum).",
+    "read": [
+      "The Harder They Fall is a western. Nat Love is an outlaw who has spent his life looking for Rufus Buck, the man who killed his parents in front of him when he was a boy. When Buck gets out of prison, Nat gets his gang back together to go after him, in a town called Redwood.",
+      "The story is made up. The people mostly aren’t. Nat Love, Rufus Buck, Stagecoach Mary, Cherokee Bill, Bass Reeves and others were real Black men and women of the American West, a part of the West that westerns mostly left out. The film puts them together in a story that never happened, and says so on a title card at the start.",
+      "Jeymes Samuel, a British musician, directed it and wrote much of the music. Redwood isn’t real either. The town was built at a movie ranch outside Santa Fe, in New Mexico. It came out on Netflix in November 2021."
+    ],
+    "read_draft": true
   },
   {
     "id": "the-holdovers-boston-1970",
