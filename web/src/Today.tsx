@@ -14,6 +14,8 @@ import {
   type Moment,
 } from './data'
 import { dayNumber, MAX_TRIES, onThisDay, readGuess, todaysMoment, weekDate, weekDay, weekOf } from './extras'
+import { DepartureGreeting } from './Departure'
+import { useDeparture } from './useDeparture'
 import { go } from './router'
 
 /**
@@ -31,9 +33,13 @@ export function TodayHub({ today }: { today: Date }) {
   const doors: { kind: Kind; moment: Moment }[] = KINDS.map((kind) => ({ kind, moment: dayPick(listOf(kind), today) }))
   const place = highlight.primary_location
   const year = yearOf(highlight)
+  const departure = useDeparture(today)
 
   return (
-    <div className="screen">
+    <div className={`screen depart-screen depart-screen--${departure.phase}`}>
+      {departure.phase !== 'done' && (
+        <DepartureGreeting today={today} leaving={departure.phase === 'enter'} onSkip={departure.skip} />
+      )}
       <AppHeader where={today.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} />
 
       <main className="today hub">
