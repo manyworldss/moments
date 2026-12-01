@@ -12,7 +12,8 @@
     "maps": "node scripts/build-maps.mjs",
     "world": "node scripts/build-world.mjs",
     "stills": "node scripts/build-stills.mjs",
-    "links": "node scripts/build-links.mjs"
+    "links": "node scripts/build-links.mjs",
+    "saveone": "node scripts/build-saveone.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

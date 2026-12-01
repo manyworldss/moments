@@ -126,6 +126,19 @@ export function TodayHub({ today }: { today: Date }) {
           </button>
         )}
 
+        <button type="button" className="saveone-card" onClick={() => go('/today/save')}>
+          <span className="saveone-card__stack" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className="saveone-card__body">
+            <span className="label label--red">Save one</span>
+            <span className="saveone-card__title">Six films, one year. Keep one.</span>
+            <span className="feature__go">Play →</span>
+          </span>
+        </button>
+
         {anniversaries.map((a) => (
           <button key={a.id} type="button" className="onthisday" onClick={() => go(`/today/m/${a.id}`)}>
             <span className="label label--red">On this day</span>

@@ -27,6 +27,8 @@ const indexPath = join(outDir, 'index.json')
 // art rather than a frame from the film, so pick a real still, ideally one
 // that shows the place. Leave a film out to take the top-voted one.
 const PICKS = {
+  'memories-of-murder-hwaseong-1986': '/szNHLSXvR25jco4l8splUzv9WUY.jpg', // the golden field and the dirt road
+  'the-thing-antarctica-1982': '/cgDqdDWx9qSNTedD9MNCuH0a0cB.jpg', // the dog in the station
   'kill-bill-vol-1-tokyo-2003': '/pCzubBRvlhj0aXfDNyKVNG6t54o.jpg', // the motorbike through Tokyo
   'beasts-of-no-nation-west-africa-2015': '/xy0rkAsX9gx0ebsKKjGIPPWAsyR.jpg', // the convoy on a red dirt road
   'the-harder-they-fall-redwood-2021': '/cl9R9x0ppBTDxfJ3dIWqLIYfRxH.jpg', // Redwood's main street

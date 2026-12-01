@@ -5,7 +5,10 @@
       "city": "London",
       "country": "United Kingdom",
       "region": "Greater London",
-      "coordinates": [51.5074, -0.1278]
+      "coordinates": [
+        51.5074,
+        -0.1278
+      ]
     },
     "additional_locations": [],
     "year_set": 1971,
@@ -29,7 +32,10 @@
     },
     "connections": {
       "influenced_by": [],
-      "influenced": ["the-dark-knight-2008", "trainspotting-1996"],
+      "influenced": [
+        "the-dark-knight-2008",
+        "trainspotting-1996"
+      ],
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in London, 1971. Lead with the sensory atmosphere — a neo-futuristic London, the ultraviolence, the Ludovico technique. Then the cultural significance — Kubrick's adaptation of Anthony Burgess's novel became a flashpoint in the argument over violence, free will, and how much control a society should have over the people in it. Avoid Wikipedia tone.",
@@ -41,7 +47,10 @@
       "city": "(Unnamed)",
       "country": "West Africa",
       "region": null,
-      "coordinates": [7.9465, -1.0232]
+      "coordinates": [
+        7.9465,
+        -1.0232
+      ]
     },
     "additional_locations": [],
     "year_set": 2015,
@@ -64,8 +73,14 @@
       "formal_innovation": "The film's cinematography is stunning, with sweeping shots of the West African landscape that contrast sharply with the brutal violence of the conflict. It also features an incredible performance by Idris Elba as the brutal warlord. The color grading is amongst the best ever from a movie set in Africa."
     },
     "connections": {
-      "influenced_by": ["beasts-of-no-nation-novel-2005", "apocalypse-now-1979"],
-      "influenced": ["12-years-a-slave-2013", "moonlight-2016"],
+      "influenced_by": [
+        "beasts-of-no-nation-novel-2005",
+        "apocalypse-now-1979"
+      ],
+      "influenced": [
+        "12-years-a-slave-2013",
+        "moonlight-2016"
+      ],
       "contemporaries": []
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in an unnamed West African country at war. Lead with the sensory atmosphere — the lush landscape, the brutal violence, the moment Agu is forced to become a soldier. Then the cultural significance — this is a Western film that tells the story of African children brutalized by war. Never name the country, the war, or a year. Avoid Wikipedia tone.",
@@ -77,13 +92,19 @@
       "city": "Hiroshima",
       "country": "Japan",
       "region": "Chūgoku",
-      "coordinates": [34.4155, 132.4576]
+      "coordinates": [
+        34.4155,
+        132.4576
+      ]
     },
     "additional_locations": [
       {
         "city": "Tokyo",
         "country": "Japan",
-        "coordinates": [35.6762, 139.6503],
+        "coordinates": [
+          35.6762,
+          139.6503
+        ],
         "role": "Yusuke's life before Hiroshima"
       }
     ],
@@ -107,9 +128,13 @@
       "formal_innovation": "Hamaguchi's deliberate pacing and understated direction create a contemplative atmosphere that invites viewers to immerse themselves in the characters' emotional journeys. The film's use of Chekhov's plays as a recurring motif adds layers of metatheatrical depth, exploring themes of identity, performance, and the search for meaning."
     },
     "connections": {
-      "influenced_by": ["chekhov-plays"],
+      "influenced_by": [
+        "chekhov-plays"
+      ],
       "influenced": [],
-      "contemporaries": ["oldboy-2003"]
+      "contemporaries": [
+        "oldboy-2003"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Hiroshima, 2021. Lead with the sensory atmosphere — the back seat of a red Saab 900 moving through a city that carries the weight of its history, and silences that say more than the dialogue. Then the weight of it — Yusuke rebuilding his life after a loss, one conversation at a time, while his cast rehearses Chekhov's Uncle Vanya in several languages at once. Avoid Wikipedia tone.",
     "curator_notes": "This film is a must-watch for anyone interested in Japanese cinema, or in films that explore the complexities of the human condition and grief, communication, and the healing power of art."
@@ -120,7 +145,10 @@
       "city": "Los Angeles",
       "country": "USA",
       "region": "California",
-      "coordinates": [34.0522, -118.2437]
+      "coordinates": [
+        34.0522,
+        -118.2437
+      ]
     },
     "additional_locations": [],
     "year_set": 1995,
@@ -143,7 +171,10 @@
       "formal_innovation": "Friday was one of the first movies to showcase black culture from a comedic standpoint. The movie was a comedy but when it got real, it got real. The balance was immaculate."
     },
     "connections": {
-      "influenced_by": ["do-the-right-thing-1989", "menace-ii-society-1993"],
+      "influenced_by": [
+        "do-the-right-thing-1989",
+        "menace-ii-society-1993"
+      ],
       "influenced": [],
       "contemporaries": []
     },
@@ -156,19 +187,28 @@
       "city": "Hong Kong",
       "country": "China",
       "region": "Wan Chai / Central",
-      "coordinates": [22.3193, 114.1694]
+      "coordinates": [
+        22.3193,
+        114.1694
+      ]
     },
     "additional_locations": [
       {
         "city": "Angkor Wat",
         "country": "Cambodia",
-        "coordinates": [13.4125, 103.867],
+        "coordinates": [
+          13.4125,
+          103.867
+        ],
         "role": "Where Chow Mo-wan goes to bury his secret — the physical end of longing"
       },
       {
         "city": "Singapore",
         "country": "Singapore",
-        "coordinates": [1.3521, 103.8198],
+        "coordinates": [
+          1.3521,
+          103.8198
+        ],
         "role": "Exile. The city where the affair that never happened is finally left behind"
       }
     ],
@@ -198,9 +238,18 @@
       "formal_innovation": "Slow-motion used as emotional punctuation, not stylistic decoration. The camera never shows the spouses' faces — you feel their presence, never see them. The framing is almost suffocating: doorframes, staircases, narrow corridors. Space mirrors feeling."
     },
     "connections": {
-      "influenced_by": ["chungking-express-1994", "days-of-being-wild-1990"],
-      "influenced": ["2046-2004", "the-grandmaster-2013"],
-      "contemporaries": ["yi-yi-2000", "crouching-tiger-hidden-dragon-2000"]
+      "influenced_by": [
+        "chungking-express-1994",
+        "days-of-being-wild-1990"
+      ],
+      "influenced": [
+        "2046-2004",
+        "the-grandmaster-2013"
+      ],
+      "contemporaries": [
+        "yi-yi-2000",
+        "crouching-tiger-hidden-dragon-2000"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Hong Kong 1962. Lead with the sensory details — the stairwell they pass each other on, the smell of her food, the sound of rain on close walls. Then the weight of it — two people who have decided something without saying it out loud. No Wikipedia tone. Make it feel like standing in a narrow hallway.",
     "curator_notes": "Pair with Chungking Express to show Wong Kar-wai's evolution — from kinetic longing to still longing. The Yumeji's Theme cue alone is worth building a sequence around. Consider this as the entry point for the 'distance as intimacy' thread in the collection."
@@ -211,13 +260,19 @@
       "city": "Tokyo",
       "country": "Japan",
       "region": "Kantō",
-      "coordinates": [35.6762, 139.6503]
+      "coordinates": [
+        35.6762,
+        139.6503
+      ]
     },
     "additional_locations": [
       {
         "city": "Los Angeles",
         "country": "USA",
-        "coordinates": [34.0522, -118.2437],
+        "coordinates": [
+          34.0522,
+          -118.2437
+        ],
         "role": "Beatrix's American life — the past she's avenging"
       }
     ],
@@ -241,9 +296,17 @@
       "formal_innovation": "Anime sequence (animated by Production I.G), black-and-white shift during the climax, deliberate aspect-ratio play."
     },
     "connections": {
-      "influenced_by": ["lady-snowblood-1973", "lone-wolf-and-cub-1972"],
-      "influenced": ["atomic-blonde-2017", "john-wick-2014"],
-      "contemporaries": ["oldboy-2003"]
+      "influenced_by": [
+        "lady-snowblood-1973",
+        "lone-wolf-and-cub-1972"
+      ],
+      "influenced": [
+        "atomic-blonde-2017",
+        "john-wick-2014"
+      ],
+      "contemporaries": [
+        "oldboy-2003"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in Tokyo 2003. Lead with the sensory atmosphere — neon, the House of Blue Leaves, the moment Beatrix arrives. Then the cultural significance — this is a Western film that takes Japanese cinema seriously. Avoid Wikipedia tone.",
     "curator_notes": "Pair this with Oldboy (2003) as 'the year Asian genre cinema went global.' Consider this when sequencing daily moments."
@@ -254,7 +317,10 @@
       "city": "Clarksdale",
       "country": "USA",
       "region": "Mississippi",
-      "coordinates": [34.2001, -90.5709]
+      "coordinates": [
+        34.2001,
+        -90.5709
+      ]
     },
     "additional_locations": [],
     "year_set": 1932,
@@ -279,7 +345,9 @@
     "connections": {
       "influenced_by": [],
       "influenced": [],
-      "contemporaries": ["oldboy-2003"]
+      "contemporaries": [
+        "oldboy-2003"
+      ]
     },
     "llm_narrative_seed": "Generate a 2-3 sentence narrative in second person ('You') placing the viewer in 1932 Mississippi delta. Lead with the sensory atmosphere — the juke joint, the music, the collision of black and asian cultures. Then the cultural significance — this is a Western film that takes Asian and Black culture seriously. Avoid Wikipedia tone.",
     "curator_notes": "Pair this with From Dusk Till Dawn or Django."
@@ -290,7 +358,10 @@
       "city": "Redwood (fictional)",
       "country": "USA",
       "region": "The American West",
-      "coordinates": [35.687, -105.9378]
+      "coordinates": [
+        35.687,
+        -105.9378
+      ]
     },
     "additional_locations": [],
     "year_set": null,
@@ -443,5 +514,81 @@
       "why_it_matters": "It finishes the story the first film started, from the second half of Frank Herbert’s novel."
     },
     "curator_notes": "Coordinates are an anchor, not the setting: the Liwa desert, Abu Dhabi."
+  },
+  {
+    "id": "memories-of-murder-hwaseong-1986",
+    "primary_location": {
+      "city": "Hwaseong",
+      "country": "South Korea",
+      "region": "Gyeonggi",
+      "coordinates": [
+        37.2087,
+        127.0
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1986,
+    "year_released": 2003,
+    "location_thesis": "Farm fields outside Hwaseong in 1986, where a string of real murders went unsolved for 33 years.",
+    "read": [
+      "Memories of Murder is set in Hwaseong, a farming area south of Seoul, starting in 1986. Women are being killed in the fields along the roads, and two detectives are trying to catch whoever is doing it. Park Doo-man is a local cop who thinks he can tell a guilty man by looking at him. Seo Tae-yoon comes down from Seoul and wants evidence. Neither way works.",
+      "The killings in the film really happened. Between 1986 and 1991, ten women were murdered in Hwaseong, and nobody was caught. Bong Joon-ho made the film while the case was still open. He chose not to film at the real sites out of respect for the families, so the tunnel scenes were shot in Jinju, far to the south.",
+      "At the end, years later, Park goes back to the ditch where the first body was found and looks straight into the camera. Bong has said that look was meant for the killer, in case he was watching. In 2019 police used DNA to identify him: Lee Choon-jae, already in prison for another murder. He confessed to 14 killings, but too much time had passed to try him for them."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "Memories of Murder",
+      "director": "Bong Joon-ho",
+      "runtime_minutes": 131,
+      "language": "Korean",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "South Korea in the late 1980s, under military rule, with civil-defence drills and blackouts running through the story.",
+      "cultural_moment": "Released in 2003, it was Bong Joon-ho’s second feature. In 2019, the year Parasite came out, the real killer was identified.",
+      "why_it_matters": "A detective film where nobody wins, about a real case that stayed open for most of the time people have been watching it."
+    },
+    "curator_notes": "Pinned in the Taean area of Hwaseong, where most of the real killings happened. It marks the area, not a film location: the film avoided the real sites. Criterion lists 131 minutes and 1.85:1."
+  },
+  {
+    "id": "the-thing-antarctica-1982",
+    "primary_location": {
+      "city": "Stewart",
+      "country": "Canada",
+      "region": "British Columbia",
+      "coordinates": [
+        55.9386,
+        -129.9878
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1982,
+    "year_released": 1982,
+    "location_thesis": "An American research station in Antarctica, winter 1982. The outside was a set built on a glacier above Stewart, British Columbia.",
+    "read": [
+      "The Thing opens with a Norwegian helicopter chasing a dog across the snow toward an American research station in Antarctica. The twelve men at the station take the dog in. It isn’t a dog. It’s something that can copy any living thing it touches, and soon none of them can be sure who is still human.",
+      "The film says Antarctica, winter 1982, but the outside of the station was built near Stewart, a small port in British Columbia, up on the Salmon Glacier north of town. The crew put the set up in the summer and waited for the snow to bury it. The inside scenes were shot on refrigerated sets in Los Angeles, cold enough that you can see the actors’ breath.",
+      "It came out in June 1982, two weeks after E.T., and most critics and audiences hated it. The creature effects by Rob Bottin were called disgusting, and they were meant to be. It found its audience later on video, and is now one of the best-loved horror films ever made. Ennio Morricone wrote the score."
+    ],
+    "read_draft": true,
+    "film": {
+      "title": "The Thing",
+      "director": "John Carpenter",
+      "runtime_minutes": 109,
+      "language": "English",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Set at a US research station in Antarctica during the polar winter of 1982.",
+      "cultural_moment": "A flop in the summer of E.T.; rediscovered on home video and cable.",
+      "why_it_matters": "A film about not being able to trust the people around you, made with practical effects that still hold up."
+    },
+    "curator_notes": "Pinned at Stewart, BC, the town the crew worked from. The outpost set was on the Salmon Glacier, about 25 to 40 km north depending on the source. Some sources give 2.35:1; IMDb and the 4K release give 2.39:1."
   }
 ]

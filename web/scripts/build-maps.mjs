@@ -35,6 +35,8 @@ const MAPS = {
   'kill-bill-vol-1-tokyo-2003': { span: [8, 5.6] },
   'beasts-of-no-nation-west-africa-2015': { span: [30, 21] },
   'the-holdovers-boston-1970': { span: [8, 5.6], lite: true },
+  'memories-of-murder-hwaseong-1986': { span: [8, 5.6], lite: true },
+  'the-thing-antarctica-1982': { span: [6, 4.2], lite: true },
   'dmx-woodstock-rome-1999': { span: [9, 6.3] },
   'dune-wadi-rum-2021': { span: [14, 9.8] },
   'dune-part-two-liwa-2024': { span: [16, 11.2] },

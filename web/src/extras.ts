@@ -5,7 +5,8 @@ import { cityName, dayPick, daysSinceStart, getMoment, schedule, yearOf, type Mo
 
 export type Week = { id: string; title: string; start: string; days: number; intro: string; moments: Moment[] }
 
-const weeks: Week[] = weeksData.map((w) => ({
+type WeekData = Omit<Week, 'moments'> & { moments: string[] }
+const weeks: Week[] = (weeksData as WeekData[]).map((w) => ({
   ...w,
   moments: w.moments.map(getMoment).filter((m): m is Moment => !!m),
 }))

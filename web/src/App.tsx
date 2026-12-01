@@ -3,6 +3,7 @@ import { dayPick, getMoment, kindLabel, listOf, type Kind } from './data'
 import { Explore } from './Explore'
 import { todaysMoment } from './extras'
 import { Guess } from './Guess'
+import { SaveOne } from './SaveOne'
 import { MomentScreen } from './Moment'
 import { Passport } from './Passport'
 import { back, go, useRoute, type Tab } from './router'
@@ -91,6 +92,8 @@ export default function App() {
     const m = getMoment(b)!
     const eyebrow = tab === 'today' && m.id === todaysMoment(today).id ? fromLabel.today : tab === 'today' ? kindLabel[m.kind] : fromLabel[tab]
     screen = <MomentScreen moment={m} tab={tab} eyebrow={eyebrow} onBack={() => back(`/${tab}`)} />
+  } else if (tab === 'today' && a === 'save') {
+    screen = <SaveOne />
   } else if (tab === 'today' && a === 'guess') {
     screen = <Guess today={today} />
   } else if (tab === 'today' && (a === 'film' || a === 'sport' || a === 'music')) {

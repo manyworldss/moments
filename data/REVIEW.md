@@ -66,4 +66,18 @@ Still worth a look:
 
 ## Themed weeks (`data/weeks.json`)
 
-The first week, "Desert week" (30 Nov to 6 Dec 2026: Dune, Messi in Lusail, Dune: Part Two), is a placeholder to try the feature. Swap in whatever you want people to see. A week takes over the daily pick for its days, cycling through its moments.
+Parked on 1 Dec 2026 until there are more users; the list is empty, so the daily rotation runs as normal. The code is still there: add a week (id, title, start, days, intro, moment ids) and it takes over the daily pick for its days.
+
+## Added 1 Dec 2026: Memories of Murder and The Thing
+
+Both drafts (`read_draft: true`). Checked by web search: Memories of Murder is 1.85:1 and 131 min (Criterion); the Hwaseong killings ran 1986–1991; Lee Choon-jae was identified by DNA in 2019 and confessed to 14 killings; the statute of limitations had run out in 2006; the tunnel scenes were shot at Jukbong tunnel in Jinju. The Thing is 109 min (BFI) and 2.39:1 (IMDb; some say 2.35:1); the outpost was a set on the Salmon Glacier north of Stewart, BC; interiors on refrigerated sets in LA.
+
+Still worth a look:
+
+- Memories of Murder is pinned in the Taean area of Hwaseong, the area of the real case, not a film location.
+- “Bong has said that look was meant for the killer” is widely reported; worth a quote to back it.
+- The Thing: “you can see the actors’ breath” on the cold sets, and “twelve men”.
+
+## Save one
+
+Film list from `npm run saveone`: the 30 most-voted films on TMDB for each year from 1960. Posters load from TMDB’s image server (allowed in the Caddyfile’s CSP).
