@@ -6,7 +6,8 @@ import { useSyncExternalStore } from 'react'
  *
  *   #/today              the day's highlight and the two doors
  *   #/today/film         today's film moment (Another steps through films)
- *   #/today/sport        today's sport moment
+ *   #/today/sport        today's sport moment (and #/today/music)
+ *   #/today/guess        today's guess: the map and the year, pick the place
  *   #/map                the world map
  *   #/map/<id>           the world map, zoomed to one moment
  *   #/<tab>/m/<id>       a moment opened from that tab

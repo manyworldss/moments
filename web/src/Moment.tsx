@@ -3,6 +3,7 @@ import { DepartureBoard, TypeIn } from './Arrival'
 import { useArrival } from './useArrival'
 import { CityMap, YearRoll } from './CityMap'
 import { linksFor } from './links'
+import { AlsoHere, WhereWereYou } from './MomentExtras'
 import { SongPlayer } from './Song'
 import { focusFor, stillFor } from './stills'
 import { AppHeader, Fields, FilmFrame, SaveButton, Scoreboard, TabBar } from './components'
@@ -203,6 +204,10 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
         </div>
 
         {!moment.read && <p className="thesis">{moment.location_thesis}</p>}
+
+        <WhereWereYou key={moment.id} moment={moment} />
+
+        <AlsoHere moment={moment} tab={tab} />
 
         {onAnother && (
           <div className="pill-row pill-row--one">

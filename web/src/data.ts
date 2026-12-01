@@ -110,7 +110,7 @@ export const KINDS: Kind[] = ['film', 'sport', 'music']
 export const listOf = (kind: Kind): Moment[] => ({ film: films, sport: sports, music })[kind]
 
 /** Whole days between the rotation's start date and the viewer's local today. */
-function daysSinceStart(today: Date): number {
+export function daysSinceStart(today: Date): number {
   const [y, mo, d] = rotation.start_date.split('-').map(Number)
   const start = Date.UTC(y, mo - 1, d)
   const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())

@@ -2,20 +2,28 @@ import { useState } from 'react'
 import { AppHeader, TabBar } from './components'
 import { cityName, getMoment, kindLabel, placeLabel, readPassport, schedule, titleOf, yearOf, type Moment } from './data'
 import { go } from './router'
+import { useNotes } from './notes'
 import { useSaved } from './saved'
 
 /**
  * Every moment you open stamps its city and year here, on this device only.
  * Pages fill up as a record of where (and when) you've been.
  */
-export function Passport({ start = 'stamps' }: { start?: 'stamps' | 'saved' }) {
+type View = 'stamps' | 'saved' | 'notes'
+
+export function Passport({ start = 'stamps' }: { start?: View }) {
   const book = readPassport()
   const done = schedule.filter((m) => book[m.id])
   const left = schedule.length - done.length
   const saved = useSaved()
     .map(getMoment)
     .filter((m): m is Moment => !!m)
-  const [view, setView] = useState(start)
+  const notes = useNotes()
+  const noted = Object.entries(notes)
+    .sort(([, a], [, b]) => b.updated.localeCompare(a.updated))
+    .map(([id, n]) => ({ m: getMoment(id), n }))
+    .filter((x): x is { m: Moment; n: (typeof notes)[string] } => !!x.m)
+  const [view, setView] = useState<View>(start)
 
   return (
     <div className="screen">
@@ -34,7 +42,7 @@ export function Passport({ start = 'stamps' }: { start?: 'stamps' | 'saved' }) {
         </div>
 
         <div className="segmented" role="group" aria-label="Show">
-          {(['stamps', 'saved'] as const).map((v) => (
+          {(['stamps', 'saved', 'notes'] as const).map((v) => (
             <button
               key={v}
               type="button"
@@ -42,7 +50,7 @@ export function Passport({ start = 'stamps' }: { start?: 'stamps' | 'saved' }) {
               aria-pressed={view === v}
               onClick={() => setView(v)}
             >
-              {v === 'stamps' ? `Stamps · ${done.length}` : `Saved · ${saved.length}`}
+              {v === 'stamps' ? `Stamps · ${done.length}` : v === 'saved' ? `Saved · ${saved.length}` : `Notes · ${noted.length}`}
             </button>
           ))}
         </div>
@@ -70,6 +78,28 @@ export function Passport({ start = 'stamps' }: { start?: 'stamps' | 'saved' }) {
               </p>
             )}
           </>
+        ) : view === 'notes' ? (
+          noted.length ? (
+            <ul className="saved" aria-label="Your notes">
+              {noted.map(({ m, n }) => (
+                <li key={m.id}>
+                  <button type="button" className="saved__row" onClick={() => go(`/passport/m/${m.id}`)}>
+                    <span className={`saved__kind saved__kind--${m.kind}`}>{kindLabel[m.kind]}</span>
+                    <span className="saved__title">{titleOf(m)}</span>
+                    <span className="saved__note">{n.text}</span>
+                    <span className="saved__go" aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="saved__empty">
+              No notes yet. Under each moment there’s a “Where were you?” box. What you write there shows up here, on this
+              device only.
+            </p>
+          )
         ) : saved.length ? (
           <ul className="saved" aria-label="Saved moments">
             {saved.map((m) => (

@@ -63,3 +63,7 @@ Still worth a look:
 - DMX's date, Friday 23 July, comes from a fan-run concert archive.
 - "Often named as one of the best sets of the festival" is a judgement; keep or cut.
 - No free photo of the set exists on Wikimedia Commons, so it uses the board. Photos of DMX from other shows exist but would be misleading here.
+
+## Themed weeks (`data/weeks.json`)
+
+The first week, "Desert week" (30 Nov to 6 Dec 2026: Dune, Messi in Lusail, Dune: Part Two), is a placeholder to try the feature. Swap in whatever you want people to see. A week takes over the daily pick for its days, cycling through its moments.

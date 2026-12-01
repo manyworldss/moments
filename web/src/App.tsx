@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
-import { dayPick, getMoment, kindLabel, listOf, schedule, type Kind } from './data'
+import { dayPick, getMoment, kindLabel, listOf, type Kind } from './data'
 import { Explore } from './Explore'
+import { todaysMoment } from './extras'
+import { Guess } from './Guess'
 import { MomentScreen } from './Moment'
 import { Passport } from './Passport'
 import { back, go, useRoute, type Tab } from './router'
@@ -47,10 +49,17 @@ function welcomeStart(): number {
   return Number.isInteger(v) && v > 0 ? v - 1 : -1
 }
 
+// `?date=2027-07-23` pretends it's that day, for trying the game, weeks and on this day.
+function todayOrOverride(): Date {
+  const v = new URLSearchParams(window.location.search).get('date')
+  const m = v?.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : new Date()
+}
+
 const fromLabel: Record<Tab, string> = { today: "Today's moment", map: 'From the map', passport: 'Stamped' }
 
 export default function App() {
-  const [today] = useState(() => new Date())
+  const [today] = useState(todayOrOverride)
   const [phase, setPhase] = useState<'welcome' | 'app'>(firstPhase)
   const [steps, setSteps] = useState<Record<Kind, number>>({ film: 0, sport: 0, music: 0 })
   const route = useRoute()
@@ -62,7 +71,7 @@ export default function App() {
       // Private mode: show the welcome again next time, nothing else breaks.
     }
     // Take a trip: straight to today's moment, which arrives with its board.
-    go(`/today/m/${dayPick(schedule, new Date()).id}`)
+    go(`/today/m/${todaysMoment(todayOrOverride()).id}`)
     setPhase('app')
   }, [])
 
@@ -80,8 +89,10 @@ export default function App() {
 
   if (a === 'm' && b && getMoment(b)) {
     const m = getMoment(b)!
-    const eyebrow = tab === 'today' && m.id === dayPick(schedule, today).id ? fromLabel.today : tab === 'today' ? kindLabel[m.kind] : fromLabel[tab]
+    const eyebrow = tab === 'today' && m.id === todaysMoment(today).id ? fromLabel.today : tab === 'today' ? kindLabel[m.kind] : fromLabel[tab]
     screen = <MomentScreen moment={m} tab={tab} eyebrow={eyebrow} onBack={() => back(`/${tab}`)} />
+  } else if (tab === 'today' && a === 'guess') {
+    screen = <Guess today={today} />
   } else if (tab === 'today' && (a === 'film' || a === 'sport' || a === 'music')) {
     const kind = a
     const m = dayPick(listOf(kind), today, steps[kind])
@@ -97,7 +108,7 @@ export default function App() {
   } else if (tab === 'map') {
     screen = <Explore key={a ?? ''} focus={a && getMoment(a) ? a : undefined} />
   } else if (tab === 'passport') {
-    screen = <Passport start={a === 'saved' ? 'saved' : 'stamps'} />
+    screen = <Passport start={a === 'saved' || a === 'notes' ? a : 'stamps'} />
   } else {
     screen = <TodayHub today={today} />
   }
