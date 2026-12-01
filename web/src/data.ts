@@ -1,4 +1,5 @@
 import rawFilms from '../../data/moments.json'
+import rawMusic from '../../data/music.json'
 import rawSports from '../../data/sports.json'
 import rotation from '../../data/rotation.json'
 
@@ -60,13 +61,31 @@ export type SportMoment = Base & {
   }
 }
 
-export type Moment = FilmMoment | SportMoment
+/** A performance: a set, a show, a song tied to a place and a day. */
+export type MusicMoment = Base & {
+  kind: 'music'
+  /** The day it happened, YYYY-MM-DD. */
+  date: string
+  event: {
+    title: string
+    genre: string
+    /** The festival, tour or show it was part of. */
+    competition: string
+    venue: string
+    people: string[]
+    /** What the board shows: a heading, the big line, a footer. */
+    board: { top: string; score: string; bottom: string }
+  }
+}
+
+export type Moment = FilmMoment | SportMoment | MusicMoment
 export type Kind = Moment['kind']
 
 // Film moments predate the `kind` field, so it's added here.
 const all: Moment[] = [
   ...(rawFilms as unknown as Omit<FilmMoment, 'kind'>[]).map((m) => ({ ...m, kind: 'film' as const })),
   ...(rawSports as unknown as SportMoment[]),
+  ...(rawMusic as unknown as MusicMoment[]),
 ]
 const byId = new Map(all.map((m) => [m.id, m]))
 
@@ -86,7 +105,9 @@ export const schedule: Moment[] = rotation.order
 
 export const films = schedule.filter((m) => m.kind === 'film')
 export const sports = schedule.filter((m) => m.kind === 'sport')
-export const listOf = (kind: Kind): Moment[] => (kind === 'film' ? films : sports)
+export const music = schedule.filter((m) => m.kind === 'music')
+export const KINDS: Kind[] = ['film', 'sport', 'music']
+export const listOf = (kind: Kind): Moment[] => ({ film: films, sport: sports, music })[kind]
 
 /** Whole days between the rotation's start date and the viewer's local today. */
 function daysSinceStart(today: Date): number {
@@ -107,7 +128,7 @@ export const categoryLabel: Record<Moment['category'], string> = {
   hidden_gem: 'Hidden gem',
 }
 
-export const kindLabel: Record<Kind, string> = { film: 'Film', sport: 'Sport' }
+export const kindLabel: Record<Kind, string> = { film: 'Film', sport: 'Sport', music: 'Music' }
 
 export function titleOf(m: Moment): string {
   return m.kind === 'film' ? m.film.title : m.event.title

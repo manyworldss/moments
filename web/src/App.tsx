@@ -52,7 +52,7 @@ const fromLabel: Record<Tab, string> = { today: "Today's moment", map: 'From the
 export default function App() {
   const [today] = useState(() => new Date())
   const [phase, setPhase] = useState<'welcome' | 'app'>(firstPhase)
-  const [steps, setSteps] = useState<Record<Kind, number>>({ film: 0, sport: 0 })
+  const [steps, setSteps] = useState<Record<Kind, number>>({ film: 0, sport: 0, music: 0 })
   const route = useRoute()
 
   const finishWelcome = useCallback(() => {
@@ -82,7 +82,7 @@ export default function App() {
     const m = getMoment(b)!
     const eyebrow = tab === 'today' && m.id === dayPick(schedule, today).id ? fromLabel.today : tab === 'today' ? kindLabel[m.kind] : fromLabel[tab]
     screen = <MomentScreen moment={m} tab={tab} eyebrow={eyebrow} onBack={() => back(`/${tab}`)} />
-  } else if (tab === 'today' && (a === 'film' || a === 'sport')) {
+  } else if (tab === 'today' && (a === 'film' || a === 'sport' || a === 'music')) {
     const kind = a
     const m = dayPick(listOf(kind), today, steps[kind])
     screen = (

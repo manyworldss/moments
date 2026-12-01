@@ -53,6 +53,7 @@
 }
 .board__top, .board__bottom { font-size: var(--t-label); letter-spacing: 0.16em; color: #9c9484; }
 .board__top { color: #8f9c50; }
+.board--music .board__top { color: #8ea7d6; }
 .board__score { display: flex; gap: 4px; perspective: 400px; }
 .board__cell {
   display: grid;
@@ -181,7 +182,7 @@
 }
 .explore__readout {
   position: absolute;
-  top: 16px;
+  top: 54px;
   right: 16px;
   font-family: var(--font-mono);
   font-size: var(--t-micro);

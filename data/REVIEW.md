@@ -53,3 +53,13 @@ Still worth a look:
 - The Holdovers is pinned at the Brattle Book Shop for the Boston trip. The read says Angus visits his father on that trip; check the wording.
 - Dune: "six Oscars" and "in cinemas and on HBO Max in the US on the same day". Part Two: Oscars for Best Sound and Best Visual Effects; Giedi Prime shot with an infrared camera.
 - Part Two's still is the Harkonnen soldiers floating up the rock under an orange sky. The read calls it "early in the film".
+
+## Added 30 Nov 2026: first music moment, DMX at Woodstock ’99
+
+Draft (`draft: true`, `read_draft: true`). Checked by web search: Woodstock ’99 ran 22–25 July 1999 at the former Griffiss Air Force Base in Rome, New York; more than 200,000 attended.
+
+Still worth a look:
+
+- DMX's date, Friday 23 July, comes from a fan-run concert archive.
+- "Often named as one of the best sets of the festival" is a judgement; keep or cut.
+- No free photo of the set exists on Wikimedia Commons, so it uses the board. Photos of DMX from other shows exist but would be misleading here.

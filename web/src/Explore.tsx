@@ -337,7 +337,15 @@ export function Explore({ focus }: { focus?: string }) {
                 {p.m.kind === 'film' ? (
                   <circle r={r} strokeWidth={2 * u} />
                 ) : (
-                  <rect x={-r} y={-r} width={r * 2} height={r * 2} transform="rotate(45)" strokeWidth={2 * u} />
+                  <rect
+                    x={-r * 0.9}
+                    y={-r * 0.9}
+                    width={r * 1.8}
+                    height={r * 1.8}
+                    rx={p.m.kind === 'music' ? r * 0.35 : 0}
+                    transform={p.m.kind === 'sport' ? 'rotate(45)' : undefined}
+                    strokeWidth={2 * u}
+                  />
                 )}
                 {(close || on) && labelled.has(g) && (
                   <text x={11 * u} y={4 * u} fontSize={11 * u} strokeWidth={3 * u} className="explore__label">
@@ -362,7 +370,7 @@ export function Explore({ focus }: { focus?: string }) {
 
       <div className="explore">
         <div className="explore__filters" role="group" aria-label="Show">
-          {(['all', 'film', 'sport'] as const).map((f) => (
+          {(['all', 'film', 'sport', 'music'] as const).map((f) => (
             <button key={f} type="button" className={`chip chip--${f}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f === 'all' ? 'All' : kindLabel[f]}
             </button>

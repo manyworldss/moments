@@ -35,6 +35,7 @@ const MAPS = {
   'kill-bill-vol-1-tokyo-2003': { span: [8, 5.6] },
   'beasts-of-no-nation-west-africa-2015': { span: [30, 21] },
   'the-holdovers-boston-1970': { span: [8, 5.6], lite: true },
+  'dmx-woodstock-rome-1999': { span: [9, 6.3] },
   'dune-wadi-rum-2021': { span: [14, 9.8] },
   'dune-part-two-liwa-2024': { span: [16, 11.2] },
   'jesse-owens-berlin-1936': { center: [52.512, 13.27], span: [8, 5.6], lite: true },
@@ -363,6 +364,7 @@ async function build(id, moments) {
 const moments = [
   ...JSON.parse(await readFile(join(root, 'data', 'moments.json'), 'utf8')),
   ...JSON.parse(await readFile(join(root, 'data', 'sports.json'), 'utf8')),
+  ...JSON.parse(await readFile(join(root, 'data', 'music.json'), 'utf8')),
 ]
 const only = process.argv[2]
 for (const id of only ? [only] : Object.keys(MAPS)) await build(id, moments)

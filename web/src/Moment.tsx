@@ -67,12 +67,19 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
           { label: 'Language', value: moment.film.language },
           { label: 'Runtime', value: `${moment.film.runtime_minutes} min` },
         ]
-      : [
-          { label: 'Sport', value: moment.event.sport },
-          { label: 'Event', value: moment.event.competition },
-          { label: 'Venue', value: moment.event.venue },
-          { label: 'Date', value: formatDay(moment.date) },
-        ]
+      : moment.kind === 'sport'
+        ? [
+            { label: 'Sport', value: moment.event.sport },
+            { label: 'Event', value: moment.event.competition },
+            { label: 'Venue', value: moment.event.venue },
+            { label: 'Date', value: formatDay(moment.date) },
+          ]
+        : [
+            { label: 'Artist', value: moment.event.people.join(', ') },
+            { label: 'Event', value: moment.event.competition },
+            { label: 'Venue', value: moment.event.venue },
+            { label: 'Date', value: formatDay(moment.date) },
+          ]
 
   return (
     <div className="screen">
@@ -94,7 +101,7 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
       >
         <div className="today__eyebrow arrive-item" style={at(-6)}>
           <span className="label">{eyebrow}</span>
-          <span className={`label label--${moment.kind === 'sport' ? 'sport' : 'red'}`}>
+          <span className={`label label--${moment.kind === 'film' ? 'red' : moment.kind}`}>
             {moment.draft ? 'Draft · ' : ''}
             {categoryLabel[moment.category]}
           </span>
@@ -118,7 +125,7 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
             develop={phase === 'board' ? 'hold' : phase === 'enter' ? 'run' : undefined}
           />
         ) : (
-          <Scoreboard key={entered} board={moment.event.board} />
+          <Scoreboard key={entered} board={moment.event.board} kind={moment.kind} />
         )}
 
         {links.song && (

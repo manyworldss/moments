@@ -1,0 +1,46 @@
+[
+  {
+    "id": "dmx-woodstock-rome-1999",
+    "kind": "music",
+    "draft": true,
+    "primary_location": {
+      "city": "Rome, NY",
+      "country": "USA",
+      "region": "New York",
+      "coordinates": [
+        43.2338,
+        -75.407
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1999,
+    "date": "1999-07-23",
+    "location_thesis": "Woodstock ’99 was held on a former air force base in Rome, New York, 30 years after the original festival. DMX played the Friday, to one of the biggest crowds of the weekend.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "DMX at Woodstock ’99",
+      "genre": "Hip-hop",
+      "competition": "Woodstock ’99",
+      "venue": "Griffiss Air Force Base",
+      "people": [
+        "DMX"
+      ],
+      "board": {
+        "top": "Woodstock ’99",
+        "score": "DMX",
+        "bottom": "Rome, New York / 23 Jul 1999"
+      }
+    },
+    "read": [
+      "Woodstock ’99 was held in July 1999 on the former Griffiss Air Force Base in Rome, New York, 30 years after the original Woodstock. More than 200,000 people came over the weekend. It was very hot, there was little shade on the tarmac, and water was expensive.",
+      "DMX played on the Friday. Footage of his set shows a crowd that seems to go on forever, shouting his lyrics back at him. It’s often named as one of the best sets of the festival.",
+      "The festival is mostly remembered for how it ended, with fires and looting on the last night. It has since been the subject of an HBO documentary and a Netflix series. DMX died in April 2021, at 50."
+    ],
+    "read_draft": true,
+    "facts": {
+      "historical_context": "July 1999, a heatwave, and a festival on an old air force base, sold as a 30th anniversary of Woodstock.",
+      "cultural_moment": "DMX played on the Friday, to one of the biggest crowds of the weekend. More than 200,000 people attended the festival.",
+      "why_it_matters": "A set people still bring up when they talk about DMX live, at a festival people mostly remember for going wrong."
+    }
+  }
+]

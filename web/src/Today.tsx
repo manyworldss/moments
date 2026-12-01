@@ -3,12 +3,12 @@ import { AppHeader, TabBar } from './components'
 import {
   cityName,
   dayPick,
-  films,
+  KINDS,
+  listOf,
   kindLabel,
   placeLabel,
   readPassport,
   schedule,
-  sports,
   titleOf,
   yearOf,
   type Kind,
@@ -17,15 +17,12 @@ import {
 import { go } from './router'
 
 /**
- * The home screen. One highlighted moment that everyone gets today, then two
- * doors: today's film and today's sport, each of which you can keep browsing.
+ * The home screen. One highlighted moment that everyone gets today, then three
+ * doors: today's film, sport and music, each of which you can keep browsing.
  */
 export function TodayHub({ today }: { today: Date }) {
   const highlight = dayPick(schedule, today)
-  const doors: { kind: Kind; moment: Moment }[] = [
-    { kind: 'film', moment: dayPick(films, today) },
-    { kind: 'sport', moment: dayPick(sports, today) },
-  ]
+  const doors: { kind: Kind; moment: Moment }[] = KINDS.map((kind) => ({ kind, moment: dayPick(listOf(kind), today) }))
   const place = highlight.primary_location
   const year = yearOf(highlight)
 
@@ -36,7 +33,7 @@ export function TodayHub({ today }: { today: Date }) {
       <main className="today hub">
         <div className="today__eyebrow">
           <span className="label">Today's moment</span>
-          <span className={`label label--${highlight.kind === 'sport' ? 'sport' : 'red'}`}>{kindLabel[highlight.kind]}</span>
+          <span className={`label label--${highlight.kind === 'film' ? 'red' : highlight.kind}`}>{kindLabel[highlight.kind]}</span>
         </div>
 
         <button type="button" className="feature" onClick={() => go(`/today/m/${highlight.id}`)}>
@@ -55,7 +52,7 @@ export function TodayHub({ today }: { today: Date }) {
         </button>
 
         <div className="hub__or">
-          <span className="label">Choose a film or sport</span>
+          <span className="label">Choose film, sport or music</span>
         </div>
 
         <div className="doors">

@@ -34,7 +34,7 @@ const steps: Step[] = [
   {
     eyebrow: 'One a day',
     title: <>One moment.<br />One place.<br />One year.</>,
-    body: 'Each day, Moments shows one film or sports moment and the place and year it happened. Everyone sees the same moment on the same day.',
+    body: 'Each day, Moments shows one moment from film, sport or music, and the place and year it happened. Everyone sees the same moment on the same day.',
     visual: <DayCounter />,
     cta: 'Next',
   },
@@ -79,9 +79,9 @@ export function Welcome({ onDone, start = -1 }: { onDone: () => void; start?: nu
         </div>
         <div className="welcome__hero">
           <h2 className="welcome__headline">
-            Film and
-            <br />sport, on
-            <br />a map.
+            Film, sport
+            <br />and music,
+            <br />on a map.
           </h2>
           <p className="welcome__tagline">One moment a day, and the place and year it happened.</p>
           <button type="button" className="pill pill--filled welcome__begin" onClick={next}>

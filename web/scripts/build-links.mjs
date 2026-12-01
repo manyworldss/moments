@@ -21,6 +21,7 @@ const out = join(here, '..', 'src', 'links.json')
 // https://itunes.apple.com/search?entity=song&term=<song and artist>
 const SONGS = {
   'in-the-mood-for-love-hong-kong-2000': 641605071, // Yumeji's Theme, Shigeru Umebayashi
+  'dmx-woodstock-rome-1999': 1434901439, // Ruff Ryders' Anthem, DMX
 }
 
 async function token() {

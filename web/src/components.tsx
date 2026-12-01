@@ -197,10 +197,10 @@ export function StillFilter() {
 }
 
 /** The sport counterpart of the film frame: a stadium board, letters flipping in. */
-export function Scoreboard({ board }: { board: SportMoment['event']['board'] }) {
+export function Scoreboard({ board, kind = 'sport' }: { board: SportMoment['event']['board']; kind?: 'sport' | 'music' }) {
   return (
     <div className="frame">
-      <div className="board" role="img" aria-label={`${board.top}: ${board.score}. ${board.bottom}`}>
+      <div className={`board board--${kind}`} role="img" aria-label={`${board.top}: ${board.score}. ${board.bottom}`}>
         <span className="board__top" aria-hidden="true">
           {board.top}
         </span>

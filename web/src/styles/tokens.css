@@ -25,6 +25,7 @@
   --line: #cfc7b2;         /* hairlines */
   --red: #b23a1b;          /* labels and accents (darker in light mode to pass 4.5:1 on paper) */
   --green: #56652a;        /* olive, from the old frame: sport, and a tint in the map (5.3:1 on paper) */
+  --blue: #3a5a8c;         /* music (5.8:1 on paper) */
   --map-land: #262a1a;     /* city maps: ink with a little olive in it */
   --dot: rgba(26, 22, 20, 0.14);
   color-scheme: light;
@@ -39,6 +40,7 @@
   --line: #2a241f;
   --red: #d9552f;
   --green: #8f9c50;
+  --blue: #8ea7d6;
   --map-land: #a8a090; /* dimmed so the map doesn't glare at night */
   --dot: rgba(239, 234, 217, 0.07);
   color-scheme: dark;
