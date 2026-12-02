@@ -64,8 +64,14 @@ export function FilmFrame({
   focus = '50% 50%',
   alt,
   develop,
+  credit = 'Image from TMDB',
+  showRatio = true,
 }: {
   aspect: string
+  /** The line under the image: who it's from. */
+  credit?: ReactNode
+  /** Film frames show their aspect ratio; photos don't need to. */
+  showRatio?: boolean
   still?: string
   /** Where the still is anchored in the frame, as CSS object-position. */
   focus?: string
@@ -104,10 +110,10 @@ export function FilmFrame({
           style={{ objectPosition: focus, transformOrigin: focus }}
         />
         {develop && <AsciiDevelop src={still} ratio={ratioValue(aspect)} run={develop === 'run'} />}
-        <span className="frame__ratio">{raw ? 'Original' : aspect}</span>
+        {(showRatio || raw) && <span className="frame__ratio">{raw ? 'Original' : aspect}</span>}
       </button>
       <div className="frame__foot">
-        <span className="frame__credit">Image from TMDB</span>
+        <span className="frame__credit">{credit}</span>
         <button type="button" className="frame__toggle" onClick={() => setRaw(!raw)} aria-pressed={raw}>
           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
             <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />

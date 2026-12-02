@@ -17,7 +17,8 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  padding: 20px var(--gutter) 16px;
+  /* Clear the status bar when it runs as a home-screen app. */
+  padding: calc(20px + env(safe-area-inset-top, 0px)) var(--gutter) 16px;
   border-bottom: 1px solid var(--line);
 }
 .wordmark {

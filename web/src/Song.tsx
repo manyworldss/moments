@@ -40,7 +40,8 @@ export function SongPlayer({ song }: { song: Song }) {
   }
 
   return (
-    <section className="song" aria-label="Song">
+    <section className={`song${song.art ? ' song--art' : ''}`} aria-label="Song">
+      {song.art && <img className="song__art" src={song.art} alt={song.album ? `Cover of ${song.album}` : ''} loading="lazy" />}
       <button
         type="button"
         className="song__play"
@@ -56,6 +57,12 @@ export function SongPlayer({ song }: { song: Song }) {
       <div className="song__text">
         <span className="song__title">{song.title}</span>
         <span className="song__artist">{song.artist}</span>
+        {song.album && (
+          <span className="song__album">
+            {song.album}
+            {song.year ? `, ${song.year}` : ''}
+          </span>
+        )}
       </div>
       <a className="textlink song__link" href={song.url} target="_blank" rel="noopener noreferrer">
         {source} ↗

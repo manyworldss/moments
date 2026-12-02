@@ -41,6 +41,9 @@ const SONGS = {
   'tame-impala-currents-fremantle-2015': 1440838060, // Let It Happen
 }
 
+// Apple dates some albums by a later remaster; the original year wins.
+const YEAR = { 'wu-tang-staten-island-1993': '1993' }
+
 // Songs Apple doesn't have previews for: moment id → Deezer track id. Find one
 // with https://api.deezer.com/search?q=artist:"<artist>" track:"<song>"
 const DEEZER = {
@@ -97,6 +100,10 @@ async function main() {
         apple_id: t.trackId,
         preview: t.previewUrl,
         url: t.trackViewUrl.split('?')[0] + `?i=${t.trackId}`,
+        // The album the song is from, with Apple's cover art at 600px.
+        album: curly(t.collectionName.replace(/\s*-\s*(Single|EP)$/i, '').replace(/\s*\(Original.*\)$/i, '')),
+        art: t.artworkUrl100?.replace('100x100bb', '600x600bb'),
+        year: YEAR[id] ?? t.releaseDate?.slice(0, 4),
       },
     }
     console.log(`${id}: ${t.trackName}, ${t.artistName}`)
@@ -108,7 +115,7 @@ async function main() {
       console.log(`${id}: Deezer track ${track} not found`)
       continue
     }
-    links[id] = { ...links[id], song: { title: curly(t.title), artist: curly(t.artist.name), deezer: t.id, url: t.link } }
+    links[id] = { ...links[id], song: { title: curly(t.title), artist: curly(t.artist.name), deezer: t.id, url: t.link, album: curly(t.album.title), art: t.album.cover_xl, year: t.release_date?.slice(0, 4) } }
     console.log(`${id}: ${t.title}, ${t.artist.name} (Deezer)`)
   }
 

@@ -6,6 +6,7 @@ import { linksFor } from './links'
 import { AlsoHere, PairedWith, WhereWereYou } from './MomentExtras'
 import { SongPlayer } from './Song'
 import { focusFor, stillFor } from './stills'
+import { photoFor } from './photos'
 import { AppHeader, Fields, FilmFrame, SaveButton, Scoreboard, TabBar } from './components'
 import {
   categoryLabel,
@@ -53,6 +54,7 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
   const entered = phase === 'board' ? 'wait' : 'in'
   const title = titleOf(moment)
   const links = linksFor(moment.id)
+  const photo = moment.kind === 'film' ? undefined : photoFor(moment.id)
   const where = `${placeLabel(place)} / ${year}`
   const at = (n: number) => ({ '--n': n }) as CSSProperties
   // The read, split into sentences that fade in one after another.
@@ -126,7 +128,36 @@ export function MomentScreen({ moment, eyebrow, tab, onBack, onAnother, where: w
             develop={phase === 'board' ? 'hold' : phase === 'enter' ? 'run' : undefined}
           />
         ) : (
-          <Scoreboard key={entered} board={moment.event.board} kind={moment.kind} />
+          <>
+            <Scoreboard key={entered} board={moment.event.board} kind={moment.kind} />
+            {photo && (
+              <figure className="photo arrive-item" style={at(-2)}>
+                <FilmFrame
+                  aspect={photo.aspect}
+                  still={photo.src}
+                  focus={photo.focus}
+                  alt={photo.caption}
+                  showRatio={false}
+                  credit={
+                    <>
+                      {photo.caption}.{' '}
+                      <a href={photo.source} target="_blank" rel="noopener noreferrer">
+                        Photo: {photo.author}
+                      </a>
+                      , {photo.license_url ? (
+                        <a href={photo.license_url} target="_blank" rel="noopener noreferrer">
+                          {photo.license}
+                        </a>
+                      ) : (
+                        photo.license
+                      )}
+                      , via Wikimedia Commons
+                    </>
+                  }
+                />
+              </figure>
+            )}
+          </>
         )}
 
         {links.song && (
