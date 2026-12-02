@@ -277,6 +277,11 @@
 /* ── Guess the moment ───────────────────────────────── */
 .guess { gap: 20px; }
 .guess__map { cursor: default; }
+/* The map gets the full width here; the year sits above it on one line. */
+.guess .hero { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+.guess .yearroll { display: flex; font-size: 40px; }
+.guess .yearroll__row { justify-content: flex-start; }
+.guess .yearroll__row + .yearroll__row { margin-top: 0; }
 .guess__clues { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .guess__clues li { font-family: var(--font-mono); font-size: var(--t-meta); letter-spacing: 0.04em; }
 .guess__clues li::before { content: 'Clue · '; color: var(--red); font-weight: 700; }

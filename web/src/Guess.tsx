@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CityMap, YearRoll } from './CityMap'
 import { AppHeader, TabBar } from './components'
-import { kindLabel, readPassport, yearOf } from './data'
+import { cityName, kindLabel, readPassport, yearOf } from './data'
 import {
   dayNumber,
   guessOptions,
@@ -54,7 +54,7 @@ export function Guess({ today }: { today: Date }) {
   }
 
   const clues = [
-    `It’s a ${kindLabel[m.kind].toLowerCase()} moment. The map now shows parks, stadiums and famous places.`,
+    `It’s a ${kindLabel[m.kind].toLowerCase()} moment. The famous places on the map now have names.`,
     `It’s in ${m.primary_location.country}. The map has pulled back to show the towns around it.`,
   ]
 
@@ -79,6 +79,7 @@ export function Guess({ today }: { today: Date }) {
               momentId={m.id}
               label={over ? right : 'today’s mystery place'}
               detail={over ? 'full' : wrong === 0 ? 'bare' : wrong === 1 ? 'landmarks' : 'wide'}
+              hide={[cityName(m.primary_location), m.primary_location.country, m.primary_location.region ?? ''].flatMap((n) => [n, ...n.split(/[\s-]+/)])}
             />
           </div>
           <YearRoll year={yearOf(m)} />

@@ -241,11 +241,15 @@ function simplify(pts, tol) {
     const [a, b] = stack.pop()
     const [ax, ay] = pts[a]
     const [bx, by] = pts[b]
-    const len = Math.hypot(bx - ax, by - ay) || 1
+    const len = Math.hypot(bx - ax, by - ay)
     let max = 0
     let idx = -1
     for (let i = a + 1; i < b; i++) {
-      const d = Math.abs((bx - ax) * (ay - pts[i][1]) - (ax - pts[i][0]) * (by - ay)) / len
+      // A closed ring starts and ends on the same point, so there's no line to
+      // measure from; use the distance to that point, or every ring collapses.
+      const d = len
+        ? Math.abs((bx - ax) * (ay - pts[i][1]) - (ax - pts[i][0]) * (by - ay)) / len
+        : Math.hypot(pts[i][0] - ax, pts[i][1] - ay)
       if (d > max) {
         max = d
         idx = i
@@ -317,7 +321,7 @@ function seaPolygons(pieces, w, h) {
 }
 
 // Long landmark names run off the map; keep the first few words.
-const short = (n) => (n.length <= 22 ? n : n.slice(0, 21).replace(/\s+\S*$/, '') + '…')
+const short = (n) => (n.length <= 26 ? n : n.slice(0, 25).replace(/\s+\S*$/, '') + '…')
 
 // ── Build one map ────────────────────────────────────────
 
@@ -441,17 +445,32 @@ async function build(id, moments) {
       const x = pts.reduce((a, p) => a + p[0], 0) / pts.length
       const y = pts.reduce((a, p) => a + p[1], 0) / pts.length
       if (x < 12 || x > W - 12 || y < 12 || y > H - 12) continue
-      // Famous first: stadiums and sights, then universities, then churches.
-      const weight = t.leisure === 'stadium' ? 0 : t.amenity === 'university' ? 2 : t.amenity ? 3 : 1
-      spots.push({ x: r1(x), y: r1(y), name: short(t['name:en'] ?? t.name), rank: weight + (t.wikipedia ? 0 : 2) })
+      // What a visitor would recognise first. Castles, forts, palaces,
+      // monuments, towers and lighthouses; then sights, museums, parks and
+      // stadiums; then statues and plaques (memorials drawn as a single point),
+      // bridges and universities; churches last. Without a Wikipedia article,
+      // further down. Bigger footprint on the map, further up.
+      const point = el.type === 'node'
+      const weight =
+        t.historic === 'memorial' ? (point ? 3 : 1)
+        : t.historic || (t.man_made && t.man_made !== 'bridge') ? 0
+        : t.tourism || t.leisure === 'park' || t.leisure === 'stadium' ? 1
+        : t.man_made || t.amenity === 'university' ? 3
+        : 4
+      const area = projected.reduce((a, r) => a + Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1] }, 0)) / 2, 0)
+      const rank = weight + (t.wikipedia ? 0 : 2.5) - Math.min(1, area / 4000)
+      // A name the player can't read is no clue.
+      const label = t['name:en'] ?? t.name
+      if (!/[A-Za-z]/.test(label)) continue
+      spots.push({ x: r1(x), y: r1(y), name: short(label), rank })
     }
   }
   // A few, spread out, best-known first.
   spots.sort((a, b) => a.rank - b.rank)
   const kept = []
   for (const sp of spots) {
-    if (kept.length >= 6) break
-    if (kept.some((k) => Math.hypot(k.x - sp.x, k.y - sp.y) < 70)) continue
+    if (kept.length >= 7) break
+    if (kept.some((k) => Math.hypot(k.x - sp.x, k.y - sp.y) < 60)) continue
     if (Math.hypot(sp.x - out.dot[0], sp.y - out.dot[1]) < 24) continue
     kept.push(sp)
   }

@@ -386,12 +386,14 @@
 .citymap__landmark text, .citymap__place text {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  /* The map is drawn 600 wide and shown about 340 wide on a phone, so this
+     comes out near 11px on screen. */
+  font-size: 19px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   fill: var(--paper);
   stroke: var(--map-land, var(--ink));
-  stroke-width: 3.5px;
+  stroke-width: 5px;
   paint-order: stroke;
 }
 .citymap__place circle { fill: var(--paper); }
