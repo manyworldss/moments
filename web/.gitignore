@@ -28,3 +28,6 @@ scripts/.osm-cache/
 
 # Film stills from TMDB (npm run stills): local testing only for now
 src/stills/*.webp
+
+# Generated for the iOS app (npm run export-app)
+public/app/

@@ -8,7 +8,8 @@ RUN cd web && npm ci
 COPY data ./data
 COPY web ./web
 # Stills are kept out of git; a build from GitHub downloads them here.
-RUN cd web && npm run fetch-stills && npm run build
+# export-app packs the content and media the iOS app fetches from /app/.
+RUN cd web && npm run fetch-stills && npm run export-app && npm run build
 
 FROM caddy:2-alpine
 COPY Caddyfile /etc/caddy/Caddyfile
