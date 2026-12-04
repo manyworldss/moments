@@ -427,27 +427,38 @@ async function build(id, moments) {
     attribution: '© OpenStreetMap contributors',
   }
 
-  // Street names: for each named street, its longest straight stretch in the
-  // frame (middle, angle, length), so the app can write the name along it and
-  // show more names as you zoom in. Major roads first, then the longest.
-  const streets = new Map()
+  // Street names: for each named street, up to six of its straight
+  // stretches in the frame, spread out (middle, angle, length), so the app can
+  // write the name along whichever is on screen, and show more names as you
+  // zoom in. Major roads first, then the longest.
+  const stretches = new Map()
   for (const [name, geom, isMajor] of named) {
     if (!/^[\p{Script=Latin}\p{N}\p{P}\p{Zs}\p{S}]+$/u.test(name) || !/[A-Za-z]/.test(name)) continue
+    if (!stretches.has(name)) stretches.set(name, [])
     for (const piece of clipPolyline(geom.map(project), W, H)) {
       const pts = simplify(piece, 1.2)
       for (let i = 1; i < pts.length; i++) {
         const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]
         const len = Math.hypot(x1 - x0, y1 - y0)
-        const best = streets.get(name)
-        if (len < 14 || (best && best.len >= len && best.major >= isMajor)) continue
+        if (len < 10) continue
         let a = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI
         if (a > 90) a -= 180
         if (a < -90) a += 180 // keep the writing upright
-        streets.set(name, { name, x: r1((x0 + x1) / 2), y: r1((y0 + y1) / 2), a: Math.round(a), len: r1(len), major: isMajor ? 1 : 0 })
+        stretches.get(name).push({ name, x: r1((x0 + x1) / 2), y: r1((y0 + y1) / 2), a: Math.round(a), len: r1(len), major: isMajor ? 1 : 0 })
       }
     }
   }
-  out.streets = [...streets.values()].sort((p, q) => q.major - p.major || q.len - p.len).slice(0, 90)
+  const streets = []
+  for (const list of stretches.values()) {
+    list.sort((p, q) => q.major - p.major || q.len - p.len)
+    const kept = []
+    for (const s of list) {
+      if (kept.length >= 6) break
+      if (kept.every((k) => Math.hypot(k.x - s.x, k.y - s.y) > 60)) kept.push(s)
+    }
+    streets.push(...kept)
+  }
+  out.streets = streets.sort((p, q) => q.major - p.major || q.len - p.len).slice(0, 600)
 
   // ── Clue 1: landmarks inside the frame ──
   const lm = await overpassLandmarks(id, bbox)

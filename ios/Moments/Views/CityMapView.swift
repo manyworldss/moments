@@ -130,7 +130,7 @@ private struct MapExplorer: View {
     let shapes: MapShapes
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var zoom: CGFloat = 1.6
+    @State private var zoom: CGFloat = 1
     @State private var center: CGPoint?
     @GestureState private var pinch: CGFloat = 1
     @GestureState private var drag: CGSize = .zero
@@ -203,7 +203,7 @@ private struct MapExplorer: View {
             button("location.fill", "Back to the pin") {
                 bump += 1
                 withAnimation(reduceMotion ? .none : .smooth(duration: 0.6)) {
-                    zoom = 1.6
+                    zoom = 1
                     center = shapes.dot
                 }
             }
@@ -305,12 +305,14 @@ struct MapPainter {
             drawHalo(text, size: landmarkSize, bold: true, at: hit.1, anchor: hit.2, in: ctx)
         }
 
-        // Streets, major roads first, then the longest.
+        // Streets, major roads first, then the longest. A street can be named
+        // in several places, but not twice close together.
         let streetSize: CGFloat = 9
-        var drawn = 0
-        for s in m.streets where drawn < 45 {
+        var drawn: [(name: String, at: CGPoint)] = []
+        for s in m.streets where drawn.count < 60 {
             let p = v.toScreen(CGPoint(x: s.x, y: s.y))
-            guard bounds.contains(p) else { continue }
+            guard bounds.contains(p),
+                  !drawn.contains(where: { $0.name == s.name && hypot($0.at.x - p.x, $0.at.y - p.y) < 220 }) else { continue }
             let text = s.name
             let resolved = ctx.resolve(label(text, size: streetSize, bold: false, Theme.ink))
             let sz = resolved.measure(in: CGSize(width: 400, height: 40))
@@ -321,7 +323,7 @@ struct MapPainter {
                 .offsetBy(dx: p.x, dy: p.y)
             guard bounds.contains(box), !taken.contains(where: { $0.insetBy(dx: -3, dy: -3).intersects(box) }) else { continue }
             taken.append(box)
-            drawn += 1
+            drawn.append((s.name, p))
             var layer = ctx
             layer.translateBy(x: p.x, y: p.y)
             layer.rotate(by: angle)
