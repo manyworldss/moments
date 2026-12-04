@@ -9,6 +9,7 @@
 //   public/app/stills|photos|maps/<id>.*   media the app loads by id
 //   ../ios/Moments/Content/content.json    the copy built into the app, used
 //                             until (or if) a fresh one can be fetched
+//   ../ios/Moments/Content/world.json, saveone.json   built-in extras
 //
 // public/app is generated (see .gitignore); the iOS copy is committed so the
 // iOS project builds on its own. Stills must be on disk first (npm run stills
@@ -80,6 +81,11 @@ const text = JSON.stringify(content)
 await writeFile(join(out, 'content.json'), text)
 await mkdir(iosOut, { recursive: true })
 await writeFile(join(iosOut, 'content.json'), text)
+// Static extras built into the app: the dotted world for the map, and the
+// Save one film list. They rarely change, so they aren't fetched.
+await copyFile(join(web, 'src', 'world.json'), join(iosOut, 'world.json'))
+await copyFile(join(web, 'src', 'saveone.json'), join(iosOut, 'saveone.json'))
+
 console.log(
   `app content: ${moments.length} moments, ${Object.keys(stills).length} stills, ${Object.keys(photos).length} photos, ${maps.length} maps, ${Math.round(text.length / 1024)} KB`,
 )

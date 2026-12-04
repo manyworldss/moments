@@ -17,11 +17,25 @@ struct MapData: Decodable {
     let parks: String?
     let stadiums: String?
     let landmarks: [Landmark]?
+    let wide: Wide?
 
     struct Landmark: Decodable, Hashable {
         let x: Double
         let y: Double
         let name: String
+    }
+
+    /// The zoomed-out view around the place, for the guess's last clue.
+    struct Wide: Decodable {
+        let zoom: Double
+        let base: String
+        let sea: String
+        let land: String
+        let water: String
+        let roads: String
+        let rivers: String
+        let places: [Landmark]
+        let dot: [Double]
     }
 }
 
@@ -33,6 +47,15 @@ struct MapShapes {
     let dot: CGPoint
     let landmarks: [MapData.Landmark]
     let attribution: String
+    let wide: WideShapes?
+
+    struct WideShapes {
+        let zoom: CGFloat
+        let landBase: Bool
+        let sea, land, water, roads, rivers: Path
+        let places: [MapData.Landmark]
+        let dot: CGPoint
+    }
 
     init(_ m: MapData) {
         size = CGSize(width: m.width, height: m.height)
@@ -48,6 +71,19 @@ struct MapShapes {
         dot = CGPoint(x: m.dot[0], y: m.dot[1])
         landmarks = m.landmarks ?? []
         attribution = m.attribution
+        wide = m.wide.map { w in
+            WideShapes(
+                zoom: w.zoom,
+                landBase: w.base == "land",
+                sea: SVGPath.parse(w.sea),
+                land: SVGPath.parse(w.land),
+                water: SVGPath.parse(w.water),
+                roads: SVGPath.parse(w.roads),
+                rivers: SVGPath.parse(w.rivers),
+                places: w.places,
+                dot: CGPoint(x: w.dot[0], y: w.dot[1])
+            )
+        }
     }
 }
 
