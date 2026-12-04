@@ -448,8 +448,9 @@ async function build(id, moments) {
       // What a visitor would recognise first. Castles, forts, palaces,
       // monuments, towers and lighthouses; then sights, museums, parks and
       // stadiums; then statues and plaques (memorials drawn as a single point),
-      // bridges and universities; churches last. Without a Wikipedia article,
-      // further down. Bigger footprint on the map, further up.
+      // bridges and universities; churches last. Without a Wikipedia article
+      // (in any language: OSM links the local one), further down. Bigger
+      // footprint on the map, further up.
       const point = el.type === 'node'
       const weight =
         t.historic === 'memorial' ? (point ? 3 : 1)
@@ -459,9 +460,10 @@ async function build(id, moments) {
         : 4
       const area = projected.reduce((a, r) => a + Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1] }, 0)) / 2, 0)
       const rank = weight + (t.wikipedia ? 0 : 2.5) - Math.min(1, area / 4000)
-      // A name the player can't read is no clue.
+      // A name the player can't read is no clue, and half a name ("Balcom BMW
+      // 広島総合グランド") is worse: Latin script only, accents allowed.
       const label = t['name:en'] ?? t.name
-      if (!/[A-Za-z]/.test(label)) continue
+      if (!/^[\p{Script=Latin}\p{N}\p{P}\p{Zs}\p{S}]+$/u.test(label) || !/[A-Za-z]/.test(label)) continue
       spots.push({ x: r1(x), y: r1(y), name: short(label), rank })
     }
   }
