@@ -85,9 +85,10 @@ await writeFile(join(out, 'content.json'), text)
 await mkdir(iosOut, { recursive: true })
 await writeFile(join(iosOut, 'content.json'), text)
 // Static extras built into the app: the dotted world for the map, and the
-// Save one film list. They rarely change, so they aren't fetched.
+// Save one film and album lists. They rarely change, so they aren't fetched.
 await copyFile(join(web, 'src', 'world.json'), join(iosOut, 'world.json'))
 await copyFile(join(web, 'src', 'saveone.json'), join(iosOut, 'saveone.json'))
+await copyFile(join(web, 'src', 'albums.json'), join(iosOut, 'albums.json')).catch(() => {})
 
 console.log(
   `app content: ${moments.length} moments, ${Object.keys(stills).length} stills, ${Object.keys(photos).length} photos, ${Object.keys(maps).length} maps, ${Math.round(text.length / 1024)} KB`,

@@ -138,7 +138,7 @@ struct TodayView: View {
                 .frame(width: 64)
                 VStack(alignment: .leading, spacing: 6) {
                     Eyebrow("Save one", color: Theme.red)
-                    Text("Six films, one year. Keep one.")
+                    Text("Nine films or albums from one year. Keep one.")
                         .font(.mono(16, bold: true))
                         .multilineTextAlignment(.leading)
                     Text("Play →").font(.mono(13, bold: true)).foregroundStyle(Theme.red)
