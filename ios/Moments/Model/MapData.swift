@@ -17,7 +17,19 @@ nonisolated struct MapData: Decodable, Sendable {
     let parks: String?
     let stadiums: String?
     let landmarks: [Landmark]?
+    let streets: [Street]?
     let wide: Wide?
+
+    /// A street's longest straight stretch: its middle, angle (degrees,
+    /// upright) and length, for writing the name along it.
+    struct Street: Decodable, Hashable, Sendable {
+        let name: String
+        let x: Double
+        let y: Double
+        let a: Double
+        let len: Double
+        let major: Int
+    }
 
     struct Landmark: Decodable, Hashable, Sendable {
         let x: Double
@@ -25,7 +37,7 @@ nonisolated struct MapData: Decodable, Sendable {
         let name: String
     }
 
-    /// The zoomed-out view around the place, for the guess's last clue.
+    /// The zoomed-out view around the place (from the retired guess; not drawn).
     struct Wide: Decodable, Sendable {
         let zoom: Double
         let base: String
@@ -47,16 +59,8 @@ nonisolated struct MapShapes: Sendable {
     let sea, land, water, major, minor, rail, parks, stadiums: Path
     let dot: CGPoint
     let landmarks: [MapData.Landmark]
+    let streets: [MapData.Street]
     let attribution: String
-    let wide: WideShapes?
-
-    struct WideShapes: Sendable {
-        let zoom: CGFloat
-        let landBase: Bool
-        let sea, land, water, roads, rivers: Path
-        let places: [MapData.Landmark]
-        let dot: CGPoint
-    }
 
     init(_ m: MapData) {
         size = CGSize(width: m.width, height: m.height)
@@ -71,20 +75,8 @@ nonisolated struct MapShapes: Sendable {
         stadiums = SVGPath.parse(m.stadiums ?? "")
         dot = CGPoint(x: m.dot[0], y: m.dot[1])
         landmarks = m.landmarks ?? []
+        streets = m.streets ?? []
         attribution = m.attribution
-        wide = m.wide.map { w in
-            WideShapes(
-                zoom: w.zoom,
-                landBase: w.base == "land",
-                sea: SVGPath.parse(w.sea),
-                land: SVGPath.parse(w.land),
-                water: SVGPath.parse(w.water),
-                roads: SVGPath.parse(w.roads),
-                rivers: SVGPath.parse(w.rivers),
-                places: w.places,
-                dot: CGPoint(x: w.dot[0], y: w.dot[1])
-            )
-        }
     }
 }
 

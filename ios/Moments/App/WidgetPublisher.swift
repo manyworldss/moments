@@ -52,7 +52,7 @@ struct MapSnapshot: View {
             var c = ctx
             let s = size.width / shapes.size.width
             c.scaleBy(x: s, y: s)
-            let painter = MapPainter(detail: .bare)
+            let painter = MapPainter(markers: true)
             painter.drawClose(shapes, in: &c)
             painter.drawPin(at: shapes.dot, in: c)
         }

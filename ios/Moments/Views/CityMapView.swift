@@ -1,49 +1,48 @@
 import SwiftUI
 
-/// How much the map gives away (the same levels as the web).
-enum MapDetail {
-    /// Streets, parks, water, stadiums and famous places, no names (the guess, before any miss).
-    case bare
-    /// The famous places named, the answer's own name blanked out (after one miss).
-    case landmarks
-    /// Zoomed out, with the towns around (after two misses).
-    case wide
-    /// Everything named (once the place is known).
-    case full
-}
-
 /// A moment's city map, drawn the way the web draws it: land, water, parks,
-/// streets, famous places and a breathing pin on the spot.
+/// streets, famous places and a breathing pin on the spot. Landmark and
+/// street names are written at a fixed size on screen, so zooming in shows
+/// more of them rather than bigger ones.
+///
+/// Small, it's a picture (on Today and the moment page). With `explore`, it
+/// fills its space and you can pinch, drag and double-tap around it.
 struct CityMapView: View {
     let momentId: String
-    var detail: MapDetail = .full
-    /// Words blanked out of names at the landmarks level: the answer's city, country and region.
-    var hide: [String] = []
+    var explore = false
 
     @Environment(ContentStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shapes: MapShapes?
     @State private var shown = false
-    @State private var pulled = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            ZStack {
-                Theme.paperRaised
-                if let shapes {
-                    if detail == .wide, let wide = shapes.wide {
-                        wideMap(wide, size: shapes.size)
-                    } else {
-                        closeMap(shapes)
+        Group {
+            if explore {
+                ZStack {
+                    Theme.paperRaised
+                    if let shapes { MapExplorer(shapes: shapes) }
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 6) {
+                    ZStack {
+                        Theme.paperRaised
+                        if let shapes {
+                            GeometryReader { g in
+                                let view = MapViewport(map: shapes.size, view: g.size, fill: false, zoom: 1, center: CGPoint(x: shapes.size.width / 2, y: shapes.size.height / 2))
+                                MapLayers(shapes: shapes, viewport: view, reduceMotion: reduceMotion)
+                            }
+                            .opacity(shown ? 1 : 0)
+                        }
+                    }
+                    .aspectRatio(600.0 / 420.0, contentMode: .fit)
+                    .clipShape(.rect(cornerRadius: 2))
+                    if let shapes {
+                        Text(shapes.attribution)
+                            .font(.mono(10, relativeTo: .caption2))
+                            .foregroundStyle(Theme.inkMute)
                     }
                 }
-            }
-            .aspectRatio(600.0 / 420.0, contentMode: .fit)
-            .clipShape(.rect(cornerRadius: 2))
-            if let shapes {
-                Text(shapes.attribution)
-                    .font(.mono(10, relativeTo: .caption2))
-                    .foregroundStyle(Theme.inkMute)
             }
         }
         .task(id: momentId) {
@@ -53,118 +52,207 @@ struct CityMapView: View {
         .accessibilityElement()
         .accessibilityLabel("Map of the place")
     }
+}
 
-    // MARK: The close-up
+/// Where the map sits in the view: how far in, and which map point is in the middle.
+struct MapViewport: Equatable {
+    let map: CGSize
+    let view: CGSize
+    /// Fill the view (cropping the map), or fit its width.
+    let fill: Bool
+    var zoom: CGFloat
+    var center: CGPoint
 
-    private func closeMap(_ m: MapShapes) -> some View {
-        ZStack {
-            Canvas { ctx, size in
-                let s = size.width / m.size.width
-                var ctx = ctx
-                ctx.scaleBy(x: s, y: s)
-                MapPainter(detail: detail, hide: hide).drawClose(m, in: &ctx)
-            }
-            .opacity(shown ? 1 : 0)
-            pin(at: m.dot, mapWidth: m.size.width)
+    static let maxZoom: CGFloat = 8
+
+    /// Screen points per map unit at zoom 1.
+    var base: CGFloat {
+        fill ? max(view.width / map.width, view.height / map.height) : view.width / map.width
+    }
+    var scale: CGFloat { base * zoom }
+
+    func toScreen(_ p: CGPoint) -> CGPoint {
+        CGPoint(x: (p.x - center.x) * scale + view.width / 2, y: (p.y - center.y) * scale + view.height / 2)
+    }
+
+    func toMap(_ p: CGPoint) -> CGPoint {
+        CGPoint(x: (p.x - view.width / 2) / scale + center.x, y: (p.y - view.height / 2) / scale + center.y)
+    }
+
+    /// Keeps the view inside the map.
+    func clamped() -> MapViewport {
+        var v = self
+        v.zoom = min(Self.maxZoom, max(1, zoom))
+        let hw = view.width / 2 / v.scale, hh = view.height / 2 / v.scale
+        v.center.x = hw * 2 >= map.width ? map.width / 2 : min(map.width - hw, max(hw, center.x))
+        v.center.y = hh * 2 >= map.height ? map.height / 2 : min(map.height - hh, max(hh, center.y))
+        return v
+    }
+}
+
+/// The map, its names and the pin, for one viewport. Animatable, so a zoom
+/// or a move glides instead of jumping.
+private struct MapLayers: View, Animatable {
+    let shapes: MapShapes
+    var viewport: MapViewport
+    let reduceMotion: Bool
+
+    var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
+        get { AnimatablePair(viewport.zoom, AnimatablePair(viewport.center.x, viewport.center.y)) }
+        set {
+            viewport.zoom = newValue.first
+            viewport.center = CGPoint(x: newValue.second.first, y: newValue.second.second)
         }
     }
 
-    // MARK: The zoomed-out view
-
-    /// Pulls back from the close-up (scaled up around the spot) to the area around.
-    private func wideMap(_ w: MapShapes.WideShapes, size: CGSize) -> some View {
-        ZStack {
-            Canvas { ctx, sz in
-                let s = sz.width / size.width
-                var ctx = ctx
-                ctx.scaleBy(x: s, y: s)
-                if w.landBase { ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Theme.mapLand)) }
-                ctx.fill(w.sea, with: .color(Theme.paper))
-                ctx.fill(w.land, with: .color(Theme.mapLand))
-                ctx.fill(w.water, with: .color(Theme.paper), style: FillStyle(eoFill: true))
-                MapPainter().drawGrid(size, in: ctx)
-                ctx.stroke(w.rivers, with: .color(Theme.paper.opacity(0.55)), lineWidth: 1.6)
-                ctx.stroke(w.roads, with: .color(Theme.paper.opacity(0.92)), style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
-                // Where the close-up was.
-                let fw = size.width / w.zoom, fh = size.height / w.zoom
-                ctx.stroke(
-                    Path(CGRect(x: size.width / 2 - fw / 2, y: size.height / 2 - fh / 2, width: fw, height: fh)),
-                    with: .color(Theme.red), style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])
-                )
-                for p in w.places {
-                    ctx.fill(Path(ellipseIn: CGRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7)), with: .color(Theme.paper))
-                }
+    var body: some View {
+        let v = viewport
+        ZStack(alignment: .topLeading) {
+            Canvas { ctx, _ in
+                var map = ctx
+                map.translateBy(x: v.view.width / 2, y: v.view.height / 2)
+                map.scaleBy(x: v.scale, y: v.scale)
+                map.translateBy(x: -v.center.x, y: -v.center.y)
+                // Lines thicken a little as you zoom in, not in step with it.
+                MapPainter(lineScale: 1 / sqrt(v.zoom)).drawClose(shapes, in: &map)
+                MapPainter().drawNames(shapes, viewport: v, in: ctx)
             }
-            .overlay {
-                // Town names fade in once the pull-back has settled.
-                Canvas { ctx, sz in
-                    let s = sz.width / size.width
-                    var ctx = ctx
-                    ctx.scaleBy(x: s, y: s)
-                    for p in w.places {
-                        let right = p.x > size.width / 2
-                        MapPainter().drawLabel(p.name, at: CGPoint(x: p.x + (right ? -10 : 10), y: p.y), anchor: right ? .trailing : .leading, in: ctx)
-                    }
-                }
-                .opacity(pulled ? 1 : 0)
-                .animation(.easeOut(duration: 0.5).delay(reduceMotion ? 0 : 0.9), value: pulled)
-            }
-            .scaleEffect(pulled || reduceMotion ? 1 : w.zoom, anchor: UnitPoint(x: w.dot.x / size.width, y: w.dot.y / size.height))
-            pin(at: w.dot, mapWidth: size.width)
-        }
-        .onAppear {
-            withAnimation(.timingCurve(0.3, 0.6, 0.2, 1, duration: reduceMotion ? 0 : 1.1)) { pulled = true }
-        }
-    }
-
-    // MARK: Shared pieces
-
-    private func pin(at dot: CGPoint, mapWidth: CGFloat) -> some View {
-        GeometryReader { g in
-            let s = g.size.width / mapWidth
             Pin(reduceMotion: reduceMotion)
-                .position(x: dot.x * s, y: dot.y * s)
-                .scaleEffect(shown ? 1 : 0.2)
-                .opacity(shown ? 1 : 0)
+                .position(v.toScreen(shapes.dot))
+        }
+        .frame(width: v.view.width, height: v.view.height)
+    }
+}
+
+/// The full-size map you can move around: pinch, drag, double-tap to go in,
+/// and buttons to zoom and come back to the pin.
+private struct MapExplorer: View {
+    let shapes: MapShapes
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var zoom: CGFloat = 1.6
+    @State private var center: CGPoint?
+    @GestureState private var pinch: CGFloat = 1
+    @GestureState private var drag: CGSize = .zero
+    @State private var bump = 0
+
+    var body: some View {
+        GeometryReader { g in
+            let v = viewport(g.size)
+            MapLayers(shapes: shapes, viewport: v, reduceMotion: reduceMotion)
+                .scaleEffect(pinch)
+                .offset(drag)
+                .contentShape(.rect)
+                .gesture(
+                    SimultaneousGesture(
+                        MagnifyGesture()
+                            .updating($pinch) { value, state, _ in state = value.magnification }
+                            .onEnded { value in commit(g.size, zoomBy: value.magnification, move: .zero) },
+                        DragGesture(minimumDistance: 2)
+                            .updating($drag) { value, state, _ in state = value.translation }
+                            .onEnded { value in commit(g.size, zoomBy: 1, move: value.translation) }
+                    )
+                )
+                .simultaneousGesture(
+                    SpatialTapGesture(count: 2).onEnded { tap in
+                        zoomIn(g.size, at: tap.location, by: 2)
+                    }
+                )
+                .overlay(alignment: .bottomTrailing) { controls(g.size) }
+                .sensoryFeedback(.selection, trigger: bump)
+        }
+        .clipped()
+    }
+
+    private func viewport(_ size: CGSize) -> MapViewport {
+        MapViewport(map: shapes.size, view: size, fill: true, zoom: zoom, center: center ?? shapes.dot).clamped()
+    }
+
+    /// Makes a finished pinch or drag permanent.
+    private func commit(_ size: CGSize, zoomBy m: CGFloat, move d: CGSize) {
+        var v = viewport(size)
+        v.center = CGPoint(x: v.center.x - d.width / v.scale, y: v.center.y - d.height / v.scale)
+        v.zoom *= m
+        v = v.clamped()
+        var t = Transaction()
+        t.disablesAnimations = true
+        withTransaction(t) {
+            zoom = v.zoom
+            center = v.center
         }
     }
 
+    /// Zooms keeping the tapped spot under the finger.
+    private func zoomIn(_ size: CGSize, at point: CGPoint, by factor: CGFloat) {
+        var v = viewport(size)
+        let spot = v.toMap(point)
+        v.zoom = min(MapViewport.maxZoom, v.zoom * factor)
+        v.center = CGPoint(x: spot.x - (point.x - size.width / 2) / v.scale, y: spot.y - (point.y - size.height / 2) / v.scale)
+        v = v.clamped()
+        bump += 1
+        withAnimation(reduceMotion ? .none : .smooth(duration: 0.45)) {
+            zoom = v.zoom
+            center = v.center
+        }
+    }
+
+    private func controls(_ size: CGSize) -> some View {
+        VStack(spacing: 10) {
+            button("plus", "Zoom in") { zoomIn(size, at: CGPoint(x: size.width / 2, y: size.height / 2), by: 1.8) }
+            button("minus", "Zoom out") { zoomIn(size, at: CGPoint(x: size.width / 2, y: size.height / 2), by: 1 / 1.8) }
+            button("location.fill", "Back to the pin") {
+                bump += 1
+                withAnimation(reduceMotion ? .none : .smooth(duration: 0.6)) {
+                    zoom = 1.6
+                    center = shapes.dot
+                }
+            }
+        }
+        .padding(16)
+        .padding(.bottom, 24)
+    }
+
+    private func button(_ icon: String, _ label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 16, weight: .semibold))
+                .frame(width: 46, height: 46)
+        }
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+        .accessibilityLabel(label)
+    }
 }
 
 /// Draws a city map. Shared by the live map and the still pictures made for the widget.
 struct MapPainter {
-    var detail: MapDetail = .full
-    var hide: [String] = []
+    /// Multiplies line widths (smaller when zoomed in, so lines don't balloon).
+    var lineScale: CGFloat = 1
+    /// Draw the landmark markers in map units (the still pictures); live maps
+    /// draw them on screen at a fixed size, with their names.
+    var markers = false
 
     func drawClose(_ m: MapShapes, in ctx: inout GraphicsContext) {
+        let k = lineScale
         let frame = CGRect(origin: .zero, size: m.size)
         if m.landBase { ctx.fill(Path(frame), with: .color(Theme.mapLand)) }
         ctx.fill(m.sea, with: .color(Theme.paper))
         ctx.fill(m.land, with: .color(Theme.mapLand))
         ctx.fill(m.water, with: .color(Theme.paper), style: FillStyle(eoFill: true))
-        drawGrid(m.size, in: ctx)
+        drawGrid(m.size, lineWidth: 0.8 * k, in: ctx)
 
         ctx.fill(m.parks, with: .color(Theme.green.opacity(0.55)))
         ctx.fill(m.stadiums, with: .color(Theme.paper.opacity(0.5)))
-        ctx.stroke(m.minor, with: .color(Theme.paper.opacity(0.42)), style: StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round))
-        ctx.stroke(m.rail, with: .color(Theme.paper.opacity(0.6)), style: StrokeStyle(lineWidth: 1.4, dash: [5, 4]))
-        ctx.stroke(m.major, with: .color(Theme.paper.opacity(0.92)), style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
+        ctx.stroke(m.minor, with: .color(Theme.paper.opacity(0.42)), style: StrokeStyle(lineWidth: 1 * k, lineCap: .round, lineJoin: .round))
+        ctx.stroke(m.rail, with: .color(Theme.paper.opacity(0.6)), style: StrokeStyle(lineWidth: 1.4 * k, dash: [5 * k, 4 * k]))
+        ctx.stroke(m.major, with: .color(Theme.paper.opacity(0.92)), style: StrokeStyle(lineWidth: 2.4 * k, lineCap: .round, lineJoin: .round))
 
-        for l in m.landmarks {
-            let diamond = Path(CGRect(x: -6, y: -6, width: 12, height: 12))
-                .applying(CGAffineTransform(rotationAngle: .pi / 4))
-                .applying(CGAffineTransform(translationX: l.x, y: l.y))
-            ctx.fill(diamond, with: .color(Theme.red))
-            ctx.stroke(diamond, with: .color(Theme.paper), lineWidth: 1.5)
+        if markers {
+            for l in m.landmarks { drawMarker(at: CGPoint(x: l.x, y: l.y), size: 12, in: ctx) }
         }
-        guard detail != .bare else { return }
-        let names = m.landmarks.map { l in
-            (point: CGPoint(x: l.x, y: l.y), text: short(detail == .full ? l.name : blank(l.name, hide)))
-        }
-        placeLabels(names, size: m.size, dot: m.dot, in: ctx)
     }
 
-    func drawGrid(_ size: CGSize, in ctx: GraphicsContext) {
+    func drawGrid(_ size: CGSize, lineWidth: CGFloat = 0.8, in ctx: GraphicsContext) {
         var grid = Path()
         for x in stride(from: 0, through: size.width, by: 15) {
             grid.move(to: CGPoint(x: x, y: 0))
@@ -174,41 +262,85 @@ struct MapPainter {
             grid.move(to: CGPoint(x: 0, y: y))
             grid.addLine(to: CGPoint(x: size.width, y: y))
         }
-        ctx.stroke(grid, with: .color(Theme.paper.opacity(0.16)), lineWidth: 0.8)
+        ctx.stroke(grid, with: .color(Theme.paper.opacity(0.16)), lineWidth: lineWidth)
     }
 
-    /// Puts each name beside its marker without covering another name or the pin:
-    /// right, left, above or below, whichever fits first. A name with nowhere to
-    /// go is left off (its marker still shows). Landmarks arrive most important first.
-    func placeLabels(_ items: [(point: CGPoint, text: String)], size: CGSize, dot: CGPoint, in ctx: GraphicsContext) {
-        var taken = [CGRect(x: dot.x - 14, y: dot.y - 14, width: 28, height: 28)]
-        let bounds = CGRect(origin: .zero, size: size).insetBy(dx: 2, dy: 2)
-        for it in items {
-            let sz = ctx.resolve(labelText(it.text, Theme.ink)).measure(in: CGSize(width: 600, height: 60))
-            let p = it.point
+    func drawMarker(at p: CGPoint, size: CGFloat, in ctx: GraphicsContext) {
+        let diamond = Path(CGRect(x: -size / 2, y: -size / 2, width: size, height: size))
+            .applying(CGAffineTransform(rotationAngle: .pi / 4))
+            .applying(CGAffineTransform(translationX: p.x, y: p.y))
+        ctx.fill(diamond, with: .color(Theme.red))
+        ctx.stroke(diamond, with: .color(Theme.paper), lineWidth: 1.2)
+    }
+
+    /// Landmarks (markers and names), then as many street names as fit
+    /// without crowding: each written along its street, only where the
+    /// stretch is long enough on screen to hold it. Zooming in makes more fit.
+    func drawNames(_ m: MapShapes, viewport v: MapViewport, in ctx: GraphicsContext) {
+        let bounds = CGRect(origin: .zero, size: v.view).insetBy(dx: 2, dy: 2)
+        let pin = v.toScreen(m.dot)
+        var taken = [CGRect(x: pin.x - 12, y: pin.y - 12, width: 24, height: 24)]
+
+        // Landmarks: always their markers; names where there's room.
+        let landmarkSize: CGFloat = v.view.width > 500 ? 12 : 10.5
+        var names: [(CGPoint, String)] = []
+        for l in m.landmarks {
+            let p = v.toScreen(CGPoint(x: l.x, y: l.y))
+            guard bounds.insetBy(dx: -8, dy: -8).contains(p) else { continue }
+            drawMarker(at: p, size: 8, in: ctx)
+            taken.append(CGRect(x: p.x - 6, y: p.y - 6, width: 12, height: 12))
+            names.append((p, short(l.name)))
+        }
+        for (p, text) in names {
+            let resolved = ctx.resolve(label(text, size: landmarkSize, bold: true, Theme.ink))
+            let sz = resolved.measure(in: CGSize(width: 400, height: 40))
             let tries: [(CGRect, CGPoint, UnitPoint)] = [
-                (CGRect(x: p.x + 11, y: p.y - sz.height / 2, width: sz.width, height: sz.height), CGPoint(x: p.x + 11, y: p.y), .leading),
-                (CGRect(x: p.x - 11 - sz.width, y: p.y - sz.height / 2, width: sz.width, height: sz.height), CGPoint(x: p.x - 11, y: p.y), .trailing),
-                (CGRect(x: p.x - sz.width / 2, y: p.y - 12 - sz.height, width: sz.width, height: sz.height), CGPoint(x: p.x, y: p.y - 12), .bottom),
-                (CGRect(x: p.x - sz.width / 2, y: p.y + 12, width: sz.width, height: sz.height), CGPoint(x: p.x, y: p.y + 12), .top),
+                (CGRect(x: p.x + 8, y: p.y - sz.height / 2, width: sz.width, height: sz.height), CGPoint(x: p.x + 8, y: p.y), .leading),
+                (CGRect(x: p.x - 8 - sz.width, y: p.y - sz.height / 2, width: sz.width, height: sz.height), CGPoint(x: p.x - 8, y: p.y), .trailing),
+                (CGRect(x: p.x - sz.width / 2, y: p.y - 9 - sz.height, width: sz.width, height: sz.height), CGPoint(x: p.x, y: p.y - 9), .bottom),
+                (CGRect(x: p.x - sz.width / 2, y: p.y + 9, width: sz.width, height: sz.height), CGPoint(x: p.x, y: p.y + 9), .top),
             ]
             guard let hit = tries.first(where: { bounds.contains($0.0) && !taken.contains(where: $0.0.intersects) }) else { continue }
             taken.append(hit.0)
-            drawLabel(it.text, at: hit.1, anchor: hit.2, in: ctx)
+            drawHalo(text, size: landmarkSize, bold: true, at: hit.1, anchor: hit.2, in: ctx)
+        }
+
+        // Streets, major roads first, then the longest.
+        let streetSize: CGFloat = 9
+        var drawn = 0
+        for s in m.streets where drawn < 45 {
+            let p = v.toScreen(CGPoint(x: s.x, y: s.y))
+            guard bounds.contains(p) else { continue }
+            let text = s.name
+            let resolved = ctx.resolve(label(text, size: streetSize, bold: false, Theme.ink))
+            let sz = resolved.measure(in: CGSize(width: 400, height: 40))
+            guard sz.width + 10 <= s.len * v.scale else { continue }
+            let angle = Angle.degrees(s.a)
+            let box = CGRect(x: -sz.width / 2, y: -sz.height / 2, width: sz.width, height: sz.height)
+                .applying(CGAffineTransform(rotationAngle: angle.radians))
+                .offsetBy(dx: p.x, dy: p.y)
+            guard bounds.contains(box), !taken.contains(where: { $0.insetBy(dx: -3, dy: -3).intersects(box) }) else { continue }
+            taken.append(box)
+            drawn += 1
+            var layer = ctx
+            layer.translateBy(x: p.x, y: p.y)
+            layer.rotate(by: angle)
+            drawHalo(text, size: streetSize, bold: false, at: .zero, anchor: .center, in: layer)
         }
     }
 
-    func labelText(_ s: String, _ color: Color) -> Text {
-        Text(s.uppercased()).font(.custom("Menlo-Bold", size: 18)).foregroundStyle(color)
+    private func label(_ s: String, size: CGFloat, bold: Bool, _ color: Color) -> Text {
+        Text(bold ? s.uppercased() : s).font(.custom(bold ? "Menlo-Bold" : "Menlo-Regular", size: size)).foregroundStyle(color)
     }
 
     /// A name with a paper halo around it, so it reads over the streets.
-    func drawLabel(_ s: String, at p: CGPoint, anchor: UnitPoint, in ctx: GraphicsContext) {
-        let halo = ctx.resolve(labelText(s, Theme.paper))
-        for (dx, dy) in [(-2.2, 0.0), (2.2, 0), (0, -2.2), (0, 2.2), (-1.6, -1.6), (1.6, 1.6), (-1.6, 1.6), (1.6, -1.6)] {
+    private func drawHalo(_ s: String, size: CGFloat, bold: Bool, at p: CGPoint, anchor: UnitPoint, in ctx: GraphicsContext) {
+        let halo = ctx.resolve(label(s, size: size, bold: bold, Theme.paper))
+        let r: CGFloat = 1.4
+        for (dx, dy) in [(-r, 0), (r, 0), (0, -r), (0, r), (-r, -r), (r, r), (-r, r), (r, -r)] {
             ctx.draw(halo, at: CGPoint(x: p.x + dx, y: p.y + dy), anchor: anchor)
         }
-        ctx.draw(ctx.resolve(labelText(s, Theme.ink)), at: p, anchor: anchor)
+        ctx.draw(ctx.resolve(label(s, size: size, bold: bold, Theme.ink)), at: p, anchor: anchor)
     }
 
     /// The pin, drawn flat (the live map animates its own).
@@ -220,16 +352,6 @@ struct MapPainter {
     }
 }
 
-/// "Hiroshima Castle" with hide ["Hiroshima"] → "▢▢▢ Castle". Whole words only.
-func blank(_ name: String, _ hide: [String]) -> String {
-    hide.reduce(name) { n, word in
-        guard word.count >= 3 else { return n }
-        let pattern = "(^|[^\\p{L}])\(NSRegularExpression.escapedPattern(for: word))(?=$|[^\\p{L}])"
-        guard let re = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return n }
-        return re.stringByReplacingMatches(in: n, range: NSRange(n.startIndex..., in: n), withTemplate: "$1▢▢▢")
-    }
-}
-
 /// Long names run off the map; keep the first few words.
 private func short(_ n: String) -> String {
     guard n.count > 26 else { return n }
@@ -237,16 +359,8 @@ private func short(_ n: String) -> String {
     return (cut.range(of: #"\s+\S*$"#, options: .regularExpression).map { String(cut[..<$0.lowerBound]) } ?? cut) + "…"
 }
 
-/// The words to blank out of landmark names for a moment: its city, country
-/// and region, whole and word by word.
-func hiddenWords(_ m: Moment) -> [String] {
-    [m.place.cityName, m.place.country, m.place.region ?? ""].flatMap { n in
-        [n] + n.split(whereSeparator: { $0 == " " || $0 == "-" }).map(String.init)
-    }
-}
-
 /// The red dot with a slow breathing halo.
-private struct Pin: View {
+struct Pin: View {
     let reduceMotion: Bool
     @State private var breathe = false
 

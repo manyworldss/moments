@@ -353,6 +353,7 @@ async function build(id, moments) {
   const major = []
   const minor = []
   const rail = []
+  const named = [] // [name, geometry, major?]
 
   for (const el of osm.elements) {
     const t = el.tags ?? {}
@@ -361,6 +362,8 @@ async function build(id, moments) {
       else if (t.natural === 'water' || t.waterway === 'riverbank') water.push([[el.geometry], []])
       else if (MAJOR.has(t.highway)) major.push(el.geometry)
       else if (minorSet.has(t.highway)) minor.push(el.geometry)
+      const street = t['name:en'] ?? t.name
+      if (street && !t.tunnel && (MAJOR.has(t.highway) || minorSet.has(t.highway)) && !t.highway.endsWith('_link')) named.push([street, el.geometry, MAJOR.has(t.highway)])
       else if (t.railway === 'rail' && !t.tunnel) rail.push(el.geometry)
     } else if (el.type === 'relation' && el.members) {
       const outer = el.members.filter((m) => m.type === 'way' && m.role !== 'inner' && m.geometry).map((m) => m.geometry)
@@ -423,6 +426,28 @@ async function build(id, moments) {
     dot: project({ lat: dotLat, lon: dotLon }).map(r1),
     attribution: '© OpenStreetMap contributors',
   }
+
+  // Street names: for each named street, its longest straight stretch in the
+  // frame (middle, angle, length), so the app can write the name along it and
+  // show more names as you zoom in. Major roads first, then the longest.
+  const streets = new Map()
+  for (const [name, geom, isMajor] of named) {
+    if (!/^[\p{Script=Latin}\p{N}\p{P}\p{Zs}\p{S}]+$/u.test(name) || !/[A-Za-z]/.test(name)) continue
+    for (const piece of clipPolyline(geom.map(project), W, H)) {
+      const pts = simplify(piece, 1.2)
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]
+        const len = Math.hypot(x1 - x0, y1 - y0)
+        const best = streets.get(name)
+        if (len < 14 || (best && best.len >= len && best.major >= isMajor)) continue
+        let a = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI
+        if (a > 90) a -= 180
+        if (a < -90) a += 180 // keep the writing upright
+        streets.set(name, { name, x: r1((x0 + x1) / 2), y: r1((y0 + y1) / 2), a: Math.round(a), len: r1(len), major: isMajor ? 1 : 0 })
+      }
+    }
+  }
+  out.streets = [...streets.values()].sort((p, q) => q.major - p.major || q.len - p.len).slice(0, 90)
 
   // ── Clue 1: landmarks inside the frame ──
   const lm = await overpassLandmarks(id, bbox)

@@ -16,6 +16,9 @@ struct MomentView: View {
     @State private var arrived = false
     @State private var board: Bool?
     @State private var stamped = 0
+    // -explore YES opens the map full screen (for checking it in the simulator).
+    @State private var exploring = UserDefaults.standard.bool(forKey: "explore")
+    @Namespace private var mapZoom
 
     private var links: Links? { store.content.links[moment.id] }
 
@@ -167,7 +170,25 @@ struct MomentView: View {
                 YearRoll(year: moment.year, size: 22)
                     .foregroundStyle(Theme.red)
             }
-            CityMapView(momentId: moment.id)
+            Button { exploring = true } label: {
+                CityMapView(momentId: moment.id)
+                    .overlay(alignment: .topTrailing) {
+                        Label("Explore", systemImage: "arrow.up.left.and.arrow.down.right")
+                            .font(.mono(11, bold: true))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .glassEffect(.regular, in: .capsule)
+                            .padding(8)
+                    }
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .matchedTransitionSource(id: "map", in: mapZoom)
+            .accessibilityHint("Opens the map full screen to move around in")
+            .fullScreenCover(isPresented: $exploring) {
+                MapScreen(moment: moment)
+                    .navigationTransition(.zoom(sourceID: "map", in: mapZoom))
+            }
             HStack(alignment: .lastTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
                     Eyebrow("Location")
@@ -420,5 +441,48 @@ struct AlsoHere: View {
                 }
             }
         }
+    }
+}
+
+/// A moment's map, full screen: pinch, drag and double-tap around the place,
+/// with street names appearing as you go in.
+struct MapScreen: View {
+    let moment: Moment
+    @Environment(ContentStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        CityMapView(momentId: moment.id, explore: true)
+            .ignoresSafeArea()
+            .overlay(alignment: .top) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(store.placeName(moment).uppercased()).font(.mono(15, bold: true))
+                        Text("\(moment.title) / \(String(moment.year))").font(.mono(11)).foregroundStyle(Theme.inkMute).lineLimit(1)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .glassEffect(.regular, in: .rect(cornerRadius: 14))
+                    Spacer()
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .accessibilityLabel("Close the map")
+                }
+                .padding(.horizontal, 16)
+            }
+            .overlay(alignment: .bottomLeading) {
+                Text("© OpenStreetMap contributors")
+                    .font(.mono(9))
+                    .foregroundStyle(Theme.inkMute)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Theme.paper.opacity(0.7), in: .capsule)
+                    .padding(16)
+            }
+            .foregroundStyle(Theme.ink)
+            .statusBarHidden()
     }
 }
