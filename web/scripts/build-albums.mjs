@@ -193,9 +193,39 @@ function reviewsFrom(text) {
   return { cr: Math.round(avg * 10) / 10, n: scores.length, ...(pf != null ? { pf } : {}) }
 }
 
+// Deezer's most played edition is often a deluxe reissue with different
+// artwork. Keep its song, but take the cover from a plain edition if one exists.
+const EDITION = /deluxe|edition|remaster|anniversary|expanded|version|reissue|bonus/i
+async function plainCover(a) {
+  const key = `cv:${a.dz}`
+  if (key in cache) return cache[key] ?? a.cover
+  const album = await deezer(`/album/${a.dz}`)
+  let cover = null
+  if (album && EDITION.test(album.title)) {
+    const want = norm(a.title), who = norm(a.artist)
+    const s = await deezer(`/search/album?q=${encodeURIComponent(`artist:"${a.artist}" album:"${a.title}"`)}&limit=25`)
+    const plain = (s?.data ?? []).find((h) => norm(h.artist.name) === who && norm(h.title) === want && !EDITION.test(h.title))
+    cover = plain ? plain.cover_xl ?? plain.cover_big : null
+  }
+  cache[key] = cover
+  return cover ?? a.cover
+}
+
 const curly = (s) => s.replace(/'/g, '’')
 
 async function main() {
+  // Wikidata is the slow part (up to a minute a year): ask for every year
+  // first, four at a time.
+  const years = []
+  for (let y = FROM; y <= TO; y++) years.push(y)
+  const queue = years.filter((y) => !cache[`wd2:${y}`]?.length)
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (queue.length) {
+      const y = queue.shift()
+      const list = await candidates(y)
+      console.log(`  wikidata ${y}: ${list.length}`)
+    }
+  }))
   const albums = []
   for (let year = FROM; year <= TO; year++) {
     const cands = await candidates(year)
@@ -213,6 +243,7 @@ async function main() {
     for (const a of matched) if (!byArtist.has(norm(a.artist))) byArtist.set(norm(a.artist), a)
     const kept = [...byArtist.values()].slice(0, PER_YEAR)
     const reviews = await ratings(kept.map((a) => a.article).filter(Boolean))
+    for (const a of kept) a.cover = await plainCover(a)
     for (const a of kept) {
       const r = (a.article && reviews[a.article]) || {}
       albums.push({
