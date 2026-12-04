@@ -29,9 +29,12 @@ enum Theme {
 }
 
 extension Color {
-    /// A colour that follows light and dark mode.
-    init(dark: UInt32, light: UInt32) {
-        self.init(uiColor: UIColor { $0.userInterfaceStyle == .light ? UIColor(Color(hex: light)) : UIColor(Color(hex: dark)) })
+    /// A colour that follows light and dark mode. SwiftUI may work out which
+    /// one on a background thread, so the choosing must not be tied to the
+    /// main thread (it was, and that crashed the app mid-game).
+    nonisolated init(dark: UInt32, light: UInt32) {
+        let d = UIColor(hex: dark), l = UIColor(hex: light)
+        self.init(uiColor: UIColor { @Sendable traits in traits.userInterfaceStyle == .light ? l : d })
     }
 
     init(hex: UInt32) {
@@ -39,6 +42,17 @@ extension Color {
             red: Double((hex >> 16) & 0xFF) / 255,
             green: Double((hex >> 8) & 0xFF) / 255,
             blue: Double(hex & 0xFF) / 255
+        )
+    }
+}
+
+extension UIColor {
+    nonisolated convenience init(hex: UInt32) {
+        self.init(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
         )
     }
 }

@@ -23,12 +23,17 @@ struct MomentsApp: App {
                     await store.refresh()
                     await updateOutside()
                 }
-                // A guess played, or a new day: the widget and the reminders follow.
-                .onChange(of: passport.guesses) { _, _ in
-                    Task { await updateOutside() }
-                }
+                // Coming back (maybe on a new day) and leaving (maybe after a
+                // guess): the widget and the reminders follow. Not during a
+                // game, so drawing map pictures never competes with playing.
                 .onChange(of: phase) { _, p in
-                    if p == .active { Task { await updateOutside() } }
+                    if p != .inactive { Task { await updateOutside() } }
+                }
+                // And shortly after a guess, once things have settled (a new
+                // guess restarts the wait).
+                .task(id: passport.guesses) {
+                    guard (try? await Task.sleep(for: .seconds(2))) != nil else { return }
+                    await updateOutside()
                 }
                 .onOpenURL { router.open($0) }
         }

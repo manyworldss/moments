@@ -90,15 +90,20 @@ final class ContentStore {
         if let m = maps[id] { return m }
         guard let version = content.maps[id] else { return nil }
         let cached = URL.cachesDirectory.appending(path: "maps/\(id)-\(version).json")
-        var data = try? Data(contentsOf: cached)
+        var data = await Task.detached { try? Data(contentsOf: cached) }.value
         if data == nil, let (fetched, response) = try? await URLSession.shared.data(from: Self.media.appending(path: "maps/\(id).json")),
            (response as? HTTPURLResponse)?.statusCode == 200 {
             try? FileManager.default.createDirectory(at: cached.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? fetched.write(to: cached)
             data = fetched
         }
-        guard let data, let raw = try? JSONDecoder().decode(MapData.self, from: data) else { return nil }
-        let shapes = MapShapes(raw)
+        guard let data else { return nil }
+        let parsed = await Task.detached(priority: .userInitiated) { () -> MapShapes? in
+            guard let raw = try? JSONDecoder().decode(MapData.self, from: data) else { return nil }
+            return MapShapes(raw)
+        }.value
+        guard let shapes = parsed else { return nil }
+        if let m = maps[id] { return m } // another view finished it first
         maps[id] = shapes
         return shapes
     }

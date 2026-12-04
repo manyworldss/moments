@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One city map as built by web/scripts/build-maps.mjs: SVG path strings in a
 /// 600 × 420 frame, from OpenStreetMap data.
-struct MapData: Decodable {
+nonisolated struct MapData: Decodable, Sendable {
     let width: Double
     let height: Double
     let base: String
@@ -19,14 +19,14 @@ struct MapData: Decodable {
     let landmarks: [Landmark]?
     let wide: Wide?
 
-    struct Landmark: Decodable, Hashable {
+    struct Landmark: Decodable, Hashable, Sendable {
         let x: Double
         let y: Double
         let name: String
     }
 
     /// The zoomed-out view around the place, for the guess's last clue.
-    struct Wide: Decodable {
+    struct Wide: Decodable, Sendable {
         let zoom: Double
         let base: String
         let sea: String
@@ -39,8 +39,9 @@ struct MapData: Decodable {
     }
 }
 
-/// The same map with its paths parsed once, ready to draw.
-struct MapShapes {
+/// The same map with its paths parsed once, ready to draw. Parsed off the
+/// main thread (a big city is over half a megabyte of path text).
+nonisolated struct MapShapes: Sendable {
     let size: CGSize
     let landBase: Bool
     let sea, land, water, major, minor, rail, parks, stadiums: Path
@@ -49,7 +50,7 @@ struct MapShapes {
     let attribution: String
     let wide: WideShapes?
 
-    struct WideShapes {
+    struct WideShapes: Sendable {
         let zoom: CGFloat
         let landBase: Bool
         let sea, land, water, roads, rivers: Path
@@ -89,7 +90,7 @@ struct MapShapes {
 
 /// Reads the small SVG path subset the map builder writes: M, L and Z with
 /// absolute coordinates.
-enum SVGPath {
+nonisolated enum SVGPath {
     static func parse(_ d: String) -> Path {
         var path = Path()
         var moving = true

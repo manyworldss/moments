@@ -85,20 +85,16 @@ struct GuessView: View {
         .navigationTitle("Moments #\(day)")
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(trigger: feedback) { _, _ in lastRight ? .success : .error }
+        #if DEBUG
+        .task { await autoplay() }
+        #endif
     }
 
     private func option(_ p: String, rec: GuessRecord, right: String, day: Int, moment: Moment) -> some View {
         let tried = rec.tries.contains(p)
         let isRight = p == right && rec.over
         return Button {
-            guard !rec.over, !tried else { return }
-            var next = rec
-            next.tries.append(p)
-            next.solved = p == right
-            self.rec = next
-            passport.saveGuess(day: day, next)
-            lastRight = next.solved
-            feedback += 1
+            choose(p, rec: rec, right: right, day: day)
         } label: {
             Text(p.uppercased())
                 .font(.mono(14, bold: true))
@@ -117,6 +113,34 @@ struct GuessView: View {
         .allowsHitTesting(!rec.over && !tried) // not .disabled, which would grey out the right answer
         .accessibilityLabel(isRight ? "\(p), right" : tried ? "\(p), wrong" : p)
     }
+
+    private func choose(_ p: String, rec: GuessRecord, right: String, day: Int) {
+        guard !rec.over, !rec.tries.contains(p) else { return }
+        var next = rec
+        next.tries.append(p)
+        next.solved = p == right
+        self.rec = next
+        passport.saveGuess(day: day, next)
+        lastRight = next.solved
+        feedback += 1
+    }
+
+    #if DEBUG
+    /// -autoplay YES: plays today's guess by itself, wrong answers first (for
+    /// shaking out crashes in the simulator).
+    private func autoplay() async {
+        guard UserDefaults.standard.bool(forKey: "autoplay"), let m = store.todaysMoment() else { return }
+        let day = store.dayNumber(), right = store.placeName(m)
+        let order = store.guessOptions(m).filter { $0 != right } + [right]
+        for p in order {
+            try? await Task.sleep(for: .seconds(1.6))
+            let rec = self.rec ?? passport.guess(day: day) ?? GuessRecord(id: m.id, tries: [], solved: false)
+            if rec.over { break }
+            choose(p, rec: rec, right: right, day: day)
+        }
+        print("AUTOPLAY guess done")
+    }
+    #endif
 
     private func result(_ m: Moment, rec: GuessRecord, right: String, day: Int) -> some View {
         let count = ["one", "two", "three"][max(0, min(2, rec.tries.count - 1))]

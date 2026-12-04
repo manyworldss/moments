@@ -16,8 +16,10 @@ struct SaveOneView: View {
     var body: some View {
         Group {
             if let films = SaveOneFilm.all {
-                if mode != nil {
-                    SaveOnePlay(all: films, mode: Binding($mode)!)
+                if let current = mode {
+                    // Never force-unwrap here: SwiftUI can redraw this once more
+                    // after "Change" clears the mode, which would crash.
+                    SaveOnePlay(all: films, mode: Binding(get: { mode ?? current }, set: { mode = $0 }))
                 } else {
                     SaveOneStart { mode = $0 }
                 }
@@ -26,6 +28,19 @@ struct SaveOneView: View {
         .paper()
         .navigationTitle(mode?.game == .rate ? "Highest rated" : "Save one")
         .navigationBarTitleDisplayMode(.inline)
+        #if DEBUG
+        // Autoplay ends by pressing "Change", then starts again (the crash path).
+        .onReceive(NotificationCenter.default.publisher(for: .init("autoplayChange"))) { _ in
+            withAnimation(.smooth) { mode = nil }
+            Task {
+                try? await Task.sleep(for: .seconds(1))
+                mode = SaveOneMode(by: .year(1999), game: .save)
+                try? await Task.sleep(for: .seconds(1))
+                withAnimation(.smooth) { mode = nil }
+                print("AUTOPLAY change done")
+            }
+        }
+        #endif
         .toolbar {
             if mode != nil {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -239,10 +254,44 @@ private struct SaveOnePlay: View {
         }
         .sensoryFeedback(trigger: feedback) { _, _ in rate ? (won ? .success : .error) : .impact(weight: .heavy) }
         .onAppear { newRound(sameTitle: false) }
+        #if DEBUG
+        .task { await autoplay() }
+        #endif
         .onChange(of: mode) { _, _ in
             count += 1
             newRound(sameTitle: false)
         }
+    }
+
+    #if DEBUG
+    /// -autoplay YES: picks, moves on, reshuffles and switches games by itself.
+    private func autoplay() async {
+        guard UserDefaults.standard.bool(forKey: "autoplay") else { return }
+        for round in 0..<12 {
+            try? await Task.sleep(for: .seconds(0.9))
+            if let f = films.randomElement() { pick(f) }
+            try? await Task.sleep(for: .seconds(1.2))
+            switch round % 4 {
+            case 0: step(1)
+            case 1: step(-1)
+            case 2: newRound(sameTitle: true)
+            default: withAnimation(.smooth) { mode = SaveOneMode(by: .genre(27, decade: 1980), game: mode.game == .save ? .rate : .save) }
+            }
+        }
+        print("AUTOPLAY saveone rounds done")
+        NotificationCenter.default.post(name: .init("autoplayChange"), object: nil)
+    }
+    #endif
+
+    private func pick(_ f: SaveOneFilm) {
+        guard chosen == nil else { return }
+        withAnimation(.spring(response: 0.42, dampingFraction: 0.6)) { chosen = f }
+        if rate {
+            won = f.id == top?.id
+            score = (score.right + (won ? 1 : 0), score.played + 1)
+        }
+        feedback += 1
+        withAnimation(.smooth(duration: 0.6).delay(0.5)) { revealed = true }
     }
 
     private var isYear: Bool {
@@ -252,16 +301,7 @@ private struct SaveOnePlay: View {
     private func poster(_ f: SaveOneFilm, index i: Int) -> some View {
         let kept = chosen?.id == f.id
         let isTop = f.id == top?.id
-        return Button {
-            guard chosen == nil else { return }
-            withAnimation(.spring(response: 0.42, dampingFraction: 0.6)) { chosen = f }
-            if rate {
-                won = f.id == top?.id
-                score = (score.right + (won ? 1 : 0), score.played + 1)
-            }
-            feedback += 1
-            withAnimation(.smooth(duration: 0.6).delay(0.5)) { revealed = true }
-        } label: {
+        return Button { pick(f) } label: {
             VStack(alignment: .leading, spacing: 6) {
                 AsyncImage(url: f.poster) { image in
                     image.resizable().scaledToFill()
