@@ -14,12 +14,13 @@ enum Theme {
 
     static let gutter: CGFloat = 24
 
-    /// Film is red, sport olive, music blue, as on the web.
-    static func color(for kind: Kind) -> Color {
+    /// Film is red, sport olive, music blue, as on the web. Takes the raw kind
+    /// ("film") so the widget can use it without the app's models.
+    static func color(kind: String) -> Color {
         switch kind {
-        case .film: red
-        case .sport: green
-        case .music: blue
+        case "sport": green
+        case "music": blue
+        default: red
         }
     }
 }

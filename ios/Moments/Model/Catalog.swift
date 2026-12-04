@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 import CoreLocation
 
 /// Everything the app shows, exported from the repo's data/ by
@@ -12,7 +12,12 @@ struct Catalog: Codable {
     let links: [String: Links]
     let stills: [String: Still]
     let photos: [String: Photo]
-    let maps: [String]
+    /// Map id → a fingerprint of the file; a new one means the saved copy is stale.
+    let maps: [String: String]
+}
+
+extension Theme {
+    static func color(for kind: Kind) -> Color { color(kind: kind.rawValue) }
 }
 
 enum Kind: String, Codable, CaseIterable, Identifiable {

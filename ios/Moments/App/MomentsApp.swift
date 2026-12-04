@@ -4,14 +4,48 @@ import SwiftUI
 struct MomentsApp: App {
     @State private var store = ContentStore()
     @State private var passport = Passport()
+    @State private var router = Router()
+    @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(store)
                 .environment(passport)
+                .environment(router)
                 .preferredColorScheme(.dark)
-                .task { await store.refresh() }
+                .task {
+                    await WidgetPublisher.publish(store: store, passport: passport)
+                    await store.refresh()
+                    await WidgetPublisher.publish(store: store, passport: passport)
+                }
+                // A guess played, or a new day: the widget follows.
+                .onChange(of: passport.guesses) { _, _ in
+                    Task { await WidgetPublisher.publish(store: store, passport: passport) }
+                }
+                .onChange(of: phase) { _, p in
+                    if p == .active { Task { await WidgetPublisher.publish(store: store, passport: passport) } }
+                }
+                .onOpenURL { router.open($0) }
+        }
+    }
+}
+
+/// Which tab is showing and what's open on Today, so a widget tap
+/// (takeatrip://guess, takeatrip://moment/<id>) can go straight there.
+@Observable
+final class Router {
+    // -tab 1 opens the map, 2 the passport (for checking screens in the simulator).
+    var tab = UserDefaults.standard.integer(forKey: "tab")
+    var today: [Route] = []
+
+    func open(_ url: URL) {
+        guard url.scheme == "takeatrip" else { return }
+        tab = 0
+        switch url.host() {
+        case "guess": today = [.guess]
+        case "moment": today = [.moment(url.lastPathComponent)]
+        default: today = []
         }
     }
 }
@@ -19,11 +53,24 @@ struct MomentsApp: App {
 struct RootView: View {
     @Environment(ContentStore.self) private var store
     @Environment(Passport.self) private var passport
-    // -tab 1 opens the map, 2 the passport (for checking screens in the simulator).
-    @State private var tab = UserDefaults.standard.integer(forKey: "tab")
+    @Environment(Router.self) private var router
 
     var body: some View {
-        TabView(selection: $tab) {
+        @Bindable var router = router
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "widgets") {
+            WidgetGallery()
+        } else {
+            tabs
+        }
+        #else
+        tabs
+        #endif
+    }
+
+    private var tabs: some View {
+        @Bindable var router = router
+        return TabView(selection: $router.tab) {
             Tab("Today", systemImage: "smallcircle.filled.circle", value: 0) {
                 TodayView()
             }

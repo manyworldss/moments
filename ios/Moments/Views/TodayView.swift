@@ -8,12 +8,13 @@ struct TodayView: View {
     @Environment(Passport.self) private var passport
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var zoom
-    @State private var path: [Route] = []
+    @Environment(Router.self) private var router
     @State private var greeting: Bool?
     @State private var risen = false
 
     var body: some View {
-        NavigationStack(path: $path) {
+        @Bindable var router = router
+        NavigationStack(path: $router.today) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     if let highlight = store.todaysMoment() {
@@ -44,7 +45,7 @@ struct TodayView: View {
             .paper()
             .navigationTitle(Date.now.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
             .navigationBarTitleDisplayMode(.inline)
-            .routes($path, zoom: zoom)
+            .routes($router.today, zoom: zoom)
         }
         .overlay {
             if greeting == true {
@@ -55,8 +56,8 @@ struct TodayView: View {
         .onAppear {
             #if DEBUG
             // For checking screens in the simulator: launch with -open guess, save, kind:film or m:<id>.
-            if let open = UserDefaults.standard.string(forKey: "open"), path.isEmpty {
-                path = [open == "guess" ? .guess : open == "save" ? .saveOne
+            if let open = UserDefaults.standard.string(forKey: "open"), router.today.isEmpty {
+                router.today = [open == "guess" ? .guess : open == "save" ? .saveOne
                     : open.hasPrefix("kind:") ? .kind(Kind(rawValue: String(open.dropFirst(5))) ?? .film)
                     : .moment(String(open.dropFirst(2)))]
             }

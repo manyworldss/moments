@@ -88,8 +88,8 @@ final class ContentStore {
     /// A moment's city map: from memory, then the disk cache, then the site.
     func map(_ id: String) async -> MapShapes? {
         if let m = maps[id] { return m }
-        guard content.maps.contains(id) else { return nil }
-        let cached = URL.cachesDirectory.appending(path: "maps/\(id).json")
+        guard let version = content.maps[id] else { return nil }
+        let cached = URL.cachesDirectory.appending(path: "maps/\(id)-\(version).json")
         var data = try? Data(contentsOf: cached)
         if data == nil, let (fetched, response) = try? await URLSession.shared.data(from: Self.media.appending(path: "maps/\(id).json")),
            (response as? HTTPURLResponse)?.statusCode == 200 {

@@ -17,6 +17,7 @@
 
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -59,11 +60,13 @@ for (const [id, p] of Object.entries(photoIndex)) {
   photos[id] = rest
 }
 
-const maps = []
-for (const f of await readdir(join(web, 'src', 'maps'))) {
+// id → a short fingerprint of the file, so the app knows when its saved copy is stale.
+const maps = {}
+for (const f of (await readdir(join(web, 'src', 'maps'))).sort()) {
   if (!f.endsWith('.json')) continue
-  await copyFile(join(web, 'src', 'maps', f), join(out, 'maps', f))
-  maps.push(f.replace(/\.json$/, ''))
+  const src = join(web, 'src', 'maps', f)
+  await copyFile(src, join(out, 'maps', f))
+  maps[f.replace(/\.json$/, '')] = createHash('sha1').update(await readFile(src)).digest('hex').slice(0, 10)
 }
 
 const content = {
@@ -75,7 +78,7 @@ const content = {
   links,
   stills,
   photos,
-  maps: maps.sort(),
+  maps,
 }
 const text = JSON.stringify(content)
 await writeFile(join(out, 'content.json'), text)
@@ -87,5 +90,5 @@ await copyFile(join(web, 'src', 'world.json'), join(iosOut, 'world.json'))
 await copyFile(join(web, 'src', 'saveone.json'), join(iosOut, 'saveone.json'))
 
 console.log(
-  `app content: ${moments.length} moments, ${Object.keys(stills).length} stills, ${Object.keys(photos).length} photos, ${maps.length} maps, ${Math.round(text.length / 1024)} KB`,
+  `app content: ${moments.length} moments, ${Object.keys(stills).length} stills, ${Object.keys(photos).length} photos, ${Object.keys(maps).length} maps, ${Math.round(text.length / 1024)} KB`,
 )
