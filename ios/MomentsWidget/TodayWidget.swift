@@ -8,9 +8,8 @@ struct MomentsWidgets: WidgetBundle {
     }
 }
 
-/// Today's moment on the Home Screen and Lock Screen. Before the guess is
-/// played it shows only the map with no names and the year ("Where is this?"),
-/// so it never spoils the game; after, the moment itself. Turns over at midnight.
+/// Today's moment on the Home Screen and Lock Screen, with its map. Turns
+/// over at midnight.
 struct TodayWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "today", provider: Provider()) { entry in
@@ -18,7 +17,7 @@ struct TodayWidget: Widget {
                 .containerBackground(Theme.paper, for: .widget)
         }
         .configurationDisplayName("Today’s moment")
-        .description("The day’s guess, then the moment once you’ve played.")
+        .description("The day’s moment and the map of where it happened.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline, .accessoryCircular])
     }
 }

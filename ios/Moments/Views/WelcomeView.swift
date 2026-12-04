@@ -54,7 +54,7 @@ struct WelcomeView: View {
                 .padding(.vertical, 16)
             Text("Film, sport and music, pinned to the place it happened.")
                 .font(.mono(28, bold: true, relativeTo: .largeTitle))
-            Text("One moment a day. A short read, a map, and a guess.")
+            Text("One moment a day: a short read and a map of where it happened. And a game with films and albums.")
                 .font(.mono(15))
                 .foregroundStyle(Theme.inkMute)
                 .padding(.top, 12)

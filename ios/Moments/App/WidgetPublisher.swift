@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 /// Keeps the widget's feed up to date: the next week's moments, whether
-/// today's guess is played, and a picture of each map (drawn here, since the
+/// today's has been visited, and a picture of each map (drawn here, since the
 /// widget can't load or draw maps itself).
 enum WidgetPublisher {
     static let daysAhead = 7
@@ -16,12 +16,11 @@ enum WidgetPublisher {
             guard let date = Calendar.current.date(byAdding: .day, value: offset, to: .now),
                   let m = store.todaysMoment(date) else { continue }
             let number = store.dayNumber(date)
-            let guess = passport.guess(day: number)
             let shapes = await store.map(m.id)
             days.append(WidgetFeed.Day(
                 date: date.localDay, number: number, id: m.id, title: m.title,
                 place: store.placeName(m), country: m.place.country, year: m.year, kind: m.kind.rawValue,
-                played: guess?.over ?? false, solved: guess?.solved ?? false, tries: guess?.tries.count ?? 0,
+                visited: passport.stamps[m.id] != nil,
                 pin: shapes.map { [$0.dot.x / $0.size.width, $0.dot.y / $0.size.height] }
             ))
             await drawMap(m.id, store: store)
@@ -30,7 +29,7 @@ enum WidgetPublisher {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    /// Draws a moment's map to a picture once for each mode, with the landmarks unnamed.
+    /// Draws a moment's map to a picture once for each mode.
     private static func drawMap(_ id: String, store: ContentStore) async {
         for light in [false, true] {
             guard let url = WidgetFeed.mapURL(id, light: light), !FileManager.default.fileExists(atPath: url.path()),

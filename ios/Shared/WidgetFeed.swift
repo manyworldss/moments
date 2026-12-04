@@ -1,8 +1,7 @@
 import Foundation
 
 /// What the app hands the widget, through the shared app group: the moment
-/// for each of the next few days, whether today's guess is played, and a
-/// picture of each map. The widget never fetches or works anything out itself.
+/// for each of the next few days and a picture of each map. The widget never fetches or works anything out itself.
 struct WidgetFeed: Codable {
     var days: [Day]
 
@@ -19,10 +18,8 @@ struct WidgetFeed: Codable {
         let year: Int
         /// "film", "sport" or "music"
         let kind: String
-        /// The guess is done (solved or out of tries), so the moment can be shown.
-        var played: Bool
-        var solved: Bool
-        var tries: Int
+        /// Visited (stamped in the passport).
+        var visited: Bool
         /// Where the pin sits in the map picture, 0–1 across and down, so a small
         /// widget can crop around it.
         var pin: [Double]?
@@ -35,8 +32,7 @@ struct WidgetFeed: Codable {
 
     static var fileURL: URL? { folder?.appending(path: "widget.json") }
 
-    /// The map picture for a moment, in light or dark: unnamed landmarks, so it
-    /// never gives the guess away.
+    /// The map picture for a moment, in light or dark.
     static func mapURL(_ id: String, light: Bool = false) -> URL? {
         folder?.appending(path: "maps/\(id)-\(light ? "light" : "dark").png")
     }
@@ -53,7 +49,7 @@ struct WidgetFeed: Codable {
 
     /// The deep links the widget opens.
     static func link(for day: Day) -> URL {
-        URL(string: day.played ? "takeatrip://moment/\(day.id)" : "takeatrip://guess")!
+        URL(string: "takeatrip://moment/\(day.id)")!
     }
 }
 
@@ -68,6 +64,6 @@ extension Date {
 extension WidgetFeed.Day {
     static let sample = WidgetFeed.Day(
         date: Date.now.localDay, number: 8, id: "", title: "Drive My Car", place: "Hiroshima", country: "Japan",
-        year: 2021, kind: "film", played: false, solved: false, tries: 0, pin: nil
+        year: 2021, kind: "film", visited: false, pin: nil
     )
 }

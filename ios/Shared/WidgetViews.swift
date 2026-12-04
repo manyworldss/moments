@@ -1,8 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-/// The widget's drawing, for every size. Before the guess is played it shows
-/// only the unnamed map and the year; after, the moment.
+/// The widget's drawing, for every size: today's moment and its map.
 struct TodayWidgetView: View {
     let day: WidgetFeed.Day?
     let family: WidgetFamily
@@ -32,14 +31,14 @@ struct TodayWidgetView: View {
     // MARK: Lock Screen
 
     private func inline(_ d: WidgetFeed.Day) -> some View {
-        Text(d.played ? "\(d.title) · \(String(d.year))" : "Where is this? · \(String(d.year))")
+        Text("\(d.title) · \(String(d.year))")
     }
 
     private func circular(_ d: WidgetFeed.Day) -> some View {
         ZStack {
             AccessoryWidgetBackground()
             VStack(spacing: 0) {
-                Text(d.played ? "✓" : "#\(d.number)").font(.mono(10, bold: true))
+                Text(d.visited ? "✓" : "#\(d.number)").font(.mono(10, bold: true))
                 Text(String(d.year).prefix(2)).font(.mono(15, bold: true))
                 Text(String(d.year).suffix(2)).font(.mono(15, bold: true))
             }
@@ -49,13 +48,8 @@ struct TodayWidgetView: View {
     private func rectangular(_ d: WidgetFeed.Day) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text("MOMENTS #\(d.number)").font(.mono(10, bold: true)).tracking(1.2).widgetAccentable()
-            if d.played {
-                Text(d.title).font(.mono(13, bold: true)).lineLimit(1)
-                Text("\(d.place) / \(String(d.year))").font(.mono(11)).lineLimit(1)
-            } else {
-                Text("Where is this?").font(.mono(13, bold: true))
-                Text("No names. From \(String(d.year)).").font(.mono(11)).lineLimit(1)
-            }
+            Text(d.title).font(.mono(13, bold: true)).lineLimit(1)
+            Text("\(d.place) / \(String(d.year))").font(.mono(11)).lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -67,8 +61,8 @@ struct TodayWidgetView: View {
             header(d)
             map(d).frame(maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 1) {
-                Text(d.played ? d.title.uppercased() : "WHERE IS THIS?").font(.mono(11, bold: true)).lineLimit(1)
-                Text(d.played ? "\(d.place), \(String(d.year))" : String(d.year))
+                Text(d.title.uppercased()).font(.mono(11, bold: true)).lineLimit(1)
+                Text("\(d.place), \(String(d.year))")
                     .font(.mono(10)).foregroundStyle(Theme.inkMute).lineLimit(1)
             }
         }
@@ -81,14 +75,14 @@ struct TodayWidgetView: View {
             VStack(alignment: .leading, spacing: 4) {
                 header(d)
                 Spacer(minLength: 0)
-                Text(d.played ? d.title.uppercased() : "WHERE IS THIS?")
+                Text(d.title.uppercased())
                     .font(.mono(15, bold: true))
-                    .lineLimit(2)
+                    .lineLimit(3)
                     .minimumScaleFactor(0.8)
-                Text(d.played ? "\(d.place), \(String(d.year))" : String(d.year))
-                    .font(.mono(d.played ? 11 : 22, bold: !d.played))
-                    .foregroundStyle(d.played ? Theme.inkMute : Theme.ink)
-                Text(d.played ? result(d) : "Guess the place →")
+                Text("\(d.place), \(String(d.year))")
+                    .font(.mono(11))
+                    .foregroundStyle(Theme.inkMute)
+                Text(d.visited ? "Visited ✓" : "Take the trip →")
                     .font(.mono(10, bold: true))
                     .foregroundStyle(Theme.red)
             }
@@ -101,17 +95,14 @@ struct TodayWidgetView: View {
         VStack(alignment: .leading, spacing: 10) {
             header(d)
             map(d)
-            Text(d.played ? d.title.uppercased() : "WHERE IS THIS?")
+            Text(d.title.uppercased())
                 .font(.mono(20, bold: true))
                 .lineLimit(2)
-            HStack {
-                Text(d.played ? "\(d.place), \(d.country) / \(String(d.year))" : "A map with no names, from \(String(d.year)).")
-                    .font(.mono(12))
-                    .foregroundStyle(Theme.inkMute)
-                Spacer()
-            }
+            Text("\(d.place), \(d.country) / \(String(d.year))")
+                .font(.mono(12))
+                .foregroundStyle(Theme.inkMute)
             Spacer(minLength: 0)
-            Text(d.played ? result(d) : "Three tries. Tap to play →")
+            Text(d.visited ? "Visited ✓" : "Take the trip →")
                 .font(.mono(11, bold: true))
                 .foregroundStyle(Theme.red)
         }
@@ -120,14 +111,10 @@ struct TodayWidgetView: View {
 
     private func header(_ d: WidgetFeed.Day) -> some View {
         HStack(spacing: 6) {
-            Circle().fill(d.played ? Theme.color(kind: d.kind) : Theme.red).frame(width: 6, height: 6)
+            Circle().fill(Theme.color(kind: d.kind)).frame(width: 6, height: 6)
             Text("MOMENTS #\(d.number)").font(.mono(9, bold: true)).tracking(1.2).foregroundStyle(Theme.inkMute)
                 .lineLimit(1)
         }
-    }
-
-    private func result(_ d: WidgetFeed.Day) -> String {
-        d.solved ? "You got it in \(d.tries). See the moment →" : "See the moment →"
     }
 
     /// The map picture the app drew, cropped to fill the space and kept
@@ -156,16 +143,12 @@ struct TodayWidgetView: View {
 /// Every widget size side by side, for checking the design in the simulator
 /// (launch the app with -widgets YES).
 struct WidgetGallery: View {
-    @State private var day: WidgetFeed.Day = {
-        var d = WidgetFeed.load()?.days.first ?? .sample
-        if UserDefaults.standard.bool(forKey: "unplayed") { d.played = false }
-        return d
-    }()
+    @State private var day = WidgetFeed.load()?.days.first ?? .sample
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Toggle("Played", isOn: Binding(get: { day.played }, set: { day.played = $0; day.solved = $0; day.tries = $0 ? 2 : 0 }))
+                Toggle("Visited", isOn: $day.visited)
                     .font(.mono(12))
                 HStack(spacing: 16) {
                     tile(.systemSmall, w: 170, h: 170)

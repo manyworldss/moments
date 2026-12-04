@@ -3,7 +3,6 @@ import SwiftUI
 /// Every screen a tab can push.
 enum Route: Hashable {
     case moment(String)
-    case guess
     case saveOne
     /// Today's film, sport or music, with Another to keep browsing.
     case kind(Kind)
@@ -47,9 +46,6 @@ private struct RouteDestinations: ViewModifier {
                 if let m = store.byId[id] {
                     MomentView(moment: m).zoomed(from: id, in: zoom)
                 }
-            case .guess:
-                GuessView { m in path.append(.moment(m.id)) }
-                    .zoomed(from: "guess", in: zoom)
             case .saveOne:
                 SaveOneView().zoomed(from: "saveone", in: zoom)
             case .kind(let kind):

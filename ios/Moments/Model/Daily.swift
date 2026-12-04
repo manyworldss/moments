@@ -1,28 +1,10 @@
 import Foundation
 
-/// The parts of the day that must match the web exactly, so a friend on the
-/// web and you on the phone get the same guess on the same day.
+/// Moments related by day, time and place.
 extension ContentStore {
-    /// "Hong Kong", or the country when there's no city. What the guess asks for.
+    /// "Hong Kong", or the country when there's no city.
     func placeName(_ m: Moment) -> String {
         m.place.cityName.isEmpty ? m.place.country : m.place.cityName
-    }
-
-    /// Six places to choose from, one of them right, the same for everyone today.
-    /// A port of guessOptions in web/src/extras.ts, same seed and shuffle.
-    func guessOptions(_ answer: Moment, _ date: Date = .now) -> [String] {
-        var rnd = Seeded(seed: daysSinceStart(date) * 7919 + 17)
-        let right = placeName(answer)
-        var seen = Set<String>()
-        var pool = schedule.map(placeName).filter { seen.insert($0).inserted && $0 != right }
-        for i in stride(from: pool.count - 1, to: 0, by: -1) {
-            pool.swapAt(i, Int(rnd.next() * Double(i + 1)))
-        }
-        var options = [right] + pool.prefix(5)
-        for i in stride(from: options.count - 1, to: 0, by: -1) {
-            options.swapAt(i, Int(rnd.next() * Double(i + 1)))
-        }
-        return options
     }
 
     /// Sport and music moments whose date falls on today's month and day.
@@ -67,39 +49,5 @@ extension ContentStore {
         let r = Double.pi / 180
         let h = pow(sin((b[0] - a[0]) * r / 2), 2) + cos(a[0] * r) * cos(b[0] * r) * pow(sin((b[1] - a[1]) * r / 2), 2)
         return 12742 * asin(sqrt(h))
-    }
-
-    /// The text people share: no spoilers, just how it went.
-    func shareText(day: Int, _ rec: GuessRecord) -> String {
-        "Moments #\(day) \(rec.squares.joined()) \(rec.solved ? "got it in \(rec.tries.count)" : "didn’t get it")\n\(Self.site.absoluteString)"
-    }
-}
-
-/// The web's small seeded random (a 32-bit LCG), so options match across apps.
-struct Seeded {
-    private var s: UInt64
-
-    init(seed: Int) {
-        let v = UInt64(UInt32(truncatingIfNeeded: seed))
-        s = v == 0 ? 1 : v
-    }
-
-    mutating func next() -> Double {
-        s = (s &* 1_664_525 &+ 1_013_904_223) & 0xFFFF_FFFF
-        return Double(s) / 4_294_967_296
-    }
-}
-
-struct GuessRecord: Codable, Equatable {
-    var id: String
-    var tries: [String]
-    var solved: Bool
-
-    static let maxTries = 3
-    var over: Bool { solved || tries.count >= Self.maxTries }
-
-    /// ⬛ for a miss, 🟥 for the right one.
-    var squares: [String] {
-        tries.indices.map { solved && $0 == tries.count - 1 ? "🟥" : "⬛" }
     }
 }

@@ -23,15 +23,13 @@ struct MomentsApp: App {
                     await store.refresh()
                     await updateOutside()
                 }
-                // Coming back (maybe on a new day) and leaving (maybe after a
-                // guess): the widget and the reminders follow. Not during a
-                // game, so drawing map pictures never competes with playing.
+                // Coming back (maybe on a new day) and leaving: the widget and
+                // the reminders follow.
                 .onChange(of: phase) { _, p in
                     if p != .inactive { Task { await updateOutside() } }
                 }
-                // And shortly after a guess, once things have settled (a new
-                // guess restarts the wait).
-                .task(id: passport.guesses) {
+                // And after a visit stamps the passport (today's may now be done).
+                .task(id: passport.stamps.count) {
                     guard (try? await Task.sleep(for: .seconds(2))) != nil else { return }
                     await updateOutside()
                 }
@@ -50,7 +48,8 @@ extension MomentsApp {
 }
 
 /// Which tab is showing and what's open on Today, so a widget tap
-/// (takeatrip://guess, takeatrip://moment/<id>) can go straight there.
+/// (takeatrip://moment/<id>) can go straight there. takeatrip://guess, from
+/// widgets made before the guess was retired, opens Today.
 @Observable
 final class Router {
     // -tab 1 opens the map, 2 the passport (for checking screens in the simulator).
@@ -62,7 +61,6 @@ final class Router {
         guard url.scheme == "takeatrip" else { return }
         tab = 0
         switch url.host() {
-        case "guess": today = [.guess]
         case "moment": today = [.moment(url.lastPathComponent)]
         default: today = []
         }

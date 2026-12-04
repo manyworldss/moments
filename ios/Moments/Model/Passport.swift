@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Everything this phone keeps: the passport stamps, saved moments, notes,
-/// guesses, and which openings have already played today. Nothing leaves the
+/// and which openings have already played today. Nothing leaves the
 /// phone; iCloud sync comes in a later build.
 @Observable
 final class Passport {
@@ -10,8 +10,6 @@ final class Passport {
     private(set) var stamps: [String: String] = [:]
     private(set) var saved: [String] = []
     private(set) var notes: [String: Note] = [:]
-    /// day number → that day's guess.
-    private(set) var guesses: [Int: GuessRecord] = [:]
     var welcomed: Bool { didSet { defaults.set(welcomed, forKey: "welcomed") } }
 
     struct Note: Codable {
@@ -25,7 +23,7 @@ final class Passport {
         stamps = (defaults.dictionary(forKey: "passport") as? [String: String]) ?? [:]
         saved = defaults.stringArray(forKey: "saved") ?? []
         notes = Self.load("notes") ?? [:]
-        guesses = Self.load("guesses") ?? [:]
+        defaults.removeObject(forKey: "guesses") // from the retired city guess
         welcomed = defaults.bool(forKey: "welcomed")
     }
 
@@ -73,15 +71,6 @@ final class Passport {
             notes[id] = Note(text: text, updated: .now)
         }
         store(notes, "notes")
-    }
-
-    // MARK: Guesses
-
-    func guess(day: Int) -> GuessRecord? { guesses[day] }
-
-    func saveGuess(day: Int, _ rec: GuessRecord) {
-        guesses[day] = rec
-        store(guesses, "guesses")
     }
 
     // MARK: Openings that play once a day

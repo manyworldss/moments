@@ -1,9 +1,9 @@
 import SwiftUI
 import UserNotifications
 
-/// The morning reminder: one notification a day with the day's guess (the
-/// map with no names, the number and the year; never the place). Scheduled
-/// on the phone a week ahead, so no server is needed. Off until you ask for it.
+/// The morning reminder: one notification a day with the day's moment and its
+/// map. Scheduled on the phone a week ahead, so no server is needed. Off until
+/// you ask for it.
 @Observable
 final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     private let defaults = UserDefaults.standard
@@ -12,7 +12,7 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     var enabled: Bool { didSet { defaults.set(enabled, forKey: "reminders") } }
     /// Minutes after midnight; 8:00 unless changed.
     var time: Int { didSet { defaults.set(time, forKey: "reminderTime") } }
-    /// The offer after the first guess has been answered, yes or no.
+    /// The offer after the first visit has been answered, yes or no.
     var asked: Bool { didSet { defaults.set(asked, forKey: "reminderAsked") } }
     /// Notifications were turned off for the app in Settings.
     private(set) var blocked = false
@@ -52,8 +52,8 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
         blocked = await center.notificationSettings().authorizationStatus == .denied
     }
 
-    /// Replaces the scheduled reminders with the next week's. Skips today if
-    /// it's already played or the time has passed.
+    /// Replaces the scheduled reminders with the next week's. Skips a day whose
+    /// moment is already visited, or whose time has passed.
     func schedule(store: ContentStore, passport: Passport) async {
         center.removeAllPendingNotificationRequests()
         guard enabled else { return }
@@ -64,13 +64,13 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
                   at > .now,
                   let m = store.todaysMoment(day) else { continue }
             let number = store.dayNumber(day)
-            if passport.guess(day: number)?.over == true { continue }
+            if passport.stamps[m.id] != nil { continue }
 
             let content = UNMutableNotificationContent()
-            content.title = "Moments #\(number)"
-            content.body = "Where is this? A map with no names, from \(m.year). Three tries."
+            content.title = "Moments #\(number) · \(m.title)"
+            content.body = "\(store.placeName(m)), \(String(m.year)). Today’s \(m.kind.label.lowercased()) moment, and the map of where it happened."
             content.sound = .default
-            content.userInfo = ["link": "takeatrip://guess"]
+            content.userInfo = ["link": "takeatrip://moment/\(m.id)"]
             content.threadIdentifier = "daily"
             if let attachment = mapAttachment(m.id, number: number) { content.attachments = [attachment] }
 
@@ -83,7 +83,7 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
-    /// The widget's map picture (already drawn, no names). iOS moves an
+    /// The widget's map picture (already drawn). iOS moves an
     /// attachment's file, so it gets its own copy.
     private func mapAttachment(_ id: String, number: Int) -> UNNotificationAttachment? {
         guard let source = WidgetFeed.mapURL(id), FileManager.default.fileExists(atPath: source.path()) else { return nil }
@@ -95,7 +95,7 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
 
     // MARK: UNUserNotificationCenterDelegate
 
-    /// A tap opens today's guess.
+    /// A tap opens the day's moment.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         guard let link = response.notification.request.content.userInfo["link"] as? String, let url = URL(string: link) else { return }
         await MainActor.run { onOpen?(url) }
@@ -123,7 +123,7 @@ struct ReminderSettings: View {
                     await reminders.schedule(store: store, passport: passport)
                 }
             })) {
-                Text("A notification with the day’s map, no names").font(.mono(13))
+                Text("A notification with the day’s moment").font(.mono(13))
             }
             .tint(Theme.red)
             if reminders.enabled {
@@ -149,7 +149,7 @@ struct ReminderSettings: View {
     }
 }
 
-/// The offer after the first guess: a reminder makes sense once you've played one.
+/// The offer after the first visit: a reminder makes sense once you've seen one.
 struct ReminderOffer: View {
     @Environment(Reminders.self) private var reminders
     @Environment(ContentStore.self) private var store
@@ -158,8 +158,8 @@ struct ReminderOffer: View {
     var body: some View {
         if !reminders.asked && !reminders.enabled {
             VStack(alignment: .leading, spacing: 12) {
-                Eyebrow("Tomorrow’s guess", color: Theme.red)
-                Text("Want a nudge each morning with the new map? It never shows the answer.")
+                Eyebrow("Tomorrow’s moment", color: Theme.red)
+                Text("Want a nudge each morning when the new moment arrives?")
                     .font(.mono(14))
                     .lineSpacing(4)
                 HStack(spacing: 10) {

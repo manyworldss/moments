@@ -96,3 +96,19 @@ struct Paper: ViewModifier {
 extension View {
     func paper() -> some View { modifier(Paper()) }
 }
+
+extension Text {
+    /// The web's pill button: outlined, or filled in ink.
+    func pill(filled: Bool = false) -> some View {
+        self.font(.mono(13, bold: true))
+            .tracking(1)
+            .textCase(.uppercase)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 46)
+            .frame(maxWidth: .infinity)
+            .foregroundStyle(filled ? Theme.paper : Theme.ink)
+            .background(filled ? Theme.ink : .clear, in: .capsule)
+            .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 1.5))
+            .contentShape(.capsule)
+    }
+}

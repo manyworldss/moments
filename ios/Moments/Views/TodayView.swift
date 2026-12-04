@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The home screen: today's guess (or, once played, today's moment), Save one,
+/// The home screen: today's moment, Save one,
 /// on this day, then today's film, sport and music. Cards grow into the
 /// screen they open. The first open each day starts with a short greeting.
 struct TodayView: View {
@@ -18,11 +18,8 @@ struct TodayView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     if let highlight = store.todaysMoment() {
-                        let played = passport.guess(day: store.dayNumber())?.over == true
-                        Group {
-                            if played { feature(highlight) } else { guessCard(highlight) }
-                        }
-                        .modifier(Arrive(on: risen, step: 0, reduce: reduceMotion))
+                        feature(highlight)
+                            .modifier(Arrive(on: risen, step: 0, reduce: reduceMotion))
                     }
                     saveOneCard
                         .modifier(Arrive(on: risen, step: 1, reduce: reduceMotion))
@@ -56,9 +53,9 @@ struct TodayView: View {
         }
         .onAppear {
             #if DEBUG
-            // For checking screens in the simulator: launch with -open guess, save, kind:film or m:<id>.
+            // For checking screens in the simulator: launch with -open save, kind:film or m:<id>.
             if let open = UserDefaults.standard.string(forKey: "open"), router.today.isEmpty {
-                router.today = [open == "guess" ? .guess : open == "save" ? .saveOne
+                router.today = [open == "save" ? .saveOne
                     : open.hasPrefix("kind:") ? .kind(Kind(rawValue: String(open.dropFirst(5))) ?? .film)
                     : .moment(String(open.dropFirst(2)))]
             }
@@ -86,36 +83,8 @@ struct TodayView: View {
 
     // MARK: Cards
 
-    private func guessCard(_ m: Moment) -> some View {
-        NavigationLink(value: Route.guess) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack {
-                    Eyebrow("Today’s moment")
-                    Spacer()
-                    Eyebrow("Moments #\(store.dayNumber())", color: Theme.red)
-                }
-                CityMapView(momentId: m.id, detail: .bare)
-                Text("WHERE IS THIS?")
-                    .font(.mono(28, bold: true, relativeTo: .title))
-                Text("A map with no names, from \(String(m.year)). Guess the place in three tries, then see the moment.")
-                    .font(.mono(14))
-                    .foregroundStyle(Theme.inkMute)
-                    .lineSpacing(4)
-                    .multilineTextAlignment(.leading)
-                Text("Play today’s guess →")
-                    .font(.mono(13, bold: true))
-                    .foregroundStyle(Theme.red)
-            }
-            .padding(.top, 8)
-            .contentShape(.rect)
-            .zoomSource("guess", in: zoom)
-        }
-        .buttonStyle(.plain)
-    }
-
     private func feature(_ m: Moment) -> some View {
-        let rec = passport.guess(day: store.dayNumber())
-        return VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
             NavigationLink(value: Route.moment(m.id)) {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack {
@@ -145,14 +114,10 @@ struct TodayView: View {
             }
             .buttonStyle(.plain)
 
-            NavigationLink(value: Route.guess) {
-                Text("\(rec?.solved == true ? "You guessed it in \(rec!.tries.count)." : "You didn’t guess this one.") See your result →")
-                    .font(.mono(13))
-                    .foregroundStyle(Theme.inkMute)
-                    .multilineTextAlignment(.leading)
+            // Once today's moment is visited, the offer of a morning reminder.
+            if passport.stamps[m.id] != nil {
+                ReminderOffer()
             }
-            .buttonStyle(.plain)
-            .zoomSource("guess", in: zoom)
         }
         .padding(.top, 8)
     }
@@ -300,10 +265,9 @@ struct DepartureGreeting: View {
 
     /// One line, from what this phone knows, most specific first.
     private var personalLine: String {
-        if let y = passport.guess(day: store.dayNumber() - 1), y.over {
-            return y.solved
-                ? "Yesterday you got the guess in \(["one", "two", "three"][y.tries.count - 1])."
-                : "Yesterday’s guess got away. Today’s is new."
+        if let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now),
+           let y = store.todaysMoment(yesterday), passport.stamps[y.id] != nil {
+            return "Yesterday you were in \(store.placeName(y)), \(String(y.year))."
         }
         if let a = store.onThisDay().first {
             return "\(Calendar.current.component(.year, from: .now) - a.year) years ago today: \(a.title)."
