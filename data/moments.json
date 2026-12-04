@@ -632,5 +632,77 @@
       "why_it_matters": "A film about not being able to trust the people around you, made with practical effects that still hold up."
     },
     "curator_notes": "Pinned at Stewart, BC, the town the crew worked from. The outpost set was on the Salmon Glacier, about 25 to 40 km north depending on the source. Some sources give 2.35:1; IMDb and the 4K release give 2.39:1."
+  },
+  {
+    "id": "superbad-glendale-2007",
+    "primary_location": {
+      "city": "Glendale",
+      "country": "USA",
+      "region": "California",
+      "coordinates": [
+        34.16116,
+        -118.30038
+      ],
+      "role": "The liquor store where McLovin uses the ID"
+    },
+    "additional_locations": [
+      {
+        "city": "El Segundo",
+        "country": "USA",
+        "region": "California",
+        "coordinates": [
+          33.92474,
+          -118.41415
+        ],
+        "role": "The high school (El Segundo High School)"
+      },
+      {
+        "city": "Culver City",
+        "country": "USA",
+        "region": "California",
+        "coordinates": [
+          33.9874,
+          -118.3925
+        ],
+        "role": "The mall in the last scene (Westfield Culver City)"
+      }
+    ],
+    "year_set": 2007,
+    "year_released": 2007,
+    "location_thesis": "The last weeks of high school, in a suburb that never gets a name. Written in Vancouver, shot around Los Angeles. Everything happens in one night, between a liquor store, a party and a police car.",
+    "film": {
+      "title": "Superbad",
+      "director": "Greg Mottola",
+      "runtime_minutes": 113,
+      "language": "English",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "2007: the end of the DVD era and the start of the Apatow run of R-rated comedies (The 40-Year-Old Virgin in 2005, Knocked Up three months before Superbad).",
+      "cultural_moment": "A teen comedy about two best friends who are about to be separated, more than about the party. It made McLovin a name everyone knew and started the careers of Jonah Hill, Michael Cera and Christopher Mintz-Plasse as leads.",
+      "why_it_matters": "It showed that a raunchy comedy could be tender about friendship, and it became one of the most quoted films of the decade."
+    },
+    "connections": {
+      "influenced_by": [
+        "american-graffiti-1973",
+        "fast-times-at-ridgemont-high-1982",
+        "dazed-and-confused-1993"
+      ],
+      "influenced": [],
+      "contemporaries": [
+        "knocked-up-2007"
+      ]
+    },
+    "llm_narrative_seed": "One night before graduation, somewhere around Los Angeles in 2007. Two best friends who are about to go to different colleges, a fake ID from Hawaii, and a party they have to get to with the alcohol.",
+    "curator_notes": "Requested by the editor. The film never names its town (Wikipedia's plot says Nevada; it was shot around LA). Pinned at the liquor store: 7 Days Food Store, 1700 Victory Boulevard, Glendale (movie-locations.com; coordinates from OpenStreetMap). School exterior El Segundo High School; mall Westfield Culver City. Budget reported as $17.5–20M; worldwide gross about $170M (Box Office Mojo, Wikipedia). Rogen and Goldberg began writing at 13, based on their last year at Point Grey Secondary in Vancouver (Wikipedia). Mintz-Plasse was 17 during filming, his first film. Aspect ratio 1.85:1 from memory: check.",
+    "read": [
+      "Superbad is one long night near the end of high school. Seth and Evan have been best friends forever and are about to go to different colleges. They’ve promised to bring the alcohol to a party, and everything rests on their friend Fogell’s fake ID. It’s from Hawaii, and it has one name on it: McLovin.",
+      "Seth Rogen and Evan Goldberg started writing it when they were 13, about their own last year at school in Vancouver, which is why the two friends have their names. By the time it was made, Rogen was too old to play Seth, so Jonah Hill did, with Michael Cera as Evan. Rogen plays one of the two police officers who take McLovin along for the night. Christopher Mintz-Plasse was 17, and it was his first film.",
+      "The liquor store where McLovin hands over the ID is a real shop on Victory Boulevard in Glendale. Greg Mottola directed it and Judd Apatow produced. It came out on 17 August 2007, cost about $20 million and made about $170 million."
+    ],
+    "read_draft": true
   }
 ]
