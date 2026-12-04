@@ -16,6 +16,10 @@ struct MomentView: View {
     @State private var arrived = false
     @State private var board: Bool?
     @State private var stamped = 0
+    /// The first visit's stamp, pressed onto the page once the board clears.
+    @State private var newStamp = false
+    @State private var stampPhase = StampPhase.off
+    enum StampPhase { case off, lifted, pressed, filed }
     // -explore YES opens the map full screen (for checking it in the simulator).
     @State private var exploring = UserDefaults.standard.bool(forKey: "explore")
     @Namespace private var mapZoom
@@ -73,11 +77,13 @@ struct MomentView: View {
                     .transition(.opacity.combined(with: .offset(y: -20)))
             }
         }
+        .overlay { stampOverlay }
         .toolbarVisibility(board == true ? .hidden : .automatic, for: .navigationBar, .tabBar)
-        .sensoryFeedback(.success, trigger: stamped)
+        .sensoryFeedback(.impact(weight: .heavy, intensity: 1), trigger: stamped)
         .onAppear {
-            // Opening a moment stamps it into the passport; the first time, you feel it.
-            if passport.stamp(moment.id) { stamped += 1 }
+            // Opening a moment stamps it into the passport; the first time,
+            // you see and feel it, once the arrival board has cleared.
+            if passport.stamp(moment.id) { newStamp = true }
             guard board == nil else { return }
             let show = passport.firstToday("arrive-\(moment.id)", reduceMotion: reduceMotion)
             board = show
@@ -88,6 +94,7 @@ struct MomentView: View {
                 }
             } else {
                 arrived = true
+                pressStamp()
             }
         }
     }
@@ -96,6 +103,51 @@ struct MomentView: View {
         guard board == true else { return }
         withAnimation(.smooth(duration: 0.45)) { board = false }
         arrived = true
+        pressStamp()
+    }
+
+    /// Lifted, pressed down with a thud, held, then filed away toward the passport.
+    private func pressStamp() {
+        guard newStamp, !reduceMotion else { return }
+        newStamp = false
+        Task {
+            try? await Task.sleep(for: .milliseconds(650))
+            stampPhase = .lifted
+            try? await Task.sleep(for: .milliseconds(30))
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.62)) { stampPhase = .pressed }
+            try? await Task.sleep(for: .milliseconds(140))
+            stamped += 1
+            try? await Task.sleep(for: .seconds(1.8))
+            withAnimation(.easeIn(duration: 0.5)) { stampPhase = .filed }
+            try? await Task.sleep(for: .milliseconds(520))
+            stampPhase = .off
+        }
+    }
+
+    @ViewBuilder private var stampOverlay: some View {
+        if stampPhase != .off, let day = passport.stamps[moment.id] {
+            let pressed = stampPhase == .pressed
+            ZStack {
+                Theme.paper.opacity(pressed ? 0.93 : 0).ignoresSafeArea()
+                VStack(spacing: 18) {
+                    Stamp(moment: moment, day: day, city: store.placeName(moment))
+                        .frame(width: 210)
+                        .scaleEffect(stampPhase == .lifted ? 2.3 : stampPhase == .filed ? 0.2 : 1)
+                        .rotationEffect(.degrees(stampPhase == .lifted ? -16 : 0))
+                        .offset(y: stampPhase == .filed ? 460 : 0)
+                        .opacity(stampPhase == .lifted ? 0 : 1)
+                    VStack(spacing: 6) {
+                        Eyebrow("Stamped in your passport", color: Theme.red)
+                        Text("\(passport.stamps.count) \(passport.stamps.count == 1 ? "place" : "places") visited")
+                            .font(.mono(16, bold: true))
+                            .contentTransition(.numericText())
+                    }
+                    .opacity(pressed ? 1 : 0)
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
     }
 
     private var header: some View {
@@ -109,6 +161,18 @@ struct MomentView: View {
                 .font(.mono(30, bold: true, relativeTo: .largeTitle))
                 .fixedSize(horizontal: false, vertical: true)
             WhereLine(moment: moment)
+            if let day = passport.stamps[moment.id], stampPhase == .off || stampPhase == .filed {
+                Text("Visited \(formatDay(day))".uppercased())
+                    .font(.mono(10, bold: true))
+                    .tracking(1.5)
+                    .foregroundStyle(Theme.color(for: moment.kind))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.color(for: moment.kind), lineWidth: 1.2))
+                    .rotationEffect(.degrees(-2))
+                    .padding(.top, 2)
+                    .transition(.scale(scale: 1.4).combined(with: .opacity))
+            }
         }
         .padding(.top, 8)
         .modifier(Arrive(on: arrived, step: 0, reduce: reduceMotion))
