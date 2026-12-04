@@ -42,6 +42,9 @@ struct PassportView: View {
                     case .notes: notesList(notes)
                     }
 
+                    ReminderSettings()
+                        .padding(.top, 12)
+
                     Text("Film data and images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. City maps © OpenStreetMap contributors. Song previews from Apple Music and Deezer. Sport photos from Wikimedia Commons.")
                         .font(.mono(10))
                         .foregroundStyle(Theme.inkMute)

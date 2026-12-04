@@ -140,6 +140,8 @@ struct GuessView: View {
                 }
             }
             .buttonStyle(.plain)
+            ReminderOffer()
+                .padding(.top, 8)
         }
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }

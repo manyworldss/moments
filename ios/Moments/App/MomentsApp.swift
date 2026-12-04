@@ -5,6 +5,7 @@ struct MomentsApp: App {
     @State private var store = ContentStore()
     @State private var passport = Passport()
     @State private var router = Router()
+    @State private var reminders = Reminders()
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
@@ -13,21 +14,32 @@ struct MomentsApp: App {
                 .environment(store)
                 .environment(passport)
                 .environment(router)
+                .environment(reminders)
                 .preferredColorScheme(.dark)
                 .task {
-                    await WidgetPublisher.publish(store: store, passport: passport)
+                    reminders.onOpen = { router.open($0) }
+                    await updateOutside()
                     await store.refresh()
-                    await WidgetPublisher.publish(store: store, passport: passport)
+                    await updateOutside()
                 }
-                // A guess played, or a new day: the widget follows.
+                // A guess played, or a new day: the widget and the reminders follow.
                 .onChange(of: passport.guesses) { _, _ in
-                    Task { await WidgetPublisher.publish(store: store, passport: passport) }
+                    Task { await updateOutside() }
                 }
                 .onChange(of: phase) { _, p in
-                    if p == .active { Task { await WidgetPublisher.publish(store: store, passport: passport) } }
+                    if p == .active { Task { await updateOutside() } }
                 }
                 .onOpenURL { router.open($0) }
         }
+    }
+}
+
+extension MomentsApp {
+    /// What lives outside the app: the widget's feed (and map pictures, which
+    /// the reminders attach), then the week's reminders.
+    func updateOutside() async {
+        await WidgetPublisher.publish(store: store, passport: passport)
+        await reminders.schedule(store: store, passport: passport)
     }
 }
 
