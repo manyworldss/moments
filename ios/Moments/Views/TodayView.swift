@@ -44,6 +44,7 @@ struct TodayView: View {
             }
             .paper()
             .navigationTitle(Date.now.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+            .toolbar { SettingsButton(shown: $router.settings) }
             .navigationBarTitleDisplayMode(.inline)
             .routes($router.today, zoom: zoom)
         }

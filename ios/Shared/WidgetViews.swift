@@ -6,6 +6,7 @@ import WidgetKit
 struct TodayWidgetView: View {
     let day: WidgetFeed.Day?
     let family: WidgetFamily
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Group {
@@ -133,7 +134,7 @@ struct TodayWidgetView: View {
     /// centred on the pin as far as the picture allows.
     private func map(_ d: WidgetFeed.Day) -> some View {
         GeometryReader { g in
-            if let url = WidgetFeed.mapURL(d.id), let image = UIImage(contentsOfFile: url.path()) {
+            if let url = WidgetFeed.mapURL(d.id, light: scheme == .light), let image = UIImage(contentsOfFile: url.path()) {
                 let s = max(g.size.width / image.size.width, g.size.height / image.size.height)
                 let w = image.size.width * s, h = image.size.height * s
                 let px = (d.pin?[0] ?? 0.5) * w, py = (d.pin?[1] ?? 0.5) * h

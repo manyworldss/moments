@@ -5,6 +5,7 @@ import SwiftUI
 struct PassportView: View {
     @Environment(ContentStore.self) private var store
     @Environment(Passport.self) private var passport
+    @Environment(Router.self) private var router
     @Namespace private var zoom
     @State private var path: [Route] = []
     @State private var tab = Section.stamps
@@ -42,20 +43,13 @@ struct PassportView: View {
                     case .notes: notesList(notes)
                     }
 
-                    ReminderSettings()
-                        .padding(.top, 12)
-
-                    Text("Film data and images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. City maps © OpenStreetMap contributors. Song previews from Apple Music and Deezer. Sport photos from Wikimedia Commons.")
-                        .font(.mono(10))
-                        .foregroundStyle(Theme.inkMute)
-                        .lineSpacing(3)
-                        .padding(.top, 12)
                 }
                 .padding(.horizontal, Theme.gutter)
                 .padding(.bottom, 40)
             }
             .paper()
             .navigationTitle("Passport")
+            .toolbar { SettingsButton(shown: Bindable(router).settings) }
             .navigationBarTitleDisplayMode(.inline)
             .routes($path, zoom: zoom)
         }

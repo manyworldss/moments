@@ -1,16 +1,19 @@
 import SwiftUI
 
-/// The same paper, ink and brick red as the web app (web/src/styles/tokens.css, dark).
+/// The same paper, ink and brick red as the web app (web/src/styles/tokens.css),
+/// in both modes. Paper and ink swap in light mode; the accents darken so text
+/// in them stays readable on light paper.
 enum Theme {
-    static let paper = Color(hex: 0x0A0907)
-    static let paperRaised = Color(hex: 0x14110E)
-    static let ink = Color(hex: 0xEFEAD9)
-    static let inkMute = Color(hex: 0x9C9484)
-    static let line = Color(hex: 0x2A241F)
-    static let red = Color(hex: 0xD9552F)
-    static let green = Color(hex: 0x8F9C50)
-    static let blue = Color(hex: 0x8EA7D6)
-    static let mapLand = Color(hex: 0xA8A090)
+    static let paper = Color(dark: 0x0A0907, light: 0xEFEAD9)
+    static let paperRaised = Color(dark: 0x14110E, light: 0xE5DFCB)
+    static let ink = Color(dark: 0xEFEAD9, light: 0x1A1614)
+    static let inkMute = Color(dark: 0x9C9484, light: 0x6B6258)
+    static let line = Color(dark: 0x2A241F, light: 0xCFC7B2)
+    static let red = Color(dark: 0xD9552F, light: 0xB23A1B)
+    static let green = Color(dark: 0x8F9C50, light: 0x56652A)
+    static let blue = Color(dark: 0x8EA7D6, light: 0x3A5A8C)
+    /// City maps: dimmed in dark mode so they don't glare at night.
+    static let mapLand = Color(dark: 0xA8A090, light: 0x262A1A)
 
     static let gutter: CGFloat = 24
 
@@ -26,6 +29,11 @@ enum Theme {
 }
 
 extension Color {
+    /// A colour that follows light and dark mode.
+    init(dark: UInt32, light: UInt32) {
+        self.init(uiColor: UIColor { $0.userInterfaceStyle == .light ? UIColor(Color(hex: light)) : UIColor(Color(hex: dark)) })
+    }
+
     init(hex: UInt32) {
         self.init(
             red: Double((hex >> 16) & 0xFF) / 255,

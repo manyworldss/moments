@@ -35,8 +35,11 @@ struct WidgetFeed: Codable {
 
     static var fileURL: URL? { folder?.appending(path: "widget.json") }
 
-    /// The map picture for a moment: unnamed landmarks, so it never gives the guess away.
-    static func mapURL(_ id: String) -> URL? { folder?.appending(path: "maps/\(id).png") }
+    /// The map picture for a moment, in light or dark: unnamed landmarks, so it
+    /// never gives the guess away.
+    static func mapURL(_ id: String, light: Bool = false) -> URL? {
+        folder?.appending(path: "maps/\(id)-\(light ? "light" : "dark").png")
+    }
 
     static func load() -> WidgetFeed? {
         guard let url = fileURL, let data = try? Data(contentsOf: url) else { return nil }

@@ -30,13 +30,17 @@ enum WidgetPublisher {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    /// Draws a moment's map to a picture once, with the landmarks unnamed.
+    /// Draws a moment's map to a picture once for each mode, with the landmarks unnamed.
     private static func drawMap(_ id: String, store: ContentStore) async {
-        guard let url = WidgetFeed.mapURL(id), !FileManager.default.fileExists(atPath: url.path()),
-              let shapes = await store.map(id) else { return }
-        let renderer = ImageRenderer(content: MapSnapshot(shapes: shapes).frame(width: 360, height: 252))
-        renderer.scale = 2
-        try? renderer.uiImage?.pngData()?.write(to: url, options: .atomic)
+        for light in [false, true] {
+            guard let url = WidgetFeed.mapURL(id, light: light), !FileManager.default.fileExists(atPath: url.path()),
+                  let shapes = await store.map(id) else { continue }
+            let renderer = ImageRenderer(content: MapSnapshot(shapes: shapes)
+                .frame(width: 360, height: 252)
+                .environment(\.colorScheme, light ? .light : .dark))
+            renderer.scale = 2
+            try? renderer.uiImage?.pngData()?.write(to: url, options: .atomic)
+        }
     }
 }
 

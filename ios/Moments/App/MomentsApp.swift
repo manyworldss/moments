@@ -7,6 +7,7 @@ struct MomentsApp: App {
     @State private var router = Router()
     @State private var reminders = Reminders()
     @Environment(\.scenePhase) private var phase
+    @AppStorage("appearance") private var appearance = Appearance.dark
 
     var body: some Scene {
         WindowGroup {
@@ -15,7 +16,7 @@ struct MomentsApp: App {
                 .environment(passport)
                 .environment(router)
                 .environment(reminders)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(appearance.scheme)
                 .task {
                     reminders.onOpen = { router.open($0) }
                     await updateOutside()
@@ -50,6 +51,7 @@ final class Router {
     // -tab 1 opens the map, 2 the passport (for checking screens in the simulator).
     var tab = UserDefaults.standard.integer(forKey: "tab")
     var today: [Route] = []
+    var settings = UserDefaults.standard.bool(forKey: "showSettings") // -showSettings YES, for the simulator
 
     func open(_ url: URL) {
         guard url.scheme == "takeatrip" else { return }
@@ -66,9 +68,9 @@ struct RootView: View {
     @Environment(ContentStore.self) private var store
     @Environment(Passport.self) private var passport
     @Environment(Router.self) private var router
+    @Environment(Reminders.self) private var reminders
 
     var body: some View {
-        @Bindable var router = router
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "widgets") {
             WidgetGallery()
@@ -95,6 +97,12 @@ struct RootView: View {
             .badge(passport.stamps.count)
         }
         .tint(Theme.ink)
+        .sheet(isPresented: $router.settings) {
+            SettingsView()
+                .environment(store)
+                .environment(passport)
+                .environment(reminders)
+        }
         .fullScreenCover(isPresented: Binding(get: { !passport.welcomed }, set: { passport.welcomed = !$0 })) {
             WelcomeView { passport.welcomed = true }
                 .environment(store)
