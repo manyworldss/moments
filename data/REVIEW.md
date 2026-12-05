@@ -81,3 +81,10 @@ Still worth a look:
 ## Save one
 
 Film list from `npm run saveone`: the 30 most-voted films on TMDB for each year from 1960. Posters load from TMDB’s image server (allowed in the Caddyfile’s CSP).
+
+## 4 Dec 2026: all 42 approved on the Content Board
+
+All reads checked and approved by the editor (no wording changes). `draft` and
+`read_draft` removed. The Harder They Fall: `year_set` set to 2021, the release
+year (same rule as Beasts of No Nation and Dune), and a thesis added, so it now
+makes the rotation. Superbad (added 4 Dec) is still a draft.

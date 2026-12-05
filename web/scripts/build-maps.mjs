@@ -32,6 +32,7 @@ const MAPS = {
   'drive-my-car-hiroshima-2021': { center: [34.398, 132.457], span: [9, 6.3] },
   'friday-los-angeles-1995': { span: [8, 5.6] },
   'superbad-glendale-2007': { span: [4, 2.8] },
+  'the-harder-they-fall-redwood-2021': { span: [6, 4.2] },
   'a-clockwork-orange-london-1971': { span: [8, 5.6], lite: true },
   'kill-bill-vol-1-tokyo-2003': { span: [8, 5.6] },
   'beasts-of-no-nation-west-africa-2015': { span: [30, 21] },

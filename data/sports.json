@@ -2,7 +2,6 @@
   {
     "id": "jesse-owens-berlin-1936",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Berlin",
       "country": "Germany",
@@ -42,13 +41,11 @@
       "Over six days in August he won four gold medals: the 100 metres, the long jump, the 200 metres and the relay. In the long jump his closest rival was Luz Long, a German. After Owens won, Long was the first to congratulate him, and the two walked off arm in arm in front of the crowd. They stayed friends by letter until Long was killed in the war.",
       "Hitler didn’t meet Owens. But Owens said it wasn’t Hitler who snubbed him, it was his own president, who never sent him a word. Back in New York, he had to ride the freight elevator to his own celebration at the Waldorf-Astoria."
     ],
-    "read_draft": true,
     "curator_notes": "The 'snub' quote and Waldorf freight elevator are from Owens's own later accounts. Long died in 1943 in Sicily. Story that Long gave him advice in qualifying is disputed; left out."
   },
   {
     "id": "rumble-in-the-jungle-kinshasa-1974",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Kinshasa",
       "country": "Zaire",
@@ -88,13 +85,11 @@
       "It started at four in the morning in Kinshasa, so it would be on at night in America. About 60,000 people were in the stadium, and they chanted “Ali, boma ye”: Ali, kill him. For round after round Ali leaned back on the ropes and let Foreman punch himself out. He called it the rope-a-dope. In the eighth, he knocked Foreman down and won his title back.",
       "The fight had been put back five weeks after Foreman was cut in training. The music festival planned around it, with James Brown and B. B. King, went ahead anyway. The film of it all, When We Were Kings, won an Oscar in 1997."
     ],
-    "read_draft": true,
     "curator_notes": "Delay given as five or six weeks (originally 25 Sept). Crowd figure ~60,000 is the common estimate. 'Rope-a-dope' name is Ali's."
   },
   {
     "id": "andres-escobar-medellin-1994",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Medellín",
       "country": "Colombia",
@@ -143,13 +138,11 @@
       "Against the USA at the Rose Bowl, he slid to cut out a cross and put it into his own net. Colombia lost 2–1 and went out in the group stage. He went home to Medellín. On 2 July, ten days after the own goal, he was shot outside a bar there. The man who shot him, Humberto Muñoz Castro, worked as a bodyguard for drug traffickers who were said to have lost money on the match.",
       "More than 100,000 people came to his funeral. Muñoz was sentenced to 43 years and was released in 2005. Medellín later put up a statue of Escobar. The documentary The Two Escobars tells his story next to Pablo Escobar’s."
     ],
-    "read_draft": true,
     "curator_notes": "Funeral numbers vary: 120,000 (Wikipedia) vs 30,000 (El Colombiano). The read says more than 100,000; consider softening to 'tens of thousands'. Sentence given as 42 or 43 years; motive (betting losses) is the common account but contested."
   },
   {
     "id": "drogba-plea-abidjan-2005",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Abidjan",
       "country": "Côte d’Ivoire",
@@ -197,13 +190,11 @@
       "In the dressing room, Didier Drogba called the players around a state TV camera. With the microphone in his hand he spoke to the country, north and south. He asked people to forgive each other and to put down their weapons. Then the players knelt and asked again.",
       "It was shown again and again on Ivorian television. The war didn’t stop that night, but a ceasefire and peace talks followed. In 2007 the team played a match in Bouaké, the rebel capital in the north, and won 5–0 in front of both sides. This moment is pinned in Abidjan, where most of the country watched."
     ],
-    "read_draft": true,
     "curator_notes": "The match was played in Omdurman, Sudan (Al-Merrikh Stadium); pinned in Abidjan. How much the speech led to the ceasefire is debated; the read keeps it loose. The 2007 Bouaké match was against Madagascar, 5–0 (AFCON qualifier); one source says June 2007."
   },
   {
     "id": "etoo-zaragoza-2006",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Zaragoza",
       "country": "Spain",
@@ -243,13 +234,11 @@
       "Late in the match he’d had enough. He walked towards the touchline to leave the pitch. His teammates, players from Zaragoza and the referee went after him and talked him into staying. Frank Rijkaard, his coach, did too. He finished the game.",
       "The Spanish federation fined Zaragoza €9,000. Eto’o said they should close the stadium for a year instead. The government’s anti-violence commission said the fine wasn’t enough. Three months later, Eto’o scored in the Champions League final in Paris, and Barcelona won it."
     ],
-    "read_draft": true,
     "curator_notes": "Who persuaded him varies by source: teammates, opponents, referee, Rijkaard. Fine €9,000 (Reuters via Expatica, Sky Sports)."
   },
   {
     "id": "istanbul-final-istanbul-2005",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Istanbul",
       "country": "Türkiye",
@@ -289,13 +278,11 @@
       "In the dressing room, the Liverpool fans could be heard singing You’ll Never Walk Alone. Nine minutes into the second half Steven Gerrard headed one in. Two minutes later Vladimír Šmicer scored, and four minutes after that Xabi Alonso scored from the rebound of his own penalty. It was 3–3.",
       "In extra time Jerzy Dudek made a double save from Andriy Shevchenko that nobody quite understands. Then in the shoot-out, wobbling his legs on the line, he saved from Andrea Pirlo and, last of all, from Shevchenko. Liverpool won the European Cup for the fifth time."
     ],
-    "read_draft": true,
     "curator_notes": "Goal times 54, 56, 60. Shoot-out 3–2. Singing at half time is widely reported by players and fans."
   },
   {
     "id": "beckham-red-card-saint-etienne-1998",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Saint-Étienne",
       "country": "France",
@@ -335,13 +322,11 @@
       "Just after half time, David Beckham, who was 23, was knocked down by Diego Simeone. Lying on the ground, he flicked his leg out at him. Simeone went down, and the referee sent Beckham off. England held on with ten men to 2–2 and lost on penalties.",
       "The next morning the Daily Mirror’s front page read: “10 heroic lions, one stupid boy.” An effigy of Beckham was hung outside a pub in London. He got booed at grounds all over England for a season. Three years later, his free kick in the last minute against Greece sent England to the next World Cup."
     ],
-    "read_draft": true,
     "curator_notes": "Effigy outside a south London pub. Greece free kick 6 Oct 2001 at Old Trafford. Referee Kim Milton Nielsen."
   },
   {
     "id": "brazil-germany-belo-horizonte-2014",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Belo Horizonte",
       "country": "Brazil",
@@ -381,13 +366,11 @@
       "They played Germany in Belo Horizonte on 8 July. Thomas Müller scored after eleven minutes. Then Germany scored four more in six minutes. It was 5–0 before half an hour, and people in the stadium were crying. It ended 7–1.",
       "It’s the worst defeat Brazil have ever had at a World Cup, and at home. Brazilians call it the Mineirazo, after the 1950 loss at home to Uruguay, the Maracanazo. Miroslav Klose’s goal that night made him the top scorer in World Cup history. Germany went on to win the final."
     ],
-    "read_draft": true,
     "curator_notes": "Four goals between 23 and 29 minutes (Klose, Kroos x2, Khedira). 'Over a million people' refers to June 2013 protests across Brazil."
   },
   {
     "id": "messi-world-cup-lusail-2022",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Lusail",
       "country": "Qatar",
@@ -427,13 +410,11 @@
       "Argentina were 2–0 up with ten minutes to go. Then Kylian Mbappé scored twice in under two minutes. Messi put Argentina ahead again in extra time, and Mbappé scored again, a hat-trick in a World Cup final. In the last seconds Emiliano Martínez stopped a shot from close range. Argentina won the shoot-out 4–2.",
       "Before he lifted the trophy, the Emir of Qatar put a bisht, a black robe, on Messi’s shoulders. It was Argentina’s first World Cup since 1986. The tournament itself had been criticised for years over how Qatar treated the migrant workers who built its stadiums."
     ],
-    "read_draft": true,
     "curator_notes": "Martínez save from Kolo Muani in the 123rd minute. Mbappé was the first to score a hat-trick in a final since Geoff Hurst in 1966."
   },
   {
     "id": "dani-alves-banana-villarreal-2014",
     "kind": "sport",
-    "draft": true,
     "primary_location": {
       "city": "Villarreal",
       "country": "Spain",
@@ -473,7 +454,6 @@
       "Alves picked it up, peeled it, took a bite, and took the corner. He said afterwards that it was the best way to deal with it. Within hours Neymar posted a photo of himself with a banana and the words “we are all monkeys”, and players, fans and politicians around the world did the same. Villarreal found the fan and banned him for life.",
       "It was later reported that an advertising agency had helped plan Neymar’s campaign. In 2024 Alves was convicted of sexual assault in Spain. The conviction was overturned on appeal in 2025."
     ],
-    "read_draft": true,
     "curator_notes": "Agency: Loducca, reported 2014. The read mentions the 2024 conviction and 2025 appeal, as the existing facts do; consider whether to keep."
   }
 ]
