@@ -455,5 +455,98 @@
       "It was later reported that an advertising agency had helped plan Neymar’s campaign. In 2024 Alves was convicted of sexual assault in Spain. The conviction was overturned on appeal in 2025."
     ],
     "curator_notes": "Agency: Loducca, reported 2014. The read mentions the 2024 conviction and 2025 appeal, as the existing facts do; consider whether to keep."
+  },
+  {
+    "id": "smith-carlos-mexico-city-1968",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Mexico City",
+      "country": "Mexico",
+      "region": "Estadio Olímpico Universitario",
+      "coordinates": [
+        19.33169,
+        -99.19229
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1968,
+    "date": "1968-10-16",
+    "location_thesis": "The 200 metres podium at the 1968 Olympics, in a year of protest in the United States and in Mexico City itself.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Smith and Carlos raise their fists",
+      "sport": "Athletics",
+      "competition": "Summer Olympics",
+      "venue": "Estadio Olímpico Universitario",
+      "people": [
+        "Tommie Smith",
+        "John Carlos",
+        "Peter Norman"
+      ],
+      "board": {
+        "top": "Mexico City 1968",
+        "score": "19.83",
+        "bottom": "200 m / Smith · Norman · Carlos"
+      }
+    },
+    "facts": {
+      "historical_context": "1968: Martin Luther King Jr. killed in April; ten days before the Games, Mexican troops killed students at Tlatelolco.",
+      "cultural_moment": "Two Black American sprinters on the podium, heads bowed, fists raised, with the Australian between them wearing their badge.",
+      "why_it_matters": "The best-known protest in Olympic history."
+    },
+    "curator_notes": "19.83 world record; Carlos forgot his gloves, Norman suggested one each (accounts differ slightly); Smith and Carlos pallbearers at Norman's funeral, Oct 2006 (Al Jazeera, Wikipedia, World Athletics). Still to check: 'the US team sent them home' under IOC pressure. Photo: Angelo Cozzi, public domain.",
+    "read": [
+      "On 16 October 1968, Tommie Smith won the 200 metres at the Mexico City Olympics in a world record, 19.83 seconds. John Carlos came third. Between them, in second, was Peter Norman of Australia.",
+      "On the podium, as the American anthem played, Smith and Carlos bowed their heads and each raised a fist in a black glove. They had one pair of gloves between them, so Smith wore the right and Carlos the left. They stood in black socks with no shoes, for Black poverty in America. All three, Norman too, wore a badge of the Olympic Project for Human Rights.",
+      "Under pressure from the International Olympic Committee, the US team sent them home. Back in America they got death threats. When Peter Norman died in 2006, Smith and Carlos carried his coffin."
+    ],
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "maradona-mexico-city-1986",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Mexico City",
+      "country": "Mexico",
+      "region": "Estadio Azteca",
+      "coordinates": [
+        19.30298,
+        -99.15047
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1986,
+    "date": "1986-06-22",
+    "location_thesis": "A World Cup quarter-final between Argentina and England, four years after the Falklands War.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Maradona’s two goals against England",
+      "sport": "Football",
+      "competition": "FIFA World Cup",
+      "venue": "Estadio Azteca",
+      "people": [
+        "Diego Maradona",
+        "Peter Shilton"
+      ],
+      "board": {
+        "top": "World Cup 1986",
+        "score": "ARG 2–1 ENG",
+        "bottom": "Quarter-final / Estadio Azteca"
+      }
+    },
+    "facts": {
+      "historical_context": "Argentina and Britain fought over the Falkland Islands in 1982; about 650 Argentine and 255 British service members died.",
+      "cultural_moment": "The worst goal and the best goal of the tournament, four minutes apart, by the same player.",
+      "why_it_matters": "It made Maradona a national hero in Argentina for good."
+    },
+    "curator_notes": "51st minute, second goal four minutes later; the 'hand of God' quote; FIFA online poll 2002 (Wikipedia, Dawn, FIFA). He admitted the handball in 2005; not in the read.",
+    "read": [
+      "On 22 June 1986, Argentina played England in the quarter-finals of the World Cup at the Estadio Azteca in Mexico City. It was four years after the two countries had fought a war over the Falkland Islands.",
+      "Six minutes into the second half, Diego Maradona jumped for the ball with the England goalkeeper, Peter Shilton, and knocked it into the net with his hand. The referee gave the goal. Four minutes later, Maradona took the ball in his own half and ran past five England players to score again.",
+      "Argentina won 2–1 and went on to win the World Cup. After the game, Maradona said the first goal was scored “a little with the head of Maradona and a little with the hand of God.” In 2002, fans voting on FIFA’s website chose the second as the goal of the century."
+    ],
+    "read_draft": true,
+    "draft": true
   }
 ]

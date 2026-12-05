@@ -61,6 +61,62 @@
     "tmdb": 1091,
     "imdb": "tt0084787"
   },
+  "superbad-glendale-2007": {
+    "tmdb": 8363,
+    "imdb": "tt0829482"
+  },
+  "do-the-right-thing-brooklyn-1989": {
+    "tmdb": 925,
+    "imdb": "tt0097216",
+    "song": {
+      "title": "Fight the Power (Extended Version)",
+      "artist": "Public Enemy",
+      "apple_id": 1444178771,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/6c/59/b26c59da-fe3f-b69e-d098-e99cc825406a/mzaf_8682420305369848716.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/fight-the-power-extended-version/1444177877?i=1444178771",
+      "album": "Do the Right Thing",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/20/d1/58/20d158bc-85b6-ab6f-6ac8-8ae34a5b4ee9/00602537816590.rgb.jpg/600x600bb.jpg",
+      "year": "1989"
+    }
+  },
+  "lost-in-translation-tokyo-2003": {
+    "tmdb": 153,
+    "imdb": "tt0335266",
+    "song": {
+      "title": "Just Like Honey",
+      "artist": "The Jesus and Mary Chain",
+      "apple_id": 164362694,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/2d/eb/892deb19-2c21-713c-587a-cfe4cb274aec/mzaf_7221212972122186571.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/just-like-honey/164362427?i=164362694",
+      "album": "Lost In Translation",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/11/dc/f4/11dcf4a2-28fb-59bd-a660-6d50474d0f7c/mzi.ncxnbkxd.jpg/600x600bb.jpg",
+      "year": "2003"
+    }
+  },
+  "kool-herc-bronx-1973": {
+    "song": {
+      "title": "Apache",
+      "artist": "Incredible Bongo Band",
+      "apple_id": 1304436177,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/77/c0/93/77c093a1-c933-4fb4-06b7-403dc427b753/mzaf_10362345480050955258.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/apache/1304434325?i=1304436177",
+      "album": "40 Years of the Incredible Bongo Band",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/be/e8/ab/bee8ab23-93fa-5c57-7b30-54f538c307d3/cover.jpg/600x600bb.jpg",
+      "year": "2014"
+    }
+  },
+  "beatles-rooftop-london-1969": {
+    "song": {
+      "title": "Get Back (The Rooftop Performance, Take 3)",
+      "artist": "The Beatles",
+      "apple_id": 1606897217,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/6f/af/246fafa0-5b40-49a2-608c-b4c281e92584/mzaf_10200732725975252738.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/get-back-the-rooftop-performance-take-3/1606897206?i=1606897217",
+      "album": "Get Back: The Rooftop Performance (Live)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8f/63/a4/8f63a487-e0ad-968f-9750-5f762e6b462b/21UM1IM56121.rgb.jpg/600x600bb.jpg",
+      "year": "2022"
+    }
+  },
   "dmx-woodstock-rome-1999": {
     "song": {
       "title": "Ruff Ryders Anthem",

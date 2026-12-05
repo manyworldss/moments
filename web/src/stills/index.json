@@ -13,6 +13,13 @@
     "width": 1280,
     "height": 720
   },
+  "do-the-right-thing-brooklyn-1989": {
+    "tmdb_id": 925,
+    "tmdb_title": "Do the Right Thing",
+    "file_path": "/xnLh9CNRxkpkSNikVhi5qLwcfUG.jpg",
+    "width": 1280,
+    "height": 720
+  },
   "drive-my-car-hiroshima-2021": {
     "tmdb_id": 758866,
     "tmdb_title": "Drive My Car",
@@ -53,6 +60,13 @@
     "tmdb_title": "Kill Bill: Vol. 1",
     "file_path": "/pCzubBRvlhj0aXfDNyKVNG6t54o.jpg",
     "width": 1279,
+    "height": 720
+  },
+  "lost-in-translation-tokyo-2003": {
+    "tmdb_id": 153,
+    "tmdb_title": "Lost in Translation",
+    "file_path": "/45He7gApNQyDbqCDjxew9BnHzjf.jpg",
+    "width": 1280,
     "height": 720
   },
   "memories-of-murder-hwaseong-1986": {

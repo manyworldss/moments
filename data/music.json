@@ -863,5 +863,102 @@
       "why_it_matters": "What you can make alone, if you’re willing to spend a long time on it."
     },
     "curator_notes": "Pinned at Fremantle (approximate). Release date not yet checked, so only the year is used."
+  },
+  {
+    "id": "kool-herc-bronx-1973",
+    "kind": "music",
+    "primary_location": {
+      "city": "New York",
+      "country": "USA",
+      "region": "The Bronx",
+      "coordinates": [
+        40.84705,
+        -73.92449
+      ],
+      "role": "1520 Sedgwick Avenue, the rec room"
+    },
+    "additional_locations": [],
+    "year_set": 1973,
+    "date": "1973-08-11",
+    "location_thesis": "A back-to-school party in the rec room of a Bronx apartment building, the night most histories of hip hop start with.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Kool Herc’s back-to-school party",
+      "genre": "Hip hop",
+      "competition": "Back-to-school party",
+      "venue": "1520 Sedgwick Avenue",
+      "people": [
+        "DJ Kool Herc",
+        "Cindy Campbell"
+      ],
+      "board": {
+        "top": "1520 Sedgwick Ave",
+        "score": "BACK TO SCHOOL",
+        "bottom": "The Bronx / 11 Aug 1973"
+      }
+    },
+    "facts": {
+      "historical_context": "The Bronx in the early 1970s: highways cut through it, landlords leaving, gangs, and little for teenagers to do.",
+      "cultural_moment": "A Jamaican-born DJ with a big sound system, playing only the breaks of funk records.",
+      "why_it_matters": "DJing, MCing and breakdancing all trace back to parties like this one."
+    },
+    "curator_notes": "Rent $25, 25¢ girls / 50¢ boys, money for school clothes (NPR, Rolling Stone, JSTOR Daily). NY State Office of Parks recognised the building in July 2007 (Wikipedia, Exclaim); some historians (Jeff Chang) dispute 'birthplace'. Ages differ between sources, left out. Song: Apache, Incredible Bongo Band, a break Herc played, not a recording of the party.",
+    "read": [
+      "On 11 August 1973, Cindy Campbell threw a back-to-school party in the rec room of her building, 1520 Sedgwick Avenue in the Bronx. She wanted money for new clothes. She rented the room for $25 and charged 25 cents for girls and 50 cents for boys.",
+      "Her brother Clive played the records. He called himself Kool Herc. The family had come from Jamaica, where big sound systems were part of every party, and he had one. He’d noticed that people danced hardest in the breaks, the short part of a funk record where the singing stops and the drums keep going. So he played just the breaks, and later learned to switch between two copies of a record to make them last.",
+      "Nobody recorded the party, and accounts of the night differ. But most histories of hip hop start here, with the people dancing to the breaks, who became known as b-boys and b-girls. The building is still there, and in 2007 New York State recognised it as the birthplace of hip hop."
+    ],
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "beatles-rooftop-london-1969",
+    "kind": "music",
+    "primary_location": {
+      "city": "London",
+      "country": "UK",
+      "region": "Mayfair",
+      "coordinates": [
+        51.51047,
+        -0.13957
+      ],
+      "role": "Apple Corps, 3 Savile Row"
+    },
+    "additional_locations": [],
+    "year_set": 1969,
+    "date": "1969-01-30",
+    "location_thesis": "The roof of the Beatles’ own offices in Mayfair, the last time the four of them played in public.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "The Beatles’ rooftop concert",
+      "genre": "Rock",
+      "competition": "Get Back sessions",
+      "venue": "3 Savile Row",
+      "people": [
+        "John Lennon",
+        "Paul McCartney",
+        "George Harrison",
+        "Ringo Starr",
+        "Billy Preston"
+      ],
+      "board": {
+        "top": "Apple, 3 Savile Row",
+        "score": "GET BACK",
+        "bottom": "London / 30 Jan 1969"
+      }
+    },
+    "facts": {
+      "historical_context": "January 1969: the Beatles hadn’t toured since 1966 and were close to breaking up.",
+      "cultural_moment": "An unannounced lunchtime show over a street of tailors, stopped by the police.",
+      "why_it_matters": "Their last public performance, and the end of the film that became Let It Be."
+    },
+    "curator_notes": "About 42 minutes; police from West End Central on Savile Row; Billy Preston on keys; 'I hope we've passed the audition' (wording varies) (Wikipedia, MusicRadar, Rolling Stone). Last concert before this: Candlestick Park, Aug 1966. Song: Get Back (Rooftop Performance, Take 3), from Get Back: The Rooftop Performance.",
+    "read": [
+      "At lunchtime on 30 January 1969, the Beatles carried their gear up to the roof of their company’s offices, Apple, at 3 Savile Row in London, and started to play. They hadn’t played for an audience in more than two years.",
+      "They had spent the month filming themselves making new songs, for a film and an album, and couldn’t agree on how to end it. The roof was the answer. Billy Preston played keyboards with them. People stopped in the street below and climbed onto the roofs around, and police came from the station further along Savile Row to stop it.",
+      "They played for about 42 minutes, mostly new songs, including Get Back three times. It was the last time the four of them played in public. At the end, John Lennon said, “I hope we’ve passed the audition.”"
+    ],
+    "read_draft": true,
+    "draft": true
   }
 ]

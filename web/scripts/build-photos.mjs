@@ -20,6 +20,7 @@ const indexPath = join(outDir, 'index.json')
 
 // moment id → Commons file name, plus where to anchor the crop and a short caption.
 const PICKS = {
+  'smith-carlos-mexico-city-1968': { file: 'John Carlos, Tommie Smith, Peter Norman 1968cr.jpg', focus: '50% 35%', caption: 'Norman, Smith and Carlos on the podium, 16 October 1968' },
   'jesse-owens-berlin-1936': { file: 'Luz Long and Jesse Owens.png', focus: '50% 30%', caption: 'Luz Long and Jesse Owens in Berlin, 1936' },
   'rumble-in-the-jungle-kinshasa-1974': { file: 'Muhammad Ali watching George Foreman on the canvas.jpg', caption: 'Ali watches Foreman go down in the eighth round' },
   'brazil-germany-belo-horizonte-2014': { file: 'Brazil vs Germany, in Belo Horizonte 12.jpg', caption: 'Brazil and Germany in Belo Horizonte, 8 July 2014' },

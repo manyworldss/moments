@@ -20,6 +20,10 @@ const out = join(here, '..', 'src', 'links.json')
 // Moment id → Apple Music track id. Find one with
 // https://itunes.apple.com/search?entity=song&term=<song and artist>
 const SONGS = {
+  'kool-herc-bronx-1973': 1304436177, // Apache, Incredible Bongo Band (a Herc break, not the party)
+  'beatles-rooftop-london-1969': 1606897217, // Get Back (The Rooftop Performance, Take 3)
+  'do-the-right-thing-brooklyn-1989': 1444178771, // Fight the Power, from the soundtrack
+  'lost-in-translation-tokyo-2003': 164362694, // Just Like Honey, from the soundtrack
   'in-the-mood-for-love-hong-kong-2000': 641605071, // Yumeji's Theme, Shigeru Umebayashi
   'dmx-woodstock-rome-1999': 1434901439, // Ruff Ryders' Anthem, DMX
   'lauryn-hill-kingston-1998': 1276760748, // Doo Wop (That Thing)

@@ -27,6 +27,7 @@ const indexPath = join(outDir, 'index.json')
 // art rather than a frame from the film, so pick a real still, ideally one
 // that shows the place. Leave a film out to take the top-voted one.
 const PICKS = {
+  'lost-in-translation-tokyo-2003': '/45He7gApNQyDbqCDjxew9BnHzjf.jpg', // Bob and Charlotte at the New York Bar
   'superbad-glendale-2007': '/wbhpzzvQylsXsjpDhqysdKA6WS5.jpg', // McLovin's Hawaii ID
   'memories-of-murder-hwaseong-1986': '/szNHLSXvR25jco4l8splUzv9WUY.jpg', // the golden field and the dirt road
   'the-thing-antarctica-1982': '/cgDqdDWx9qSNTedD9MNCuH0a0cB.jpg', // the dog in the station

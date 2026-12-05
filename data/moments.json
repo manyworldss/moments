@@ -691,5 +691,99 @@
       "The liquor store where McLovin hands over the ID is a real shop on Victory Boulevard in Glendale. Greg Mottola directed it and Judd Apatow produced. It came out on 17 August 2007, cost about $20 million and made about $170 million."
     ],
     "read_draft": true
+  },
+  {
+    "id": "do-the-right-thing-brooklyn-1989",
+    "primary_location": {
+      "city": "Brooklyn",
+      "country": "USA",
+      "region": "Bedford-Stuyvesant",
+      "coordinates": [
+        40.68933,
+        -73.93332
+      ],
+      "role": "Stuyvesant Avenue between Quincy Street and Lexington Avenue"
+    },
+    "additional_locations": [],
+    "year_set": 1989,
+    "year_released": 1989,
+    "location_thesis": "One block in Bedford-Stuyvesant on the hottest day of the summer, at the end of a decade of racial killings in New York.",
+    "film": {
+      "title": "Do the Right Thing",
+      "director": "Spike Lee",
+      "runtime_minutes": 120,
+      "language": "English",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "New York in the late 1980s: the deaths of Michael Stewart (1983) and Eleanor Bumpurs (1984) at the hands of police, and the Howard Beach attack (1986).",
+      "cultural_moment": "A comedy for most of its length that ends in a police killing and a riot. Public Enemy's Fight the Power was made for it.",
+      "why_it_matters": "Still one of the most argued-about American films, and the one Spike Lee is best known for."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [
+        "friday-los-angeles-1995"
+      ],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "The hottest day of the summer on one block in Bed-Stuy, 1989.",
+    "curator_notes": "Pinned at Do The Right Thing Way (OpenStreetMap), renamed 2015. Sal's and the Korean grocery built on facing empty lots (movie-locations.com, Untapped Cities). Budget $6–6.2M (The Numbers, Wikipedia); released 30 June 1989 (Box Office Mojo). Song: Fight the Power, soundtrack version.",
+    "read": [
+      "Do the Right Thing is one day on one block in Bedford-Stuyvesant, Brooklyn, the hottest day of the summer. Mookie delivers pizzas for Sal, whose pizzeria has been on the corner for years. Over the day, small arguments, about the photos on Sal’s wall, about a loud radio, about the heat, build into something nobody can stop.",
+      "Spike Lee wrote and directed it, and plays Mookie. He shot it on a real block, Stuyvesant Avenue between Quincy Street and Lexington Avenue, and built Sal’s and the grocery across the street on empty lots there. Public Enemy made Fight the Power for the film, and Radio Raheem plays it on his boombox all day.",
+      "It came out on 30 June 1989 and cost about $6 million. Its ending, a police killing and a riot, was argued about for months; some critics said the film would start riots, and it didn’t. In 2015 the block was renamed Do the Right Thing Way."
+    ],
+    "read_draft": true
+  },
+  {
+    "id": "lost-in-translation-tokyo-2003",
+    "primary_location": {
+      "city": "Tokyo",
+      "country": "Japan",
+      "region": "Shinjuku",
+      "coordinates": [
+        35.68514,
+        139.69096
+      ],
+      "role": "Park Hyatt Tokyo, the New York Bar on the 52nd floor"
+    },
+    "additional_locations": [],
+    "year_set": 2003,
+    "year_released": 2003,
+    "location_thesis": "Two Americans who can’t sleep, in a hotel at the top of a Tokyo skyscraper, in a city they can’t read.",
+    "film": {
+      "title": "Lost in Translation",
+      "director": "Sofia Coppola",
+      "runtime_minutes": 102,
+      "language": "English / Japanese",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Tokyo in the early 2000s, seen from the 52nd floor by people passing through.",
+      "cultural_moment": "A small film shot mostly in a real hotel that made the Park Hyatt’s New York Bar a place people travel to.",
+      "why_it_matters": "It won Sofia Coppola the Oscar for Best Original Screenplay and gave Bill Murray his best-known later role."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": [
+        "kill-bill-vol-1-tokyo-2003"
+      ]
+    },
+    "llm_narrative_seed": "Jet lag at the top of the Park Hyatt, Tokyo, 2003.",
+    "curator_notes": "Budget $4M (Wikipedia); worldwide $118.7M (Box Office Mojo); Oscar for Best Original Screenplay (Rolling Stone). Still to check: Coppola unsure Murray would come (often told); Johansson 17 at filming (born Nov 1984, shot autumn 2002). Song: Just Like Honey, from the soundtrack.",
+    "read": [
+      "Bob Harris is an American film star past his best, in Tokyo for a week to make a whisky advert. Charlotte is young, just out of university, stuck in the same hotel while her husband is away working. Neither of them can sleep. They meet in the hotel bar.",
+      "The hotel is the Park Hyatt, at the top of a skyscraper in Shinjuku, and the bar is its New York Bar, on the 52nd floor. Sofia Coppola wrote the part of Bob for Bill Murray, and has said she wasn’t sure he would come until he arrived in Tokyo. Scarlett Johansson, as Charlotte, was 17.",
+      "It cost about $4 million and made about $119 million. Coppola won the Oscar for Best Original Screenplay. At the end, Bob whispers something in Charlotte’s ear, and we never hear what."
+    ],
+    "read_draft": true
   }
 ]
