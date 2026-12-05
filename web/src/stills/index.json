@@ -6,10 +6,52 @@
     "width": 1280,
     "height": 720
   },
+  "amelie-montmartre-1997": {
+    "tmdb_id": 194,
+    "tmdb_title": "Amélie",
+    "file_path": "/9Y9K6LeLrMeofOvX7hZW36Aj3OG.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "atlantics-dakar-2019": {
+    "tmdb_id": 496967,
+    "tmdb_title": "Atlantics",
+    "file_path": "/maoyVDfkyavYQXX0OcMlPQL14sv.jpg",
+    "width": 1280,
+    "height": 720
+  },
   "beasts-of-no-nation-west-africa-2015": {
     "tmdb_id": 283587,
     "tmdb_title": "Beasts of No Nation",
     "file_path": "/xy0rkAsX9gx0ebsKKjGIPPWAsyR.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "before-sunrise-vienna-1994": {
+    "tmdb_id": 76,
+    "tmdb_title": "Before Sunrise",
+    "file_path": "/tD3an4ybgcEKwRgEmfT2vSwlW2m.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "boyz-n-the-hood-los-angeles-1991": {
+    "tmdb_id": 650,
+    "tmdb_title": "Boyz n the Hood",
+    "file_path": "/6N2aaG46UYcgef7Vg8aUKp59poe.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "chungking-express-hong-kong-1994": {
+    "tmdb_id": 11104,
+    "tmdb_title": "Chungking Express",
+    "file_path": "/hqyA3dCWdc0cCH2Ba8ZhZTjDA8y.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "city-of-god-rio-de-janeiro-1981": {
+    "tmdb_id": 598,
+    "tmdb_title": "City of God",
+    "file_path": "/5p3aTxtUtZHCHwYsuycutmxIhND.jpg",
     "width": 1280,
     "height": 720
   },
@@ -62,6 +104,13 @@
     "width": 1279,
     "height": 720
   },
+  "la-haine-chanteloup-les-vignes-1995": {
+    "tmdb_id": 406,
+    "tmdb_title": "La Haine",
+    "file_path": "/hsqfWqFEvkZfFurIxIAAWJbxjg2.jpg",
+    "width": 1280,
+    "height": 720
+  },
   "lost-in-translation-tokyo-2003": {
     "tmdb_id": 153,
     "tmdb_title": "Lost in Translation",
@@ -76,6 +125,34 @@
     "width": 1280,
     "height": 720
   },
+  "moonlight-miami-2016": {
+    "tmdb_id": 376867,
+    "tmdb_title": "Moonlight",
+    "file_path": "/A9KPbYTQvWsp51Lgz85ukVkFrKf.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "parasite-seoul-2019": {
+    "tmdb_id": 496243,
+    "tmdb_title": "Parasite",
+    "file_path": "/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "rocky-philadelphia-1975": {
+    "tmdb_id": 1366,
+    "tmdb_title": "Rocky",
+    "file_path": "/wC36tEU7AqP5llAvjXkZhZ248tX.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "roman-holiday-rome-1953": {
+    "tmdb_id": 804,
+    "tmdb_title": "Roman Holiday",
+    "file_path": "/oqhc1FflJVZJRG38haywo8TCjOP.jpg",
+    "width": 1280,
+    "height": 720
+  },
   "sinners-clarksdale-2025": {
     "tmdb_id": 1233413,
     "tmdb_title": "Sinners",
@@ -83,10 +160,31 @@
     "width": 1280,
     "height": 720
   },
+  "slumdog-millionaire-mumbai-2008": {
+    "tmdb_id": 12405,
+    "tmdb_title": "Slumdog Millionaire",
+    "file_path": "/aw4fluf1jofjw5luQOjCX9lJzJ.jpg",
+    "width": 1280,
+    "height": 720
+  },
   "superbad-glendale-2007": {
     "tmdb_id": 8363,
     "tmdb_title": "Superbad",
     "file_path": "/wbhpzzvQylsXsjpDhqysdKA6WS5.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "taxi-driver-manhattan-1976": {
+    "tmdb_id": 103,
+    "tmdb_title": "Taxi Driver",
+    "file_path": "/orjyEE9ZcMefTsN8zT5ryQTdkIz.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "the-battle-of-algiers-casbah-1957": {
+    "tmdb_id": 17295,
+    "tmdb_title": "The Battle of Algiers",
+    "file_path": "/ze7GsNSv418o7pzqc9fb00LWWDk.jpg",
     "width": 1280,
     "height": 720
   },
@@ -110,5 +208,26 @@
     "file_path": "/cgDqdDWx9qSNTedD9MNCuH0a0cB.jpg",
     "width": 1280,
     "height": 720
+  },
+  "the-third-man-vienna-1949": {
+    "tmdb_id": 1092,
+    "tmdb_title": "The Third Man",
+    "file_path": "/wsosSaUQjIXigkHmkyJ3Be5SoBr.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "trainspotting-edinburgh-1996": {
+    "tmdb_id": 627,
+    "tmdb_title": "Trainspotting",
+    "file_path": "/6zVGYGvGeusEnXXPaIAru06adXf.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "y-tu-mama-tambien-huatulco-1999": {
+    "tmdb_id": 1391,
+    "tmdb_title": "Y Tu Mamá También",
+    "file_path": "/orIxqUMEcU3DT7qCs16Si8KWjBO.jpg",
+    "width": 1280,
+    "height": 719
   }
 }

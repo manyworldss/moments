@@ -20,6 +20,31 @@ const out = join(here, '..', 'src', 'links.json')
 // Moment id → Apple Music track id. Find one with
 // https://itunes.apple.com/search?entity=song&term=<song and artist>
 const SONGS = {
+  'moonlight-miami-2016': 59414205, // Hello Stranger, Barbara Lewis (1963 original, the diner jukebox song)
+  'parasite-seoul-2019': 1306190794, // In ginocchio da te, Gianni Morandi (used in the film; check it’s the 1964 recording)
+  'chungking-express-hong-kong-1994': 1425259894, // California Dreamin’, The Mamas & the Papas (1965 original, played over and over by Faye)
+  'before-sunrise-vienna-1994': 1476566034, // Come Here, Kath Bloom & Loren Connors (1984 original, the listening-booth song)
+  'the-third-man-vienna-1949': 207754757, // The Third Man Theme, Anton Karas (1965 album recording)
+  'amelie-montmartre-1997': 1482690858, // Comptine d’un autre été (l’après-midi), Yann Tiersen (2019 re-recording)
+  'taxi-driver-manhattan-1976': 174892425, // Taxi Driver (Main Title), Bernard Herrmann (original soundtrack)
+  'rocky-philadelphia-1975': 1440832696, // Gonna Fly Now (Theme from Rocky), Bill Conti (original score)
+  'trainspotting-edinburgh-1996': 1440882903, // Lust for Life, Iggy Pop (album version)
+  'atlantics-dakar-2019': 1480625069, // Ada and Souleiman, Fatima Al Qadiri (from the film’s score)
+  'slumdog-millionaire-mumbai-2008': 1443885535, // Jai Ho, A. R. Rahman (from the soundtrack)
+  'marley-one-love-peace-kingston-1978': 1625213804, // Jamming, Bob Marley & The Wailers (Exodus album version, not from this concert)
+  'hendrix-woodstock-bethel-1969': 344748037, // The Star Spangled Banner (Live), Jimi Hendrix, from Live at Woodstock
+  'aretha-amazing-grace-los-angeles-1972': 284526120, // Amazing Grace (Live at New Temple Missionary Baptist Church, 13 Jan 1972), Aretha Franklin
+  'wattstax-los-angeles-1972': 1469125490, // Respect Yourself (Live at the Los Angeles Memorial Coliseum, 1972), The Staple Singers
+  'johnny-cash-folsom-1968': 826591208, // Folsom Prison Blues (Live at Folsom State Prison, January 1968), Johnny Cash
+  'michael-jackson-moonwalk-pasadena-1983': 655262184, // Billie Jean, Michael Jackson (Thriller album version, not the Motown 25 performance)
+  'nirvana-unplugged-new-york-1993': 1440893075, // Where Did You Sleep Last Night, Nirvana (live, from this taping)
+  'prince-super-bowl-miami-gardens-2007': 1229320478, // Purple Rain, Prince & The Revolution (1984 album version, not the halftime show)
+  'beyonce-coachella-indio-2018': 1690402725, // Formation, Beyoncé (Homecoming live album, recorded at Coachella 2018)
+  'kendrick-lamar-super-bowl-new-orleans-2025': 1781353929, // Not Like Us, Kendrick Lamar (the single, not the halftime show)
+  'fela-kalakuta-lagos-1977': 559710302, // Zombie, Fela Kuti (original studio recording)
+  'buena-vista-social-club-havana-1996': 1716598344, // Chan Chan, Buena Vista Social Club (album version, recorded at these sessions)
+  'amy-winehouse-glastonbury-pilton-2008': 1422677781, // Rehab, Amy Winehouse (Back to Black album version, not from Glastonbury)
+  'biggie-ready-to-die-brooklyn-1994': 204669680, // Juicy, The Notorious B.I.G. (Ready to Die album version)
   'kool-herc-bronx-1973': 1304436177, // Apache, Incredible Bongo Band (a Herc break, not the party)
   'beatles-rooftop-london-1969': 1606897217, // Get Back (The Rooftop Performance, Take 3)
   'do-the-right-thing-brooklyn-1989': 1444178771, // Fight the Power, from the soundtrack

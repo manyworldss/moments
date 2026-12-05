@@ -690,7 +690,8 @@
       "Seth Rogen and Evan Goldberg started writing it when they were 13, about their own last year at school in Vancouver, which is why the two friends have their names. By the time it was made, Rogen was too old to play Seth, so Jonah Hill did, with Michael Cera as Evan. Rogen plays one of the two police officers who take McLovin along for the night. Christopher Mintz-Plasse was 17, and it was his first film.",
       "The liquor store where McLovin hands over the ID is a real shop on Victory Boulevard in Glendale. Greg Mottola directed it and Judd Apatow produced. It came out on 17 August 2007, cost about $20 million and made about $170 million."
     ],
-    "read_draft": true
+    "read_draft": true,
+    "draft": true
   },
   {
     "id": "do-the-right-thing-brooklyn-1989",
@@ -737,7 +738,8 @@
       "Spike Lee wrote and directed it, and plays Mookie. He shot it on a real block, Stuyvesant Avenue between Quincy Street and Lexington Avenue, and built Sal’s and the grocery across the street on empty lots there. Public Enemy made Fight the Power for the film, and Radio Raheem plays it on his boombox all day.",
       "It came out on 30 June 1989 and cost about $6 million. Its ending, a police killing and a riot, was argued about for months; some critics said the film would start riots, and it didn’t. In 2015 the block was renamed Do the Right Thing Way."
     ],
-    "read_draft": true
+    "read_draft": true,
+    "draft": true
   },
   {
     "id": "lost-in-translation-tokyo-2003",
@@ -784,6 +786,812 @@
       "The hotel is the Park Hyatt, at the top of a skyscraper in Shinjuku, and the bar is its New York Bar, on the 52nd floor. Sofia Coppola wrote the part of Bob for Bill Murray, and has said she wasn’t sure he would come until he arrived in Tokyo. Scarlett Johansson, as Charlotte, was 17.",
       "It cost about $4 million and made about $119 million. Coppola won the Oscar for Best Original Screenplay. At the end, Bob whispers something in Charlotte’s ear, and we never hear what."
     ],
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "boyz-n-the-hood-los-angeles-1991",
+    "primary_location": {
+      "city": "Los Angeles",
+      "country": "USA",
+      "region": "Chesterfield Square, South Los Angeles",
+      "coordinates": [
+        33.9869,
+        -118.3156
+      ],
+      "role": "The Styles house, 5900 block of Cimarron Street"
+    },
+    "additional_locations": [],
+    "year_set": 1991,
+    "year_released": 1991,
+    "location_thesis": "One block of Cimarron Street in South Central Los Angeles, where three boys grow up in the 1980s and have to choose who they’ll be.",
+    "film": {
+      "title": "Boyz n the Hood",
+      "director": "John Singleton",
+      "runtime_minutes": 112,
+      "language": "English",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "South Central Los Angeles between 1984 and 1991: crack, gang violence and heavy policing, a year before the 1992 riots.",
+      "cultural_moment": "A film about the neighbourhood made by someone from it, shot on a real block with the neighbours watching.",
+      "why_it_matters": "It made John Singleton the first African American nominated for the Oscar for Best Director, and the youngest ever, at 24."
+    },
+    "connections": {
+      "influenced_by": [
+        "do-the-right-thing-brooklyn-1989"
+      ],
+      "influenced": [
+        "friday-los-angeles-1995"
+      ],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "A street of 1920s bungalows in South Central Los Angeles, 1991, with the planes for LAX going over.",
+    "curator_notes": "Plot, 1984 opening and seven-year jump, budget, box office, Cannes, Oscar nominations: Wikipedia. Cimarron Street between 59th and 60th, Chesterfield Square, location manager Kojo Lewis, Columbia/directing condition, $6M budget, National Film Registry 2002: LA Magazine. Singleton 24 at nomination: Wikipedia (John Singleton), LA Magazine. 5918 Cimarron Street: IMDb and Giggster; coordinates from Nominatim. It is a private house, so the pin is the block, not a visit. Still to check: aspect ratio (from memory); whether Ricky and Doughboy’s house is directly across the street (LA Mag says on the same block). No song: the title track (Eazy-E) is not confirmed in the film.",
+    "read": [
+      "Boyz n the Hood starts in 1984 in South Central Los Angeles. Tre Styles is ten and in trouble at school, so his mother sends him to live with his father, Furious. The film then jumps seven years, to 1991. Tre is finishing school. Two brothers on his street, Ricky and Doughboy, are going different ways.",
+      "John Singleton wrote it as a film student at USC, from his own life moving between two parts of South LA. Columbia wanted the script, and he wouldn’t sell it unless he could direct it. The block is Cimarron Street between 59th and 60th Streets, in Chesterfield Square. The location manager chose it to show the neighbourhood as it really was. The Styles house is on the 5900 block, and the neighbours watched the filming.",
+      "It opened in July 1991, cost about $6 million and made about $57 million in North America. At 24, Singleton was nominated for the Oscar for Best Director. He was the first African American nominated, and he is still the youngest. In 2002 the film was added to the National Film Registry."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "la-haine-chanteloup-les-vignes-1995",
+    "primary_location": {
+      "city": "Chanteloup-les-Vignes",
+      "country": "France",
+      "region": "Yvelines, Paris suburbs",
+      "coordinates": [
+        48.97269,
+        2.02891
+      ],
+      "role": "The Cité de la Noé estate (pinned at Place du Trident)"
+    },
+    "additional_locations": [],
+    "year_set": 1995,
+    "year_released": 1995,
+    "location_thesis": "An estate outside Paris the morning after a riot, and the long train ride into a city that doesn’t want its kids.",
+    "film": {
+      "title": "La Haine",
+      "director": "Mathieu Kassovitz",
+      "runtime_minutes": 98,
+      "language": "French",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "France in the early 1990s: riots on the estates around Paris, and young men dying in police custody, among them Makomé M’Bowolé in 1993.",
+      "cultural_moment": "A black-and-white film about the banlieue, shot on a real estate, that made the word banlieue known abroad.",
+      "why_it_matters": "It won Kassovitz Best Director at Cannes and is still the film most people think of when French estates and the police come up."
+    },
+    "connections": {
+      "influenced_by": [
+        "do-the-right-thing-brooklyn-1989"
+      ],
+      "influenced": [],
+      "contemporaries": [
+        "boyz-n-the-hood-los-angeles-1991"
+      ]
+    },
+    "llm_narrative_seed": "The morning after a riot on an estate in Chanteloup-les-Vignes, 1995. Three friends, one gun, about twenty hours.",
+    "curator_notes": "Year: the film doesn’t date itself; release year used. Abdel in police custody, about twenty hours, Kassovitz began the script the day M’Bowolé was shot (6 April 1993), €2.6M budget, 2,042,070 French admissions, Cannes Best Director, release dates: Wikipedia. Year-long search, only Chanteloup and La Noé agreed, working title Droit de cité: Konbini. La Noé as main estate: Murray State course page, IMDb (also names Cité des Muguets). Place du Trident is a square in the Noé quarter (Île-de-France heritage inventory); Nominatim found the square but not the estate by name. Still to check: aspect ratio (from memory); Vinz’s gun being lost by a policeman in the riot (standard plot, not checked in a source read); whether Les Muguets was also used.",
+    "read": [
+      "La Haine follows three friends from an estate outside Paris, Vinz, Saïd and Hubert, for about twenty hours after a night of riots. A boy from the estate, Abdel, is in hospital, badly hurt in police custody. Vinz has a policeman’s gun, lost in the riot, and says that if Abdel dies he’ll use it. They drift round the estate, then take the train into Paris.",
+      "Mathieu Kassovitz started writing it on 6 April 1993, the day Makomé M’Bowolé, a young man from Zaire, was shot dead in police custody. Finding an estate to film on was hard. After a year, only one town said yes, Chanteloup-les-Vignes, and its estate, La Noé. The script was renamed Droit de cité for a while to help win the town halls over. It was shot in black and white.",
+      "It opened at Cannes in May 1995, where Kassovitz won Best Director, and came out in France on 31 May. It cost about €2.6 million and sold just over two million tickets in France."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "city-of-god-rio-de-janeiro-1981",
+    "primary_location": {
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "region": "West Zone",
+      "coordinates": [
+        -22.94803,
+        -43.3629
+      ],
+      "role": "Cidade de Deus, the housing estate the film is about"
+    },
+    "additional_locations": [],
+    "year_set": 1981,
+    "year_released": 2002,
+    "location_thesis": "A housing estate in the west of Rio, from small-time robberies in the 1960s to a drug war by 1981, seen by a boy with a camera.",
+    "film": {
+      "title": "City of God",
+      "director": "Fernando Meirelles, Kátia Lund",
+      "runtime_minutes": 130,
+      "language": "Portuguese",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Rio de Janeiro from the late 1960s to the early 1980s, as the drug trade took over the city’s favelas.",
+      "cultural_moment": "A Brazilian film cast mostly with young people from Rio’s favelas that found an audience around the world.",
+      "why_it_matters": "Four Oscar nominations, including Best Director, for a Portuguese-language film made for about $3 million."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Cidade de Deus, Rio, 1960s to 1981, told by a boy who wants to take photographs.",
+    "curator_notes": "Plot, late 1960s to 1981, Rocket wanting to be a photographer, Paulo Lins novel (1997), non-professional cast from favelas incl. Cidade de Deus and Vidigal, months-long workshop, shot mostly in Cidade Alta because of conflict in Cidade de Deus, R$10M/$3.3M budget, 3.1M Brazilian tickets, $30.6M worldwide, four Oscar nominations, Cannes premiere 18 May 2002: Wikipedia. Pinned at the Cidade de Deus neighbourhood (Nominatim), not the filming location, because the place is real. year_set 1981: the last year the film names; the story covers the 1960s–80s. Still to check: aspect ratio (from memory; shot on 16mm per Wikipedia); whether to pin Cidade Alta instead.",
+    "read": [
+      "City of God is the story of a housing estate in the west of Rio de Janeiro, Cidade de Deus, from the late 1960s to the early 1980s. It’s told by Rocket, who grows up there and wants to be a photographer. A boy called Li’l Dice becomes Li’l Zé and takes over the drug trade, and by 1981 the estate is at war.",
+      "It’s based on a 1997 novel by Paulo Lins. Fernando Meirelles directed it with Kátia Lund. Most of the cast weren’t actors. They were young people from Rio’s favelas, including Cidade de Deus itself, chosen through an actors’ workshop that ran for months. Because there was fighting in Cidade de Deus at the time, most of the film was shot in another favela, Cidade Alta.",
+      "It opened at Cannes in May 2002. It cost about $3.3 million, sold over three million tickets in Brazil and made about $30 million worldwide. It was nominated for four Oscars, including Best Director, and won none."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "moonlight-miami-2016",
+    "primary_location": {
+      "city": "Miami",
+      "country": "USA",
+      "region": "Liberty City",
+      "coordinates": [
+        25.83176,
+        -80.21672
+      ],
+      "role": "Liberty Square housing project, where Chiron grows up"
+    },
+    "additional_locations": [],
+    "year_set": 2016,
+    "year_released": 2016,
+    "location_thesis": "Liberty Square, a housing project in Miami’s Liberty City, where the writer and the director both grew up.",
+    "film": {
+      "title": "Moonlight",
+      "director": "Barry Jenkins",
+      "runtime_minutes": 111,
+      "language": "English",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Liberty City, Miami, during the crack years and after.",
+      "cultural_moment": "A small film about a quiet, gay Black man from Miami, made for about $1.5 million, that won Best Picture.",
+      "why_it_matters": "It won three Oscars, including Best Picture, on the night the wrong envelope was read out."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Liberty Square, Miami: a boy, a dealer who teaches him to swim, and the same boy grown up.",
+    "curator_notes": "Year: the film doesn’t give years; release year used. Three chapters, McCraney’s play, Jenkins and McCraney both from the Liberty Square area, Liberty Square as a primary location, 25 shooting days from 14 October 2015, $1.5M budget, $67M worldwide, three Oscars and the envelope mix-up: Wikipedia. ‘Pork and Beans’: WLRN, AJC. Swimming lesson at Virginia Key Beach, Liberty Square bounds: movie-locations.com. Coordinates from Nominatim (Liberty Square). Song: Hello Stranger, Barbara Lewis, the 1963 original; Kevin plays it on the diner jukebox (several reviews). Still to check: aspect ratio (from memory); Jenkins’s exact childhood neighbourhood (WLRN says nearby Lake Manor).",
+    "read": [
+      "Moonlight is the life of one man, Chiron, in three parts: as a boy, as a teenager and as an adult. He grows up in Liberty City, Miami, in the Liberty Square housing project, during the crack years. A dealer called Juan looks out for him, and teaches him to swim in the sea.",
+      "It’s based on a play by Tarell Alvin McCraney, In Moonlight Black Boys Look Blue, drawn from his own life. Barry Jenkins wrote and directed the film. Both men grew up in Liberty City, and part of the film was shot in Liberty Square, known locally as Pork and Beans. Filming started in October 2015 and took 25 days.",
+      "It cost about $1.5 million and made about $67 million worldwide. It won three Oscars: Best Picture, Best Supporting Actor for Mahershala Ali as Juan, and Best Adapted Screenplay. At the ceremony the wrong envelope was opened, and La La Land was read out as Best Picture before the mistake was put right."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "parasite-seoul-2019",
+    "primary_location": {
+      "city": "Seoul",
+      "country": "South Korea",
+      "region": "Ahyeon-dong, Mapo-gu",
+      "coordinates": [
+        37.55685,
+        126.96158
+      ],
+      "role": "The stairs beside Dwaeji Ssal Supermarket, the film’s Woori Supermarket, down to the Kims’ alley"
+    },
+    "additional_locations": [
+      {
+        "city": "Seoul",
+        "country": "South Korea",
+        "region": "Buam-dong, Jongno-gu",
+        "coordinates": [
+          37.59119,
+          126.96538
+        ],
+        "role": "Jahamun Tunnel stairs, where the Kims run home in the rain"
+      }
+    ],
+    "year_set": 2019,
+    "year_released": 2019,
+    "location_thesis": "Seoul, built as a staircase: a rich family at the top of the hill and a poor one in a half-basement at the bottom.",
+    "film": {
+      "title": "Parasite",
+      "director": "Bong Joon Ho",
+      "runtime_minutes": 132,
+      "language": "Korean",
+      "aspect_ratio": "2.39:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Seoul in the late 2010s, where the city’s semi-basement flats, banjiha, are some of its cheapest homes.",
+      "cultural_moment": "A Korean film about two families and one house that played to full cinemas around the world.",
+      "why_it_matters": "The first film not in English to win the Oscar for Best Picture, and the first Korean film to win the Palme d’Or."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Seoul, 2019. A family folding pizza boxes in a half-basement, and a house up the hill with a stranger in its cellar.",
+    "curator_notes": "Year: the film doesn’t date itself; release year used. Co-writer Han Jin-won, Park house and the Kims’ street built as sets (flooding), Palme d’Or (first Korean), four Oscars and first non-English Best Picture, ₩13.5B budget, about $258M worldwide: Wikipedia. Stairs beside the supermarket, Ahyeon-dong in Mapo, ‘staircase movie’, Ki-woo’s tutoring job, Jahamun Tunnel stairs: Korea JoongAng Daily. Coordinates from Nominatim (돼지쌀슈퍼, Son Gijeong-ro 6-gil); OSM puts it in Gongdeok-dong, the paper says Ahyeon-dong, so the read just says Mapo. Song: In ginocchio da te, Gianni Morandi (Bong chose it for its title; Sky TG24, Movieplayer). Still to check: that track 1306190794 is the original 1964 recording; aspect ratio (from memory); whether the shop is still there (area under redevelopment).",
+    "read": [
+      "The Kims, a father, mother, son and daughter, live in a half-basement flat in Seoul and fold pizza boxes for money. The son, Ki-woo, gets a job tutoring for the rich Park family, in their house up the hill. One by one, the rest of the Kims get themselves hired there too, without saying they’re related.",
+      "Bong Joon Ho wrote it with Han Jin-won. The Park house was a set, and so was the Kims’ street, built partly so it could be flooded. But the stairs down to the Kims’ alley are real. They’re in Mapo, in the west of Seoul, beside a small corner shop that plays Woori Supermarket in the film. Bong has called Parasite a staircase movie.",
+      "It won the Palme d’Or at Cannes in May 2019, the first Korean film to do so. In February 2020 it won four Oscars and became the first film not in English to win Best Picture. It cost about $11 million and made about $258 million worldwide."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "chungking-express-hong-kong-1994",
+    "primary_location": {
+      "city": "Hong Kong",
+      "country": "Hong Kong",
+      "region": "Tsim Sha Tsui, Kowloon",
+      "coordinates": [
+        22.29637,
+        114.17284
+      ],
+      "role": "Chungking Mansions, 36–44 Nathan Road"
+    },
+    "additional_locations": [],
+    "year_set": 1994,
+    "year_released": 1994,
+    "location_thesis": "Chungking Mansions, a 17-storey block of guesthouses and stalls on Nathan Road, and the late-night Hong Kong around it.",
+    "film": {
+      "title": "Chungking Express",
+      "director": "Wong Kar-wai",
+      "runtime_minutes": 102,
+      "language": "Cantonese / Mandarin",
+      "aspect_ratio": "1.66:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Hong Kong in 1994, three years before the handover to China.",
+      "cultural_moment": "Made fast, in a break from another film, with a hand-held camera in real streets; it made Faye Wong a film star.",
+      "why_it_matters": "Four Hong Kong Film Awards, including Best Picture, and the film that brought Wong Kar-wai to many audiences outside Asia."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [
+        "in-the-mood-for-love-hong-kong-2000"
+      ],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Chungking Mansions, Hong Kong, 1994: a policeman buying tins of pineapple that run out on 1 May.",
+    "curator_notes": "Year: the film doesn’t show a year; release year used. Plot (Cop 223, pineapple tins expiring 1 May, woman in the blonde wig, Cop 663, Faye), first story mainly in Chungking Mansions, second around Midnight Express in Lan Kwai Fong, made in a break from editing Ashes of Time, second story written in a day, HK release 14 July 1994, HK$7.6M, four HK Film Awards, Rolling Thunder US release March 1996, California Dreamin’: Wikipedia. 36–44 Nathan Road, 17 storeys, 1961, guesthouses and money changers: Wikipedia (Chungking Mansions); coordinates from Nominatim. Shaky camera, Wong grew up near the building, title from Midnight Express: SCMP via search. Song: California Dreamin’, The Mamas & the Papas, 1965 recording. Still to check: length of the break (two months vs three months vs six weeks, sources disagree; the read avoids a number); aspect ratio (from memory).",
+    "read": [
+      "Chungking Express is two love stories in Hong Kong, one after the other. In the first, a young policeman who has been dumped buys a tin of pineapple every day, each with a sell-by date of 1 May, his birthday. Around Chungking Mansions in Tsim Sha Tsui, he meets a woman in a blonde wig, a drug smuggler whose deal has gone wrong. In the second, another policeman buys his food at a snack bar from Faye, who falls for him.",
+      "Wong Kar-wai made it quickly, in a break from editing another film, Ashes of Time. The script wasn’t finished when filming began, and he wrote the second story in a day. Christopher Doyle and Andrew Lau shot it, much of it with a shaky, hand-held camera. Chungking Mansions, a 17-storey block of guesthouses, shops and money changers on Nathan Road, gives the film half its name. The snack bar, Midnight Express, gives the other half.",
+      "It came out in Hong Kong on 14 July 1994 and won four Hong Kong Film Awards, including Best Picture. Quentin Tarantino’s label brought it to the US in 1996. Faye plays California Dreamin’ over and over."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "before-sunrise-vienna-1994",
+    "primary_location": {
+      "city": "Vienna",
+      "country": "Austria",
+      "region": "Prater, Leopoldstadt",
+      "coordinates": [
+        48.21674,
+        16.39591
+      ],
+      "role": "The Wiener Riesenrad, where Jesse and Céline first kiss"
+    },
+    "additional_locations": [],
+    "year_set": 1994,
+    "year_released": 1995,
+    "location_thesis": "Two strangers off a train with one night in Vienna, walking and talking until his flight in the morning.",
+    "film": {
+      "title": "Before Sunrise",
+      "director": "Richard Linklater",
+      "runtime_minutes": 101,
+      "language": "English",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Vienna in the summer of 1994, seen by two people passing through.",
+      "cultural_moment": "A film that is almost all conversation, between two people, over one night, in real streets.",
+      "why_it_matters": "It won Linklater Best Director in Berlin and was followed by two sequels, in 2004 and 2013."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [
+        "lost-in-translation-tokyo-2003"
+      ],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Vienna, 16 June 1994. A train from Budapest, a ferris wheel, and a flight at dawn.",
+    "curator_notes": "Set on 16 June 1994 (Wikipedia). Plot, Budapest train, Linklater and Krizan, Amy Lehrhaupt in Philadelphia 1989, $2.5M budget, $22.5M worldwide, Sundance premiere 19 Jan 1995, US release 27 Jan 1995, Berlin Silver Bear for Best Director, sequels: Wikipedia. Riesenrad first kiss, Teuchtler record shop at Windmühlgasse 10, Kleines Café, Friedhof der Namenlosen: movie-locations.com. Coordinates from Nominatim. Song: Come Here, Kath Bloom & Loren Connors, 1984 original, played in the listening booth (Far Out, Lithub). Still to check: aspect ratio (from memory); Delpy says she and Hawke rewrote the script, Krizan disputes it; left out of the read.",
+    "read": [
+      "Jesse, an American, and Céline, a French student, meet on a train from Budapest. He’s getting off in Vienna to fly home the next morning. He talks her into getting off with him, and they spend the night walking round the city and talking. The film is set on 16 June 1994.",
+      "Richard Linklater wrote it with Kim Krizan, after a night in Philadelphia in 1989 spent walking and talking with a woman he’d met in a toy shop. It was shot all over Vienna: a record shop on Windmühlgasse, the Kleines Café, the Cemetery of the Nameless. Ethan Hawke and Julie Delpy play the two. They first kiss on the Riesenrad, the big wheel in the Prater.",
+      "It came out in January 1995, cost about $2.5 million and made about $22.5 million worldwide. Linklater won Best Director at the Berlin Film Festival. Two sequels followed: Before Sunset in 2004 and Before Midnight in 2013."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "the-third-man-vienna-1949",
+    "primary_location": {
+      "city": "Vienna",
+      "country": "Austria",
+      "region": "Leopoldstadt",
+      "coordinates": [
+        48.21674,
+        16.39591
+      ],
+      "role": "The Riesenrad, the big wheel in the Prater"
+    },
+    "additional_locations": [],
+    "year_set": 1949,
+    "year_released": 1949,
+    "location_thesis": "Vienna just after the war: bombed, occupied by the Allies, and run on the black market.",
+    "film": {
+      "title": "The Third Man",
+      "director": "Carol Reed",
+      "runtime_minutes": 104,
+      "language": "English / German",
+      "aspect_ratio": "1.37:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Vienna in the late 1940s, under Allied occupation, with rubble still in the streets and a black market in everything, including penicillin.",
+      "cultural_moment": "A British thriller shot on location in a ruined city, with a score played on a single zither.",
+      "why_it_matters": "It won the top prize at Cannes and an Oscar for its black-and-white photography, and Anton Karas’s theme was a number one record in America."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Night, wet streets and ruins in occupied Vienna; an American looking for a dead friend who isn’t dead.",
+    "curator_notes": "Pinned at the Riesenrad (Nominatim). Plot, writers, release, UK box office (most popular film in Britain in 1949), Palme d’Or/Cannes prize, Oscar for B&W cinematography, Karas theme 11 weeks at no. 1 on Billboard’s Best Sellers in Stores: Wikipedia. Vienna shoot ended 11 Dec 1948 (Wikipedia); roughly Oct–Dec 1948 (IMDb). Doorway at Schreyvogelgasse 8, on Mölker Steig: BFI, Little White Lies, movie-locations.com. Riesenrad restored in 1948 after war damage, sewers mostly under Karlsplatz: movie-locations.com. Year: the film never gives a date, so year_set is the release year (it was shot in 1948). Still to check: aspect ratio 1.37:1 is from memory; the ‘cuckoo clock’ speech is usually credited to Welles himself (left out of the read). Song: The Third Man Theme, Anton Karas, from a 1965 album; not confirmed to be the 1949 film recording.",
+    "read": [
+      "Holly Martins, an American who writes cheap westerns, arrives in Vienna after the war to work for his old friend Harry Lime. He is told that Lime has just been killed by a car. The city is in ruins and occupied by the Allied armies. Martins stays to find out what happened, and learns that Lime is alive.",
+      "Carol Reed directed it from a script by Graham Greene, and shot it in Vienna in the autumn of 1948, in the bombed streets, before the rebuilding. Lime, played by Orson Welles, first appears in a dark doorway on Schreyvogelgasse. He meets Martins on the Riesenrad, the big wheel in the Prater, which had just been repaired after war damage. The chase at the end runs through the city’s sewers.",
+      "It came out in Britain in September 1949 and was the most popular film there that year. It won the top prize at Cannes and the Oscar for black-and-white photography. Anton Karas, a zither player, wrote and played the music, and his theme spent 11 weeks at number one in America in 1950."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "roman-holiday-rome-1953",
+    "primary_location": {
+      "city": "Rome",
+      "country": "Italy",
+      "region": "Ripa",
+      "coordinates": [
+        41.88826,
+        12.48154
+      ],
+      "role": "The Mouth of Truth, in the porch of Santa Maria in Cosmedin"
+    },
+    "additional_locations": [],
+    "year_set": 1953,
+    "year_released": 1953,
+    "location_thesis": "A princess and a reporter loose in Rome for one day, in a city with hardly any cars, only Vespas.",
+    "film": {
+      "title": "Roman Holiday",
+      "director": "William Wyler",
+      "runtime_minutes": 118,
+      "language": "English",
+      "aspect_ratio": "1.37:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Rome in the early 1950s, when Hollywood studios had money frozen in Italy and began to shoot there.",
+      "cultural_moment": "A Hollywood comedy shot in the streets of Rome, and Audrey Hepburn’s first big American role.",
+      "why_it_matters": "Hepburn won Best Actress; the script was by Dalton Trumbo, blacklisted at the time, and his credit was only restored decades later."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "One day of freedom for a princess in Rome, 1953, on the back of a Vespa.",
+    "curator_notes": "Pinned at the Bocca della Verità (Nominatim). Plot, writers, Trumbo fronted by Ian McLellan Hunter, credit restored 2011, budget $1.5M, Best Actress, Best Story Oscar given to Cleo Trumbo in 1993: Wikipedia. Wyler insisted on Rome; Paramount agreed if he used blocked funds: Wikipedia via search. Summer 1952 shoot, ‘practically no automobiles, only Vespas’, Peck says he played the hand trick on Hepburn without warning and her shock is real (Wyler told a different story): TCM. Locations: movie-locations.com. Year: the film never gives a date, so year_set is the release year (shot 1952). Still to check: aspect ratio 1.37:1 from memory; Hepburn ‘first big Hollywood role’ (TCM and BFI call it her Hollywood/first US role; she had small parts in British films before). Box office left out: Wikipedia’s figures are muddled.",
+    "read": [
+      "Princess Ann is on a tour of Europe and tired of it. One night in Rome she slips out of her country’s embassy and falls asleep on a wall. Joe Bradley, an American reporter, takes her back to his flat. The next day he works out who she is, and spends the day showing her the city, hoping to sell the story.",
+      "William Wyler would only make the film if he could shoot it in Rome. Paramount agreed, and it was filmed there in the summer of 1952, in the streets and at Cinecittà, in black and white. At the Mouth of Truth, an old stone face in the porch of Santa Maria in Cosmedin, Joe pretends it has bitten off his hand. Gregory Peck said he did it without warning Audrey Hepburn, and her shock on screen is real.",
+      "It was Hepburn’s first starring role in Hollywood, and she won the Oscar for Best Actress. The film cost about $1.5 million. The script was by Dalton Trumbo, who was blacklisted, so another writer’s name went on it. The Academy gave Trumbo’s Oscar for the story to his widow in 1993."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "amelie-montmartre-1997",
+    "primary_location": {
+      "city": "Paris",
+      "country": "France",
+      "region": "Montmartre",
+      "coordinates": [
+        48.8849,
+        2.3337
+      ],
+      "role": "Café des 2 Moulins, 15 rue Lepic"
+    },
+    "additional_locations": [],
+    "year_set": 1997,
+    "year_released": 2001,
+    "location_thesis": "Montmartre in the summer of 1997, seen by a waitress who decides to fix strangers’ lives in secret.",
+    "film": {
+      "title": "Amélie",
+      "director": "Jean-Pierre Jeunet",
+      "runtime_minutes": 123,
+      "language": "French",
+      "aspect_ratio": "2.35:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Paris in 1997; the story turns on the night Princess Diana died in the city.",
+      "cultural_moment": "A French comedy made on a real street in Montmartre that became one of the most widely seen French films abroad.",
+      "why_it_matters": "It made Audrey Tautou famous and sent visitors to the Café des 2 Moulins and the grocer’s on rue des Trois Frères."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "A shy waitress in Montmartre, 1997, who finds a box hidden in her wall.",
+    "curator_notes": "Pinned at 15 rue Lepic (Nominatim). Date of 31 August 1997, the tin box, café, grocer on rue des Trois Frères (Au Marché de la Butte), budget $10M, worldwide $174M (the article gives both $174.2M and $174.4M), US/Canada $33M, five Oscar nominations: Wikipedia. Still to check: aspect ratio 2.35:1 from memory; French release date (April 2001, from TMDB: 25 April). Song: Comptine d’un autre été, l’après-midi, a 2019 re-recording by Yann Tiersen (Portrait); the original soundtrack version wasn’t on Apple Music.",
+    "read": [
+      "Amélie Poulain is a shy waitress at a café in Montmartre. On 31 August 1997, the news of Princess Diana’s death startles her, and she knocks a tile loose in her flat. Behind it is a metal box of a boy’s treasures, hidden there by someone who lived in the flat long before. She decides to find him and give it back, and then to put other people’s lives right in secret.",
+      "Jean-Pierre Jeunet directed it and wrote the story with Guillaume Laurant, who wrote the script. Audrey Tautou plays Amélie. The café is real: the Café des 2 Moulins, at 15 rue Lepic. So is the grocer’s where Amélie plays tricks on the owner, a few streets away on rue des Trois Frères.",
+      "It came out in France in April 2001. It cost about $10 million and made about $174 million around the world, $33 million of it in the United States and Canada. It was nominated for five Oscars."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "taxi-driver-manhattan-1976",
+    "primary_location": {
+      "city": "New York",
+      "country": "USA",
+      "region": "East Village, Manhattan",
+      "coordinates": [
+        40.73197,
+        -73.98673
+      ],
+      "role": "226 East 13th Street, the building where the film ends"
+    },
+    "additional_locations": [],
+    "year_set": 1976,
+    "year_released": 1976,
+    "location_thesis": "Manhattan at night in the mid-1970s, seen through the windscreen of a cab by a man who can’t sleep.",
+    "film": {
+      "title": "Taxi Driver",
+      "director": "Martin Scorsese",
+      "runtime_minutes": 114,
+      "language": "English",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "New York in the mid-1970s: a city near bankruptcy, with Times Square at its seediest. The film was shot in the summer of 1975, during a heat wave and a sanitation strike.",
+      "cultural_moment": "A cheap, violent film about a Vietnam veteran that won the Palme d’Or.",
+      "why_it_matters": "It made Scorsese and De Niro, and its picture of a lonely, armed man still gets argued over."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Night shifts in a yellow cab, Manhattan, 1975–76.",
+    "curator_notes": "Pinned at 226 East 13th Street (Nominatim); the climax building per movie-locations.com, which also gives Sport’s doorway at 204 East 13th St, the Belmore Cafeteria and the Times Square cinemas. Plot, writer, summer 1975 shoot during heat wave and sanitation strike, budget $1.9M, US gross $28.3M, Palme d’Or, four Oscar nominations: Wikipedia. Year: the film never states its year (it is set during a presidential primary); year_set is the release year. Still to check: aspect ratio 1.85:1 from memory; where the mirror scene was shot (no source found). Song: Taxi Driver (Main Title), Bernard Herrmann, original soundtrack.",
+    "read": [
+      "Travis Bickle is a former Marine who can’t sleep, so he drives a taxi through New York at night. He hates most of what he sees from the cab. He asks out Betsy, who works for a presidential candidate, and it goes badly. Then he meets Iris, a young girl working as a prostitute in the East Village, and decides he will save her.",
+      "Paul Schrader wrote it and Martin Scorsese directed, with Robert De Niro as Travis and Jodie Foster as Iris. They shot it in the summer of 1975, during a heat wave and a sanitation strike. The building where it ends, where Travis goes to find Iris, is 226 East 13th Street, between Second and Third Avenues. It is a private house now.",
+      "It cost about $1.9 million and made about $28 million in the United States. It won the Palme d’Or at Cannes in 1976 and was nominated for four Oscars, including Best Picture. Bernard Herrmann’s score was one of the nominations, after his death."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "rocky-philadelphia-1975",
+    "primary_location": {
+      "city": "Philadelphia",
+      "country": "USA",
+      "region": "Fairmount",
+      "coordinates": [
+        39.96495,
+        -75.18008
+      ],
+      "role": "The east steps of the Philadelphia Museum of Art, the Rocky Steps"
+    },
+    "additional_locations": [],
+    "year_set": 1975,
+    "year_released": 1976,
+    "location_thesis": "Working-class Philadelphia in the winter of 1975, before the bicentennial, and a boxer nobody has heard of.",
+    "film": {
+      "title": "Rocky",
+      "director": "John G. Avildsen",
+      "runtime_minutes": 119,
+      "language": "English",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Philadelphia on the eve of America’s 1976 bicentennial; the city hosts a title fight on New Year’s Day.",
+      "cultural_moment": "A low-budget film written by its unknown star that won Best Picture.",
+      "why_it_matters": "Visitors still run up the art museum steps because of it, and it was one of the first films to use the Steadicam."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "A club fighter running through South Philadelphia at the end of 1975.",
+    "curator_notes": "Pinned at the Rocky Steps (Nominatim). Opening title card ‘November 25, 1975, Philadelphia’: AFI Catalog. Plot, Stallone writer/star, budget ~$1M ($1,075,000 production), $225M worldwide, $117M US/Canada, three Oscars from ten nominations, Steadicam for the steps run, statue for Rocky III in 1982, Gonna Fly Now no. 1 on the Hot 100 for a week in July 1977: Wikipedia. Shot in 28 days: Britannica (which gives the budget as $960,000). Brown’s demo of his girlfriend Ellen running up the museum steps: NPR (Nov 2026). Still to check: aspect ratio 1.85:1 from memory; Wikipedia gives two start dates for filming (5 Dec 1975 or 9 Jan 1976). Song: Gonna Fly Now, Bill Conti, original score album.",
+    "read": [
+      "Rocky Balboa is a club boxer in Philadelphia who earns his money collecting debts for a loan shark. The film opens on 25 November 1975, with a fight in a small hall. Then the heavyweight champion, Apollo Creed, loses his opponent for a title fight in the city on New Year’s Day, America’s bicentennial year, and picks Rocky, a local nobody, instead.",
+      "Sylvester Stallone wrote it and played Rocky. John G. Avildsen directed, in 28 days, for about $1 million. Rocky trains by running through the city and up the steps of the Philadelphia Museum of Art. The run was filmed with the Steadicam, a new camera rig made by Garrett Brown, who had tested it by filming his girlfriend running up the same steps.",
+      "It made about $225 million around the world and won three Oscars, including Best Picture. Bill Conti’s theme, Gonna Fly Now, reached number one in America in July 1977. The steps are now known as the Rocky Steps, and a statue of Rocky, made for Rocky III, stands nearby."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "the-battle-of-algiers-casbah-1957",
+    "primary_location": {
+      "city": "Algiers",
+      "country": "Algeria",
+      "region": "Casbah",
+      "coordinates": [
+        36.78335,
+        3.05868
+      ],
+      "role": "The house of Ali La Pointe, rue Abderrames, now a small museum"
+    },
+    "additional_locations": [],
+    "year_set": 1957,
+    "year_released": 1966,
+    "location_thesis": "The Casbah of Algiers, 1954 to 1957, where the FLN fought French rule street by street, filmed in the same streets less than ten years later.",
+    "film": {
+      "title": "The Battle of Algiers",
+      "director": "Gillo Pontecorvo",
+      "runtime_minutes": 120,
+      "language": "French / Arabic",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Algeria’s war of independence from France (1954–62); the battle for the Casbah ran from 1956 to October 1957.",
+      "cultural_moment": "An Italian–Algerian film made three years after independence, in the real Casbah, with people who had lived through it.",
+      "why_it_matters": "Banned in France for years, and still studied by armies and by film schools."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Narrow streets, checkpoints and bombs in the Casbah of Algiers, 1954–57.",
+    "curator_notes": "Pinned at the Ali la Pointe Museum on rue Abd Rams/Abderrames (Nominatim). Ali La Pointe died 8 October 1957 with Hassiba Ben Bouali, Petit Omar and Mahmoud Bouhamidi when paratroopers blew up the house: Wikipedia (Ali La Pointe); address 5 rue des Abdérames from a Wikimedia Commons caption only. House rebuilt ‘on the precise site of the real house’ for the film: movie-locations.com. Plot, Yacef memoir/co-producer/played Jafar, Jean Martin the only professional, Golden Lion 1966, French ban and 1971 release, Pentagon screening 27 Aug 2003, three Oscar nominations: Wikipedia. Year: the film runs 1954–57; year_set 1957 (the end of the battle and the climax). Still to check: runtime (Wikipedia gives 136 min original and 120 min; 121 is often quoted); OpenDemocracy dates Ali’s death 7 October. Song: none picked; a Morricone track exists only on compilations.",
+    "read": [
+      "The Casbah is the old town of Algiers, a steep hill of narrow streets and stairs. From 1954 to 1957, the FLN fought French rule from inside it, with bombs and shootings, and French paratroopers fought back with checkpoints, raids and interrogations. The film follows Ali La Pointe, a petty criminal who joins the FLN in prison, up to October 1957, when the paratroopers find his hiding place.",
+      "Saadi Yacef, one of the FLN’s leaders in the Casbah, wrote a memoir of the battle, then co-produced the film and played the FLN commander. Gillo Pontecorvo, an Italian, directed it in the Casbah itself, in black and white made to look like newsreel, with mostly non-professional actors. The only professional was Jean Martin, the French colonel. The house where Ali dies was rebuilt for the film on the site of the real one.",
+      "It won the Golden Lion at Venice in 1966. France banned it, and it was not shown there until 1971. It was nominated for three Oscars, in two different years. In 2003, the Pentagon screened it as a lesson for the war in Iraq."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "trainspotting-edinburgh-1996",
+    "primary_location": {
+      "city": "Edinburgh",
+      "country": "UK",
+      "region": "Scotland",
+      "coordinates": [
+        55.95367,
+        -3.18721
+      ],
+      "role": "Under Regent Bridge on Calton Road, where the opening chase down Princes Street ends"
+    },
+    "additional_locations": [],
+    "year_set": 1996,
+    "year_released": 1996,
+    "location_thesis": "Heroin in Leith and Edinburgh in the late 1980s and 90s, told fast and funny by the people using it.",
+    "film": {
+      "title": "Trainspotting",
+      "director": "Danny Boyle",
+      "runtime_minutes": 93,
+      "language": "English",
+      "aspect_ratio": "2.35:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Edinburgh in the late 1980s and 1990s, and the heroin use in its poorer housing schemes that Irvine Welsh wrote about.",
+      "cultural_moment": "A British film about addicts that played like a pop record, with a soundtrack people bought in huge numbers.",
+      "why_it_matters": "It made Danny Boyle and Ewan McGregor, and its opening chase down Princes Street is the scene most people remember."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Running down Princes Street, Edinburgh, with stolen goods and Iggy Pop.",
+    "curator_notes": "Pinned at Regent Bridge, over Calton Road (Nominatim). Plot (Renton 26, Leith), director/writer/novel, £1.5M budget, $72M gross, 7-week shoot in mid-1995 mostly in Glasgow from an empty cigarette factory, only the opening chase in Edinburgh on Princes Street and Calton Road under Regent Bridge, release 23 Feb 1996, Hodge’s Oscar nomination: Wikipedia. John Menzies at 107–109 Princes Street, now a Next: movie-locations.com. Lust for Life over the chase, chase ends under Regent Bridge: BFI. McGregor’s run recreated for T2: RTÉ. Year: the film never gives a date; year_set is the release year. Still to check: aspect ratio 2.35:1 from memory. Still is a club scene shot in Glasgow; no TMDB frame of the Princes Street chase. Song: Lust for Life, Iggy Pop, the 1977 album version used in the film.",
+    "read": [
+      "Mark Renton is 26, a heroin addict living with his parents in Leith, Edinburgh. The film opens with him and his friend Spud running down Princes Street from two security men, stolen goods falling on the pavement behind them, to Iggy Pop’s Lust for Life. The chase ends on Calton Road, under Regent Bridge, where Renton is hit by a car.",
+      "Danny Boyle directed it from John Hodge’s script of Irvine Welsh’s 1993 novel. Almost all of it was shot in Glasgow, in seven weeks in 1995, using an empty cigarette factory as a studio. The opening chase is the only part filmed in Edinburgh. The shop they run out of was a John Menzies on Princes Street, now a clothes shop.",
+      "It came out in Britain on 23 February 1996. It cost about £1.5 million and made about $72 million. Hodge was nominated for the Oscar for Best Adapted Screenplay. Twenty years later, for the sequel, Ewan McGregor ran down Princes Street again."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "atlantics-dakar-2019",
+    "primary_location": {
+      "city": "Dakar",
+      "country": "Senegal",
+      "region": "Thiaroye-sur-Mer",
+      "coordinates": [
+        14.74122,
+        -17.37497
+      ],
+      "role": "Thiaroye, the suburb on the coast where the film is set"
+    },
+    "additional_locations": [],
+    "year_set": 2019,
+    "year_released": 2019,
+    "location_thesis": "A working-class suburb on the Atlantic edge of Dakar, where young men leave by sea and the women stay.",
+    "film": {
+      "title": "Atlantics (Atlantique)",
+      "director": "Mati Diop",
+      "runtime_minutes": 104,
+      "language": "Wolof / French",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "hidden_gem",
+    "facts": {
+      "historical_context": "In 2005 and 2006 thousands of young Senegalese men tried to reach Europe by pirogue, under the slogan ‘Barcelona or death’.",
+      "cultural_moment": "A ghost story and a love story about the people left behind, made with first-time actors from the neighbourhoods where it was set.",
+      "why_it_matters": "Mati Diop was the first Black woman to have a film in competition at Cannes, and it won the Grand Prix."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "The Atlantic shore of a Dakar suburb, the night the men leave by boat.",
+    "curator_notes": "Pinned at the commune of Thiaroye-sur-Mer (Nominatim, area centre). Setting in Thiaroye: French distributor synopsis on Offi.fr; Mame Bineta (Mama) Sané found in Thiaroye after seven months: Dazed, Time Out. Plot, writers, 104 min, languages, Grand Prix, first Black woman in competition, Netflix: Wikipedia, Festival de Cannes. 2009 short, pirogue migrations 2005–06, ‘Barca mba barzakh’, tower composited digitally (inspired by an unbuilt Gaddafi tower), Diop the niece of Djibril Diop Mambéty: Film Comment. Traoré met on a building site: Dazed. Still to check: that the film was actually shot in Thiaroye (sources say ‘shot in Dakar’; Thiaroye is the setting); aspect ratio from memory; Netflix release date (Nov 2019). Song: Ada and Souleiman, Fatima Al Qadiri, from the film’s score.",
+    "read": [
+      "In Thiaroye, a working-class suburb on the coast of Dakar, the men building a tall new tower have not been paid for months. One night they leave by boat for Spain. Souleiman goes with them without telling Ada, who loves him but is promised to a richer man. A few days later a fire breaks out at her wedding, and girls in the neighbourhood fall ill with a strange fever.",
+      "Mati Diop, the niece of the Senegalese director Djibril Diop Mambéty, directed it and wrote it with Olivier Demangel. It grew out of her 2009 short, Atlantiques, about a young man who had tried the crossing. In 2005 and 2006 thousands of young Senegalese men tried it. Her actors had never acted: she met Ibrahima Traoré, who plays Souleiman, on a building site, and found Mame Bineta Sané, who plays Ada, in the streets of Thiaroye after seven months of looking.",
+      "It was her first feature. At Cannes in 2019 she became the first Black woman to have a film in the main competition, and it won the Grand Prix. Netflix released it around the world. The tower in the film was never built; it was added digitally."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "slumdog-millionaire-mumbai-2008",
+    "primary_location": {
+      "city": "Mumbai",
+      "country": "India",
+      "region": "Dharavi",
+      "coordinates": [
+        19.04446,
+        72.85862
+      ],
+      "role": "Dharavi, one of the two slums the film was shot in"
+    },
+    "additional_locations": [],
+    "year_set": 2008,
+    "year_released": 2008,
+    "location_thesis": "A boy from the slums of Mumbai, on the biggest quiz show in India, in a city that keeps rebuilding itself over the places he grew up.",
+    "film": {
+      "title": "Slumdog Millionaire",
+      "director": "Danny Boyle",
+      "runtime_minutes": 120,
+      "language": "English / Hindi",
+      "aspect_ratio": "2.35:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Mumbai in the 2000s, a city growing fast, with about half its people living in slums.",
+      "cultural_moment": "A British film shot on the streets and in the slums of Mumbai, with a mostly Indian cast and crew.",
+      "why_it_matters": "It won eight Oscars, including Best Picture, and made A. R. Rahman’s music known around the world."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "Running through the alleys of a Mumbai slum, Slumdog Millionaire, 2008.",
+    "curator_notes": "Plot, budget $15M, worldwide $378M, filming from 5 Nov 2007, chase based on Black Friday’s Dharavi chase (Wikipedia). Shot in two slums, Juhu and Dharavi (Danny Boyle on NPR Fresh Air, 2008). Dharavi about 1 million people in under a square mile (CBS News). Eight Oscars; Rahman won score and song, Jai Ho with Gulzar (ABC News, Playbill, oscars.org). Year: Wikipedia’s plot dates the arrest to 2004 (other versions have said 2006), but the film doesn’t seem to show a year on screen, so year_set is the release year. Still to check: whether the film dates itself; aspect ratio (2.35:1 from memory, not checked); exact Dharavi streets used (Boyle also filmed in other slums, per Standpoint, so the pin is the neighbourhood, not a set). Still: Jamal on a rooftop over new tower blocks, a real frame. Song: Jai Ho, original soundtrack version.",
+    "read": [
+      "Jamal Malik, 18, from the slums of Mumbai, is one question away from 20 million rupees on Kaun Banega Crorepati, the Hindi version of Who Wants to Be a Millionaire. The police think he has cheated. He tells them his life story, and each part of it explains how he knew one of the answers.",
+      "Danny Boyle directed it, from Simon Beaufoy’s script of Vikas Swarup’s novel Q & A. Filming started in Mumbai in November 2007. Boyle has said they shot in two slums: a small one in Juhu, by the airport, and Dharavi, one of the largest in the world, with about a million people in less than a square mile. The opening chase was based on a long police chase through Dharavi in the Hindi film Black Friday.",
+      "It cost about $15 million and made about $378 million. It won eight Oscars, including Best Picture and Best Director. A. R. Rahman won two of them, for the score and for the song Jai Ho, written with the lyricist Gulzar."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "y-tu-mama-tambien-huatulco-1999",
+    "primary_location": {
+      "city": "Santa María Huatulco",
+      "country": "Mexico",
+      "region": "Oaxaca",
+      "coordinates": [
+        15.72459,
+        -96.1628
+      ],
+      "role": "Playa Cacaluta, where the beach they call Boca del Cielo was filmed"
+    },
+    "additional_locations": [],
+    "year_set": 1999,
+    "year_released": 2001,
+    "location_thesis": "Two boys and an older woman drive from Mexico City to a beach the boys made up, and find a real one on the Oaxaca coast.",
+    "film": {
+      "title": "Y Tu Mamá También",
+      "director": "Alfonso Cuarón",
+      "runtime_minutes": 106,
+      "language": "Spanish",
+      "aspect_ratio": "1.85:1",
+      "poster_url": null,
+      "still_urls": []
+    },
+    "category": "cultural_classic",
+    "facts": {
+      "historical_context": "Mexico in 1999, near the end of seven decades of PRI government.",
+      "cultural_moment": "A Spanish-language road film that broke box-office records in Mexico and took its makers to court over its rating.",
+      "why_it_matters": "It brought Cuarón, Gael García Bernal and Diego Luna to a world audience and was nominated for an Oscar for its screenplay."
+    },
+    "connections": {
+      "influenced_by": [],
+      "influenced": [],
+      "contemporaries": []
+    },
+    "llm_narrative_seed": "A road trip from Mexico City to a hidden beach in Oaxaca, summer 1999.",
+    "curator_notes": "Set in 1999, plot, Cuarón brothers, handheld camera, beach scenes near Bahías de Huatulco, budget $5M, worldwide $33.6M, record $12M in Mexico and record opening weekend, Oscar nomination for Original Screenplay (Wikipedia). Beach is Playa Cacaluta (SensaCine México, Sceen-it, Spanish-language press; one AAA listing says Zipolite, treated as an error). Id uses the release year (2001) as given; year_set is 1999, the year the film is set. Still to check: whether 1999 is stated on screen or only inferred; aspect ratio (1.85:1 from memory); ‘just out of school’ (Wikipedia: ‘just graduated from high school’). Still: the three of them sitting on the beach, a real frame. No song chosen.",
+    "read": [
+      "Julio and Tenoch are best friends in Mexico City, just out of school, with their girlfriends away for the summer. At a family wedding they meet Luisa, from Spain, who is married to Tenoch’s cousin. To impress her, they talk about a perfect, secret beach called Boca del Cielo, which they have made up. Then her marriage falls apart, and she says she’ll come.",
+      "Alfonso Cuarón wrote it with his brother Carlos, in Spanish, after making two films in Hollywood. It was shot all on a handheld camera, and a narrator cuts in to tell you things the characters don’t say. It is set in 1999. The beach they finally reach was filmed at Playa Cacaluta, a quiet bay near Huatulco on the Oaxaca coast.",
+      "It opened in June 2001 with the biggest opening weekend a Mexican film had had, and made a record $12 million in Mexico and about $34 million around the world, on a budget of about $5 million. It was nominated for the Oscar for Best Original Screenplay."
+    ],
+    "draft": true,
     "read_draft": true
   }
 ]

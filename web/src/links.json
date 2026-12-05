@@ -93,6 +93,354 @@
       "year": "2003"
     }
   },
+  "boyz-n-the-hood-los-angeles-1991": {
+    "tmdb": 650,
+    "imdb": "tt0101507"
+  },
+  "la-haine-chanteloup-les-vignes-1995": {
+    "tmdb": 406,
+    "imdb": "tt0113247"
+  },
+  "city-of-god-rio-de-janeiro-1981": {
+    "tmdb": 598,
+    "imdb": "tt0317248"
+  },
+  "moonlight-miami-2016": {
+    "tmdb": 376867,
+    "imdb": "tt4975722",
+    "song": {
+      "title": "Hello Stranger",
+      "artist": "Barbara Lewis",
+      "apple_id": 59414205,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/ec/f5/64ecf542-3b2f-d661-feea-855e12d0a387/mzaf_8002750691220969524.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/hello-stranger/59414251?i=59414205",
+      "album": "Hello Stranger",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d19/h18/s06.yxjqclps.jpg/600x600bb.jpg",
+      "year": "1963"
+    }
+  },
+  "black-panther-oakland-1992": {
+    "tmdb": 284054,
+    "imdb": "tt1825683"
+  },
+  "parasite-seoul-2019": {
+    "tmdb": 496243,
+    "imdb": "tt6751668",
+    "song": {
+      "title": "In ginocchio da te",
+      "artist": "Gianni Morandi",
+      "apple_id": 1306190794,
+      "url": "https://music.apple.com/us/album/in-ginocchio-da-te/1306190367?i=1306190794",
+      "album": "Gianni Morandi",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/09/34/18/0934187c-7f82-5bed-567c-a9baa60ea132/886446646961.jpg/600x600bb.jpg",
+      "year": "1963"
+    }
+  },
+  "chungking-express-hong-kong-1994": {
+    "tmdb": 11104,
+    "imdb": "tt0109424",
+    "song": {
+      "title": "California Dreamin’",
+      "artist": "The Mamas & The Papas",
+      "apple_id": 1425259894,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/c0/3b/1bc03bb5-34d8-8ee7-664b-4e5acc2d914a/mzaf_3664770059599165690.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/california-dreamin/1425259890?i=1425259894",
+      "album": "Greatest Hits",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/fa/40/56fa40d9-e57e-22be-8f45-3e8d5c1acc77/06UMGIM04098.rgb.jpg/600x600bb.jpg",
+      "year": "1965"
+    }
+  },
+  "before-sunrise-vienna-1994": {
+    "tmdb": 76,
+    "imdb": "tt0112471",
+    "song": {
+      "title": "Come Here",
+      "artist": "Kath Bloom & Loren Connors",
+      "apple_id": 1476566034,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/7f/4f/c4/7f4fc4bd-7f62-d740-05d7-c3608030bcd5/mzaf_15228708753541216284.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/come-here/1476566032?i=1476566034",
+      "album": "Moonlight",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/0e/2d/1d/0e2d1db7-490f-8fab-b692-2438612caee4/747742112683.jpg/600x600bb.jpg",
+      "year": "1984"
+    }
+  },
+  "the-third-man-vienna-1949": {
+    "tmdb": 1092,
+    "imdb": "tt0041959",
+    "song": {
+      "title": "The Third Man Theme",
+      "artist": "Anton Karas",
+      "apple_id": 207754757,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4f/5a/24/4f5a245e-5581-0526-93a4-24dca2088483/mzaf_1411224507144675435.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/the-third-man-theme/207754750?i=207754757",
+      "album": "The Third Man Theme and Other Viennese Favorites",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/d4/dd/33/mzi.onngjufg.jpg/600x600bb.jpg",
+      "year": "1965"
+    }
+  },
+  "roman-holiday-rome-1953": {
+    "tmdb": 804,
+    "imdb": "tt0046250"
+  },
+  "amelie-montmartre-1997": {
+    "tmdb": 194,
+    "imdb": "tt0211915",
+    "song": {
+      "title": "Comptine d’un autre été (l’après-midi) [Portrait Version]",
+      "artist": "Yann Tiersen",
+      "apple_id": 1482690858,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f4/10/41/f410417d-4a99-ba52-95b3-4647fcff31fd/mzaf_10836968508622158703.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/comptine-dun-autre-%C3%A9t%C3%A9-lapr%C3%A8s-midi-portrait-version/1482690444?i=1482690858",
+      "album": "Portrait",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ce/62/37/ce6237a2-ac50-54c9-cb9c-caa8132e8425/724596992258.jpg/600x600bb.jpg",
+      "year": "2019"
+    }
+  },
+  "taxi-driver-manhattan-1976": {
+    "tmdb": 103,
+    "imdb": "tt0075314",
+    "song": {
+      "title": "Taxi Driver (Main Title)",
+      "artist": "Bernard Herrmann",
+      "apple_id": 174892425,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/b5/33/6bb5336d-5b17-96f7-4a26-5926690b93a8/mzaf_10452865733695871777.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/taxi-driver-main-title/174892411?i=174892425",
+      "album": "Taxi Driver",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Features/31/81/30/dj.qwlysewg.jpg/600x600bb.jpg",
+      "year": "1976"
+    }
+  },
+  "rocky-philadelphia-1975": {
+    "tmdb": 1366,
+    "imdb": "tt0075148",
+    "song": {
+      "title": "Gonna Fly Now",
+      "artist": "Bill Conti",
+      "apple_id": 1440832696,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/02/6d/ea026df4-5a5d-f6a0-c526-2a9958c4c22a/mzaf_6885755452086543650.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/gonna-fly-now-theme-from-rocky/1440832384?i=1440832696",
+      "album": "Rocky",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/66/5d/4e/665d4e4b-223d-4e8e-ceac-79c0c502d749/00602547272881.rgb.jpg/600x600bb.jpg",
+      "year": "1977"
+    }
+  },
+  "the-battle-of-algiers-casbah-1957": {
+    "tmdb": 17295,
+    "imdb": "tt0058946"
+  },
+  "trainspotting-edinburgh-1996": {
+    "tmdb": 627,
+    "imdb": "tt0117951",
+    "song": {
+      "title": "Lust For Life",
+      "artist": "Iggy Pop",
+      "apple_id": 1440882903,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/2d/6f/f92d6f27-1d12-0f58-20dd-be6e85f2bfd7/mzaf_7936117502874238455.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/lust-for-life/1440882892?i=1440882903",
+      "album": "Lust For Life",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/fb/2c/56/fb2c56ca-05ad-f73f-a1b7-9917081db1b9/17UMGIM08423.rgb.jpg/600x600bb.jpg",
+      "year": "1977"
+    }
+  },
+  "atlantics-dakar-2019": {
+    "tmdb": 496967,
+    "imdb": "tt10199586",
+    "song": {
+      "title": "Ada and Souleiman",
+      "artist": "Fatima Al Qadiri",
+      "apple_id": 1480625069,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/97/a6/3a/97a63a35-0a8b-c765-36e3-b40c8546b54a/mzaf_11709621461847114011.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/ada-and-souleiman/1480624871?i=1480625069",
+      "album": "Atlantics",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/4a/b9/74/4ab974c4-7e31-c02e-6f86-de61586d9644/886447952207.jpg/600x600bb.jpg",
+      "year": "2019"
+    }
+  },
+  "slumdog-millionaire-mumbai-2008": {
+    "tmdb": 12405,
+    "imdb": "tt1010048",
+    "song": {
+      "title": "Jai Ho",
+      "artist": "A.R. Rahman",
+      "apple_id": 1443885535,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c1/c7/8d/c1c78de1-aa35-2257-ac5f-958f3bc33235/mzaf_18006147976813345196.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/jai-ho-feat-sukhwinder-singh-tanvi-shah-mahalakshmi-iyer/1443884661?i=1443885535",
+      "album": "Slumdog Millionaire (Music From the Motion Picture)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b0/28/2a/b0282a15-2f2c-e6f4-0be2-47d322dca5fd/00602537548699.rgb.jpg/600x600bb.jpg",
+      "year": "2008"
+    }
+  },
+  "y-tu-mama-tambien-huatulco-1999": {
+    "tmdb": 1391,
+    "imdb": "tt0245574"
+  },
+  "marley-one-love-peace-kingston-1978": {
+    "song": {
+      "title": "Jamming",
+      "artist": "Bob Marley & The Wailers",
+      "apple_id": 1625213804,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/70/17/9f70179f-08b4-4d89-1e31-26a336dfda2a/mzaf_8096127934740572365.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/jamming/1625213430?i=1625213804",
+      "album": "Exodus (2013 Remaster)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/23/fa/f8/23faf820-c4fa-2bf1-d672-846971f5cf5c/06UMGIM31355.rgb.jpg/600x600bb.jpg",
+      "year": "1977"
+    }
+  },
+  "hendrix-woodstock-bethel-1969": {
+    "song": {
+      "title": "The Star Spangled Banner (Live)",
+      "artist": "Jimi Hendrix",
+      "apple_id": 344748037,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/63/23/656323ff-a274-bc38-b0df-aa008fd94952/mzaf_1257655905143568343.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/the-star-spangled-banner-live/344747934?i=344748037",
+      "album": "Live At Woodstock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c2/e0/6d/c2e06da8-f46e-9809-8d8b-5e68a54426c3/mzi.xpgkygsu.jpg/600x600bb.jpg",
+      "year": "1999"
+    }
+  },
+  "aretha-amazing-grace-los-angeles-1972": {
+    "song": {
+      "title": "Amazing Grace (live)",
+      "artist": "Aretha Franklin",
+      "apple_id": 284526120,
+      "url": "https://music.apple.com/us/album/amazing-grace-live-at-new-temple-missionary-baptist/284526020?i=284526120",
+      "album": "Amazing Grace: The Complete Recordings (Live)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/55/99/b5/mzi.fyazumwo.jpg/600x600bb.jpg",
+      "year": "1972"
+    }
+  },
+  "wattstax-los-angeles-1972": {
+    "song": {
+      "title": "Respect Yourself (live)",
+      "artist": "The Staple Singers",
+      "apple_id": 1469125490,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/54/a5/fd/54a5fda5-a2d3-82c0-fb65-0415b241ec41/mzaf_10379801442038061143.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/respect-yourself-live-at-the-los-angeles-memorial/1469124971?i=1469125490",
+      "album": "Wattstax: The Living Word",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/5a/62/00/5a6200cc-e796-4e67-4bc8-a332d6b0d3c3/19CRGIM10440.rgb.jpg/600x600bb.jpg",
+      "year": "1972"
+    }
+  },
+  "johnny-cash-folsom-1968": {
+    "song": {
+      "title": "Folsom Prison Blues (live)",
+      "artist": "Johnny Cash",
+      "apple_id": 826591208,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/75/82/5b7582c4-1a3f-aab5-27f3-817e529ff346/mzaf_1573250837639724349.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/folsom-prison-blues-live-at-folsom-state-prison-folsom/826590923?i=826591208",
+      "album": "At Folsom Prison (Live)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/21/59/0d/21590dba-7585-4554-18e8-25dfda867eaf/JohnnyCash_AtFolsomPrison_G010001412265G_F_001_RGB.jpeg/600x600bb.jpg",
+      "year": "1968"
+    }
+  },
+  "michael-jackson-moonwalk-pasadena-1983": {
+    "song": {
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "apple_id": 655262184,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/ed/81/67ed8159-b907-58ca-5d12-cb9438763271/mzaf_429160696649267640.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/billie-jean/655260476?i=655262184",
+      "album": "Thriller",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/af/03/0c/af030ca9-b771-5e45-85f8-a501d689c552/MichaelJackson_Thriller_G0100017010721_F_001_1400x1400RGB.jpeg/600x600bb.jpg",
+      "year": "1982"
+    }
+  },
+  "nirvana-unplugged-new-york-1993": {
+    "song": {
+      "title": "Where Did You Sleep Last Night (Live Acoustic)",
+      "artist": "Nirvana",
+      "apple_id": 1440893075,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/49/ee/3449eea4-5ba9-32b9-a0ed-789e2af7ca7c/mzaf_11895617767092305084.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/where-did-you-sleep-last-night-live-acoustic/1440892370?i=1440893075",
+      "album": "MTV Unplugged In New York (Live Acoustic)",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/46/24/33/462433f9-ee74-2d60-4538-859826a7bed7/00720642472729.rgb.jpg/600x600bb.jpg",
+      "year": "1994"
+    }
+  },
+  "prince-super-bowl-miami-gardens-2007": {
+    "song": {
+      "title": "Purple Rain",
+      "artist": "Prince & The Revolution",
+      "apple_id": 1229320478,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/70/9b/4a709b41-3c29-626a-ca69-44aa907f4705/mzaf_14388295257133509788.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/purple-rain/1229320468?i=1229320478",
+      "album": "Purple Rain (Deluxe Expanded Edition) [2015 Paisley Park Remaster]",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c1/b6/79/c1b679f5-d59d-1b3e-62ab-514de20f06c6/093624912002.jpg/600x600bb.jpg",
+      "year": "1984"
+    }
+  },
+  "beyonce-coachella-indio-2018": {
+    "song": {
+      "title": "Formation (Homecoming Live)",
+      "artist": "Beyoncé",
+      "apple_id": 1690402725,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/d8/d9/f1d8d9e5-b871-d74f-6af9-3f5cfdfd75d6/mzaf_7218972734053968226.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/formation-homecoming-live/1690402352?i=1690402725",
+      "album": "HOMECOMING: THE LIVE ALBUM",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/13/ea/ef/13eaef4e-c602-0389-9b19-9339e3f27c0f/196871182607.jpg/600x600bb.jpg",
+      "year": "2019"
+    }
+  },
+  "kendrick-lamar-super-bowl-new-orleans-2025": {
+    "song": {
+      "title": "Not Like Us",
+      "artist": "Kendrick Lamar",
+      "apple_id": 1781353929,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/e0/e8/2de0e874-cd0b-e9a9-e876-76be13a86662/mzaf_12385336780649591409.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/not-like-us/1781353928?i=1781353929",
+      "album": "Not Like Us",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/3a/3f/313a3fbc-bb8f-80c7-b5a2-e226869a38cd/24UMGIM51924.rgb.jpg/600x600bb.jpg",
+      "year": "2024"
+    }
+  },
+  "fela-kalakuta-lagos-1977": {
+    "song": {
+      "title": "Zombie",
+      "artist": "Fela Kuti",
+      "apple_id": 559710302,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/af/1f/02af1f27-97c5-2592-302d-6e7f716f8a0b/mzaf_3361936751477078986.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/zombie/559710299?i=559710302",
+      "album": "Zombie",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6b/aa/9b/6baa9b5e-d508-63ac-7327-e29043205984/720841206194_Cover.jpg/600x600bb.jpg",
+      "year": "1976"
+    }
+  },
+  "buena-vista-social-club-havana-1996": {
+    "song": {
+      "title": "Chan Chan",
+      "artist": "Buena Vista Social Club",
+      "apple_id": 1716598344,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/c3/0c/6ec30c1a-0458-6ecf-9c9d-8cefa4e45714/mzaf_13929773776901713828.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/chan-chan/1716598034?i=1716598344",
+      "album": "Buena Vista Social Club",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5a/93/8b/5a938b3e-a74d-9c8b-dcf1-c9c1f83498da/4050538455618.jpg/600x600bb.jpg",
+      "year": "1997"
+    }
+  },
+  "amy-winehouse-glastonbury-pilton-2008": {
+    "song": {
+      "title": "Rehab",
+      "artist": "Amy Winehouse",
+      "apple_id": 1422677781,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/7f/37/c07f37f1-a8e1-b093-f643-9e3bae02589b/mzaf_10374144630525520706.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/rehab/1422677780?i=1422677781",
+      "album": "Back To Black",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/5a/72/3f/5a723fec-965d-3483-89f8-d66b79f88419/15UMGIM24224.rgb.jpg/600x600bb.jpg",
+      "year": "2006"
+    }
+  },
+  "biggie-ready-to-die-brooklyn-1994": {
+    "song": {
+      "title": "Juicy",
+      "artist": "The Notorious B.I.G.",
+      "apple_id": 204669680,
+      "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dd/0f/47/dd0f4778-50bb-3e3f-dcea-5866600eba40/mzaf_15801848187432565404.plus.aac.p.m4a",
+      "url": "https://music.apple.com/us/album/juicy/204669415?i=204669680",
+      "album": "Ready To Die the Remaster",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f8/6a/3d/f86a3db0-d518-cd49-c0c9-25e767ae0a6d/075679456861.jpg/600x600bb.jpg",
+      "year": "1994"
+    }
+  },
   "kool-herc-bronx-1973": {
     "song": {
       "title": "Apache",

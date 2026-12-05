@@ -27,6 +27,23 @@ const indexPath = join(outDir, 'index.json')
 // art rather than a frame from the film, so pick a real still, ideally one
 // that shows the place. Leave a film out to take the top-voted one.
 const PICKS = {
+  'boyz-n-the-hood-los-angeles-1991': '/6N2aaG46UYcgef7Vg8aUKp59poe.jpg',
+  'la-haine-chanteloup-les-vignes-1995': '/hsqfWqFEvkZfFurIxIAAWJbxjg2.jpg',
+  'city-of-god-rio-de-janeiro-1981': '/5p3aTxtUtZHCHwYsuycutmxIhND.jpg',
+  'moonlight-miami-2016': '/A9KPbYTQvWsp51Lgz85ukVkFrKf.jpg',
+  'parasite-seoul-2019': '/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg',
+  'chungking-express-hong-kong-1994': '/hqyA3dCWdc0cCH2Ba8ZhZTjDA8y.jpg',
+  'before-sunrise-vienna-1994': '/tD3an4ybgcEKwRgEmfT2vSwlW2m.jpg',
+  'the-third-man-vienna-1949': '/wsosSaUQjIXigkHmkyJ3Be5SoBr.jpg',
+  'roman-holiday-rome-1953': '/oqhc1FflJVZJRG38haywo8TCjOP.jpg',
+  'amelie-montmartre-1997': '/9Y9K6LeLrMeofOvX7hZW36Aj3OG.jpg',
+  'taxi-driver-manhattan-1976': '/orjyEE9ZcMefTsN8zT5ryQTdkIz.jpg',
+  'rocky-philadelphia-1975': '/wC36tEU7AqP5llAvjXkZhZ248tX.jpg',
+  'the-battle-of-algiers-casbah-1957': '/ze7GsNSv418o7pzqc9fb00LWWDk.jpg',
+  'trainspotting-edinburgh-1996': '/6zVGYGvGeusEnXXPaIAru06adXf.jpg',
+  'atlantics-dakar-2019': '/maoyVDfkyavYQXX0OcMlPQL14sv.jpg',
+  'slumdog-millionaire-mumbai-2008': '/aw4fluf1jofjw5luQOjCX9lJzJ.jpg',
+  'y-tu-mama-tambien-huatulco-1999': '/orIxqUMEcU3DT7qCs16Si8KWjBO.jpg',
   'lost-in-translation-tokyo-2003': '/45He7gApNQyDbqCDjxew9BnHzjf.jpg', // Bob and Charlotte at the New York Bar
   'superbad-glendale-2007': '/wbhpzzvQylsXsjpDhqysdKA6WS5.jpg', // McLovin's Hawaii ID
   'memories-of-murder-hwaseong-1986': '/szNHLSXvR25jco4l8splUzv9WUY.jpg', // the golden field and the dirt road

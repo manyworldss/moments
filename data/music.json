@@ -960,5 +960,701 @@
     ],
     "read_draft": true,
     "draft": true
+  },
+  {
+    "id": "marley-one-love-peace-kingston-1978",
+    "kind": "music",
+    "primary_location": {
+      "city": "Kingston",
+      "country": "Jamaica",
+      "region": "Saint Andrew",
+      "coordinates": [
+        18.00142,
+        -76.77263
+      ],
+      "role": "National Stadium"
+    },
+    "additional_locations": [],
+    "year_set": 1978,
+    "date": "1978-04-22",
+    "location_thesis": "Bob Marley, home after 15 months away, held the hands of Jamaica’s two rival leaders together on stage at the National Stadium.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Bob Marley at the One Love Peace Concert",
+      "genre": "Reggae",
+      "competition": "One Love Peace Concert",
+      "venue": "National Stadium",
+      "people": [
+        "Bob Marley",
+        "Michael Manley",
+        "Edward Seaga",
+        "Peter Tosh"
+      ],
+      "board": {
+        "top": "One Love Peace Concert",
+        "score": "JAMMING",
+        "bottom": "National Stadium / 22 Apr 1978"
+      }
+    },
+    "facts": {
+      "historical_context": "Jamaica in the late 1970s, split by gang violence tied to its two main parties.",
+      "cultural_moment": "Jamaica’s biggest star back home, on stage with both party leaders.",
+      "why_it_matters": "A moment of peace on a stage, in a country where the violence went on."
+    },
+    "curator_notes": "Date, venue, organisers Massop and Marshall, Massop flying to London, about 16 acts, Manley and Seaga on stage during Jamming (Wikipedia, History.com). Shot at his home in 1976, played Smile Jamaica two days later, then Bahamas and London for about 15 months, back late Feb 1978; Massop killed by police 1979, Marshall killed in New York 1980 (History.com). Crowd: about 30,000 (History.com); Wikipedia says 32,000; Gleaner 1978 said 25,000 to 30,000. Still to check: the hands moment was shortly after midnight, so it may fall on 23 April by the clock (History.com says ‘shortly after midnight on April 22’; Wikipedia ‘around 12:30 AM’); 1980 election deaths, about 700 (History.com) vs 889 murders that year (Wikipedia), left out of the read. Song: Jamming, the album version from Exodus (2013 remaster), not a recording of this concert; none found on Apple Music.",
+    "read": [
+      "On 22 April 1978, Bob Marley and the Wailers closed a long night of reggae at the National Stadium in Kingston, called the One Love Peace Concert. During Jamming, he called the prime minister, Michael Manley, and the opposition leader, Edward Seaga, up onto the stage, and held their hands together above his head.",
+      "Jamaica was split by violence between gangs tied to the two parties. Two gang leaders from opposite sides, Claudius Massop and Aston “Bucky” Marshall, who had been in prison together, set the concert up. Massop flew to London to ask Marley to come. In 1976, Marley had been shot at his home in Kingston. He played a free concert, Smile Jamaica, two days later, then left the country for about 15 months.",
+      "About 30,000 people were there, for around 16 acts, Peter Tosh among them. The concert did not stop the violence. Massop was killed by police in 1979, and Marshall was shot dead in New York in 1980."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "hendrix-woodstock-bethel-1969",
+    "kind": "music",
+    "primary_location": {
+      "city": "Bethel",
+      "country": "USA",
+      "region": "New York",
+      "coordinates": [
+        41.70245,
+        -74.88166
+      ],
+      "role": "The Woodstock festival field, now Bethel Woods"
+    },
+    "additional_locations": [],
+    "year_set": 1969,
+    "date": "1969-08-18",
+    "location_thesis": "The last act of Woodstock, on a Monday morning, to a field that had mostly gone home.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Jimi Hendrix plays the Star-Spangled Banner at Woodstock",
+      "genre": "Rock",
+      "competition": "Woodstock Music & Art Fair",
+      "venue": "Woodstock festival site",
+      "people": [
+        "Jimi Hendrix",
+        "Mitch Mitchell",
+        "Billy Cox",
+        "Larry Lee",
+        "Juma Sultan",
+        "Jerry Velez"
+      ],
+      "board": {
+        "top": "Woodstock",
+        "score": "STAR-SPANGLED BANNER",
+        "bottom": "Bethel, NY / 18 Aug 1969"
+      }
+    },
+    "facts": {
+      "historical_context": "Summer 1969, at the height of the Vietnam War.",
+      "cultural_moment": "The national anthem, played on an electric guitar, at the end of the biggest festival of the decade.",
+      "why_it_matters": "People still argue about what it meant. Hendrix said he just played it."
+    },
+    "curator_notes": "Monday 18 Aug, from about 9am, about two hours, closed the festival, anthem after Voodoo Child and before Purple Haze (Bethel Woods, Wikipedia: Live at Woodstock). Crowd down to about 40,000 of half a million (Bethel Woods); TCM says about 20,000 of 500,000, so the read gives the range loosely. Band introduced as Gypsy Sun and Rainbows (Bethel Woods, setlist.fm). Collier quote and Cavett quotes, Cavett show 9 Sep 1969 (PBS American Experience). In the 1970 Woodstock film (TCM clip page). Pinned at the 1969 Woodstock Monument on West Shore Road (Nominatim), at the edge of the festival field. Still to check: exact stage position; why he played Monday (the festival ran late, not sourced, left out). Song: The Star Spangled Banner (Live), from Live at Woodstock, the recording from that morning.",
+    "read": [
+      "At about nine on the morning of Monday 18 August 1969, Jimi Hendrix closed the Woodstock festival, in a field in Bethel, New York. Near the end of a two-hour set, he started playing The Star-Spangled Banner, alone on his guitar. One reporter said it sounded like “rockets, missiles and bombs bursting in air.”",
+      "Most of the crowd had gone home by then. Bethel Woods, the museum on the site, puts those left at about 40,000, out of half a million. Others say fewer. Hendrix had a new, bigger band with him, which he introduced as Gypsy Sun and Rainbows: Mitch Mitchell on drums, Billy Cox on bass, Larry Lee on second guitar, and two percussionists. The anthem came between Voodoo Child and Purple Haze.",
+      "It was in the Woodstock film the next year. On The Dick Cavett Show that September, he was asked about the fuss. “All I did was play it,” he said. “I’m American, so I played it.” He said he thought it was beautiful."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "aretha-amazing-grace-los-angeles-1972",
+    "kind": "music",
+    "primary_location": {
+      "city": "Los Angeles",
+      "country": "USA",
+      "region": "South Los Angeles",
+      "coordinates": [
+        33.95771,
+        -118.27811
+      ],
+      "role": "New Temple Missionary Baptist Church, 8734 S. Broadway"
+    },
+    "additional_locations": [],
+    "year_set": 1972,
+    "date": "1972-01-13",
+    "location_thesis": "Aretha Franklin went back to gospel for two nights in a small church in south Los Angeles, a converted cinema.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Aretha Franklin records Amazing Grace",
+      "genre": "Gospel",
+      "competition": "Amazing Grace recording",
+      "venue": "New Temple Missionary Baptist Church",
+      "people": [
+        "Aretha Franklin",
+        "James Cleveland",
+        "Southern California Community Choir",
+        "C. L. Franklin"
+      ],
+      "board": {
+        "top": "New Temple Missionary Baptist",
+        "score": "AMAZING GRACE",
+        "bottom": "Los Angeles / 13–14 Jan 1972"
+      }
+    },
+    "facts": {
+      "historical_context": "Early 1972. Franklin was the biggest soul singer in America.",
+      "cultural_moment": "A star at her peak, back in church, singing the music she grew up with.",
+      "why_it_matters": "The best-selling record of her career, and the best-selling live gospel album."
+    },
+    "curator_notes": "Dates, Cleveland, choir, double LP 1 June 1972, over 2 million in the US, her best-selling disc, best-selling live gospel album, Grammy (Wikipedia: Amazing Grace album). Converted cinema, full to standing room, Cleveland’s history with the family, Jagger and Watts, choir directed by Alexander Hamilton (LA Magazine; NPR also says the building began as a movie theatre). Film: 16mm, no clapperboards so sound couldn’t be synced, premiered Nov 2018 after her death (Wikipedia: Amazing Grace film). Address 8734 S. Broadway (church directories), geocoded by Nominatim (Vermont Knolls). The brief and some sources (LA Magazine) say Watts; ABC7 and NPR say south(-central) LA, and the address is a little west of Watts proper, so the read says south Los Angeles. Date set to the first night. Still to check: that the church at 8734 S. Broadway is the same building used in 1972 (NPR says it still operates there). Song: Amazing Grace (Live at New Temple Missionary Baptist Church, 13 Jan 1972), a recording from the first night.",
+    "read": [
+      "On two nights, 13 and 14 January 1972, Aretha Franklin sang gospel at New Temple Missionary Baptist Church in south Los Angeles, with a choir behind her and a congregation in front of her. It was recorded for an album and filmed.",
+      "The Reverend James Cleveland led the music. He had lived with the Franklin family in Detroit and taught her piano and singing when she was young. The choir was the Southern California Community Choir. The church was a small converted cinema, and it was full to standing both nights. Her father, the Reverend C. L. Franklin, spoke. Mick Jagger and Charlie Watts of the Rolling Stones came on the second night.",
+      "Amazing Grace came out in June 1972 as a double album. It sold more than two million copies in the US, more than any other record she made, and won a Grammy. Sydney Pollack’s film of the two nights couldn’t be finished, because the sound wouldn’t match the pictures. It came out in 2018, after she died."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "wattstax-los-angeles-1972",
+    "kind": "music",
+    "primary_location": {
+      "city": "Los Angeles",
+      "country": "USA",
+      "region": "Exposition Park",
+      "coordinates": [
+        34.01392,
+        -118.2878
+      ],
+      "role": "Los Angeles Memorial Coliseum"
+    },
+    "additional_locations": [],
+    "year_set": 1972,
+    "date": "1972-08-20",
+    "location_thesis": "A Memphis soul label filled the Coliseum for a dollar a ticket, seven years after the Watts riots.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Wattstax",
+      "genre": "Soul, gospel, funk",
+      "competition": "Wattstax",
+      "venue": "Los Angeles Memorial Coliseum",
+      "people": [
+        "Isaac Hayes",
+        "The Staple Singers",
+        "Rufus Thomas",
+        "Carla Thomas",
+        "Albert King",
+        "The Bar-Kays",
+        "Jesse Jackson",
+        "Kim Weston"
+      ],
+      "board": {
+        "top": "Los Angeles Coliseum",
+        "score": "WATTSTAX",
+        "bottom": "Los Angeles / 20 Aug 1972"
+      }
+    },
+    "facts": {
+      "historical_context": "Los Angeles in 1972, seven years after the 1965 Watts riots.",
+      "cultural_moment": "A Black-owned-label lineup and a Black audience filling the city’s biggest stadium.",
+      "why_it_matters": "One of the biggest gatherings of Black Americans of its time, kept on film."
+    },
+    "curator_notes": "Date, venue, 112,000 attendance, $1 reserved seats, Forrest Hamilton’s idea, Al Bell and the doubtful Coliseum managers, Jackson MC, Weston anthem, lineup, Mel Stuart / Wolper film with Pryor, premiere 4 Feb 1973, Golden Globe nomination, National Film Registry 2020, The Living Word over 220,000 copies (all Wikipedia). Read says ‘more than 100,000’ as the safer figure. Still to check: attendance with a second source; how much money it raised (not found); facts line ‘Black-owned label’ (Stax’s ownership in 1972 not checked) and ‘one of the biggest gatherings’ (not sourced) — editor may want to soften. Song: Respect Yourself, The Staple Singers, live at the Coliseum, from Wattstax: The Living Word.",
+    "read": [
+      "On 20 August 1972, Stax Records filled the Los Angeles Memorial Coliseum with more than 100,000 people for a day of soul, gospel and funk. Every seat was a dollar. Jesse Jackson hosted, Kim Weston sang the national anthem, and the Staple Singers, Rufus and Carla Thomas, Albert King, the Bar-Kays and Isaac Hayes played.",
+      "Stax was a record label from Memphis. Its West Coast director, Forrest Hamilton, came up with the idea: a benefit concert for the seventh anniversary of the Watts riots of 1965. The label’s president, Al Bell, wanted the biggest venue in town. The Coliseum’s managers doubted that a small Memphis label could fill it.",
+      "Mel Stuart filmed it, with Richard Pryor talking between the songs. The film, Wattstax, came out in February 1973 and was nominated for a Golden Globe. The live album, The Living Word, sold more than 220,000 copies, and in 2020 the film was added to the US National Film Registry."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "johnny-cash-folsom-1968",
+    "kind": "music",
+    "primary_location": {
+      "city": "Folsom",
+      "country": "USA",
+      "region": "California",
+      "coordinates": [
+        38.69361,
+        -121.15696
+      ],
+      "role": "Folsom State Prison"
+    },
+    "additional_locations": [],
+    "year_set": 1968,
+    "date": "1968-01-13",
+    "location_thesis": "Johnny Cash sang Folsom Prison Blues inside Folsom Prison, to the men locked up there.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Johnny Cash at Folsom Prison",
+      "genre": "Country",
+      "competition": "At Folsom Prison recording",
+      "venue": "Folsom State Prison",
+      "people": [
+        "Johnny Cash",
+        "June Carter",
+        "Carl Perkins",
+        "The Statler Brothers",
+        "The Tennessee Three"
+      ],
+      "board": {
+        "top": "Folsom State Prison",
+        "score": "FOLSOM PRISON BLUES",
+        "bottom": "Folsom, CA / 13 Jan 1968"
+      }
+    },
+    "facts": {
+      "historical_context": "January 1968. Cash was trying to put his career back on track.",
+      "cultural_moment": "A country star playing to an audience of prisoners, and recording it.",
+      "why_it_matters": "His first live album, a No. 1 country record, and the one he’s still best known for."
+    },
+    "curator_notes": "Date, two shows at 9:40am and 12:40pm, the second as a backup, Perkins, Statlers, June Carter, Tennessee Three, Bob Johnston, Folsom Prison Blues written around 1953 after Inside the Walls of Folsom Prison, Sun 1955, Greystone Chapel by Glen Sherley closing both shows, release May 1968, No. 1 country / No. 13 pop, two Grammys, 15 of 17 songs from the first show (Wikipedia: At Folsom Prison; History.com for the two shows). Still to check: where inside the prison (often called the cafeteria; one Fox News piece says so, with a wrong year); ‘in the Air Force’ (Wikipedia says ‘his unit’); facts line ‘still best known for’ is an opinion, editor may want to cut. Song: Folsom Prison Blues (Live at Folsom State Prison, January 1968), from At Folsom Prison.",
+    "read": [
+      "On 13 January 1968, Johnny Cash played two shows for the prisoners inside Folsom State Prison in California, one at 9:40 in the morning and one at 12:40. Both were recorded for a live album. The second was there in case the first didn’t work.",
+      "Cash had written Folsom Prison Blues around 1953, in the Air Force, after his unit watched a film called Inside the Walls of Folsom Prison. It came out on Sun Records in 1955. At Folsom, Carl Perkins and the Statler Brothers played too, June Carter sang duets with him, and the Tennessee Three backed him. Bob Johnston produced. Cash ended both shows with Greystone Chapel, a song written by a prisoner there, Glen Sherley.",
+      "At Folsom Prison came out in May 1968. It went to No. 1 on the US country albums chart and No. 13 on the pop chart. The live Folsom Prison Blues won a Grammy. Almost all of the album comes from the first show."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "michael-jackson-moonwalk-pasadena-1983",
+    "kind": "music",
+    "primary_location": {
+      "city": "Pasadena",
+      "country": "USA",
+      "region": "California",
+      "coordinates": [
+        34.14385,
+        -118.14427
+      ],
+      "role": "Pasadena Civic Auditorium, 300 East Green Street"
+    },
+    "additional_locations": [],
+    "year_set": 1983,
+    "date": "1983-03-25",
+    "location_thesis": "At Motown’s 25th birthday, in a civic theatre in Pasadena, Michael Jackson moonwalked in public for the first time.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Michael Jackson’s first moonwalk, Motown 25",
+      "genre": "Pop",
+      "competition": "Motown 25: Yesterday, Today, Forever",
+      "venue": "Pasadena Civic Auditorium",
+      "people": [
+        "Michael Jackson",
+        "The Jacksons",
+        "Berry Gordy"
+      ],
+      "board": {
+        "top": "Motown 25",
+        "score": "BILLIE JEAN",
+        "bottom": "Pasadena / 25 Mar 1983"
+      }
+    },
+    "facts": {
+      "historical_context": "Spring 1983. Thriller had come out a few months before.",
+      "cultural_moment": "A TV special about the past, and the one non-Motown song in it.",
+      "why_it_matters": "The first moonwalk, and the look he kept for Billie Jean for the rest of his career."
+    },
+    "curator_notes": "Taped 25 Mar 1983 at Pasadena Civic Auditorium, aired NBC 16 May 1983; said no at first, agreed after Gordy asked, on condition of a solo spot; Billie Jean the only non-Motown song, mid seven-week run at No. 1; first public moonwalk; fedora, sequinned jacket, glove; Jermaine back for the first time since 1975, Randy joined (Wikipedia: Motown 25). Date is the taping, which is the moment itself; the broadcast date is in the read. Still to check: viewer numbers (Wikipedia gives 47 million, 33.9 million and 18.9 million homes, so left out); Berry Gordy as Motown’s founder is from general knowledge; facts ‘Thriller had come out a few months before’ (Nov 1982, per Apple Music release date) not separately sourced. Song: Billie Jean, the Thriller album version, not the Motown 25 performance.",
+    "read": [
+      "On 25 March 1983, Motown taped a TV special for its 25th birthday at the Pasadena Civic Auditorium. Michael Jackson sang a medley with his brothers, then stayed on alone for Billie Jean. Partway through, he glided backwards across the stage while seeming to walk forwards. It was the first time he did the moonwalk in public.",
+      "He had said no to the show at first, feeling he had been on TV too much. He agreed after Berry Gordy, who started Motown, asked him himself, on the condition that he got a solo spot. Billie Jean wasn’t a Motown record, the only song in the show that wasn’t. In the medley, Jermaine sang with his brothers for the first time since leaving the group in 1975.",
+      "NBC showed it on 16 May 1983. Billie Jean was in the middle of seven weeks at No. 1 in America. When he sang it on stage after that, he kept the look from that night: the black fedora, the sequinned jacket and the single glove."
+    ],
+    "draft": true,
+    "read_draft": true
+  },
+  {
+    "id": "nirvana-unplugged-new-york-1993",
+    "kind": "music",
+    "primary_location": {
+      "city": "New York",
+      "country": "USA",
+      "region": "Hell’s Kitchen",
+      "coordinates": [
+        40.76664,
+        -73.98888
+      ],
+      "role": "Sony Music Studios, 460 West 54th Street"
+    },
+    "additional_locations": [],
+    "year_set": 1993,
+    "date": "1993-11-18",
+    "location_thesis": "A TV studio in Hell’s Kitchen, dressed with lilies and black candles, where Nirvana played quiet songs five months before Kurt Cobain died.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Nirvana, MTV Unplugged",
+      "genre": "Rock",
+      "competition": "MTV Unplugged",
+      "venue": "Sony Music Studios",
+      "people": [
+        "Kurt Cobain",
+        "Krist Novoselic",
+        "Dave Grohl",
+        "Pat Smear",
+        "Lori Goldston",
+        "Cris Kirkwood",
+        "Curt Kirkwood"
+      ],
+      "board": {
+        "top": "MTV Unplugged",
+        "score": "NIRVANA",
+        "bottom": "New York / 18 Nov 1993"
+      }
+    },
+    "read": [
+      "On 18 November 1993, Nirvana filmed an episode of MTV Unplugged at Sony Music Studios on West 54th Street in Manhattan. They played 14 songs in one take, with no retakes. MTV showed it a month later, on 16 December.",
+      "Kurt Cobain asked for the stage to be set with stargazer lilies, black candles and a chandelier, like a funeral. The band skipped most of their hits. Six of the songs were covers, including David Bowie’s The Man Who Sold the World and an old folk song, Where Did You Sleep Last Night, in Lead Belly’s version. Pat Smear played guitar and Lori Goldston played cello. Cris and Curt Kirkwood of the Meat Puppets joined them for three Meat Puppets songs.",
+      "Cobain died in April 1994. The recording came out as an album that November and went straight to number one in the US, selling 310,500 copies in its first week. It won a Grammy in 1996, the only one Nirvana ever won."
+    ],
+    "facts": {
+      "historical_context": "Late 1993: In Utero was out and Nirvana were touring it.",
+      "cultural_moment": "A loud band, playing quietly, mostly other people’s songs, on a stage set like a funeral.",
+      "why_it_matters": "The last big document of Cobain, released after his death."
+    },
+    "curator_notes": "Date, 14 songs in one take, six covers, Kirkwoods on three songs, lilies/candles/chandelier, aired 16 Dec 1993, released 1 Nov 1994, No. 1 with 310,500 first week, 1996 Grammy (Wikipedia; Rolling Stone on no retakes). Address 460 W 54th St at 10th Ave (Wikipedia, Sony Music Studios article); the studio closed in 2007. Pinned at 460 West 54th Street (Nominatim). Song: Where Did You Sleep Last Night (Live Acoustic), from MTV Unplugged in New York, a recording of this taping. Still to check: whether the building still stands (one weak source says it was demolished for flats); the ‘like a funeral’ exchange is from producer Alex Coletti’s account, paraphrased here.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "prince-super-bowl-miami-gardens-2007",
+    "kind": "music",
+    "primary_location": {
+      "city": "Miami Gardens",
+      "country": "USA",
+      "region": "Florida",
+      "coordinates": [
+        25.9579,
+        -80.23885
+      ],
+      "role": "Dolphin Stadium, now Hard Rock Stadium"
+    },
+    "additional_locations": [],
+    "year_set": 2007,
+    "date": "2007-02-04",
+    "location_thesis": "Prince played Purple Rain in an open stadium in Miami during the first rainstorm at a Super Bowl halftime show.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Prince at the Super Bowl",
+      "genre": "Rock, funk",
+      "competition": "Super Bowl XLI halftime show",
+      "venue": "Dolphin Stadium",
+      "people": [
+        "Prince",
+        "The New Power Generation",
+        "Florida A&M Marching 100"
+      ],
+      "board": {
+        "top": "Super Bowl XLI",
+        "score": "PURPLE RAIN",
+        "bottom": "Miami Gardens / 4 Feb 2007"
+      }
+    },
+    "read": [
+      "On 4 February 2007, Prince played the halftime show at Super Bowl XLI, at Dolphin Stadium in Miami Gardens, Florida. It had been raining all day. During the last song, Purple Rain, it poured.",
+      "The stage was built in the shape of his symbol. He played for about 12 minutes with his band, the New Power Generation, and the Florida A&M University Marching 100, whose members had been told only about a month before and kept it quiet. He mixed his own songs with other people’s: Proud Mary, All Along the Watchtower and the Foo Fighters’ Best of You. For the Purple Rain solo, a sheet rose up and his shadow was thrown onto it.",
+      "It was the first time it had rained during a halftime show. Playing electric guitars on a wet stage was a real risk. Rolling Stone, Billboard and others have since ranked it the best Super Bowl halftime show of all time."
+    ],
+    "facts": {
+      "historical_context": "A Super Bowl in Miami, with rain all day.",
+      "cultural_moment": "A guitar solo in the rain in front of a stadium and a TV audience.",
+      "why_it_matters": "The halftime show most often named as the best."
+    },
+    "curator_notes": "Date, venue, setlist, about 12 minutes, love-symbol stage, FAMU Marching 100 told about a month before, first rain during a halftime show, silhouette on a sheet, rankings (Rolling Stone, CBS Sports, Billboard, Vulture) (Wikipedia, Super Bowl XLI halftime show). Pinned at the stadium, now Hard Rock Stadium (Nominatim). Song: Purple Rain, original 1984 album version, not the halftime performance. Still to check: TV audience figure (left out); claim that Prince asked for more rain is reported but not confirmed, left out.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "beyonce-coachella-indio-2018",
+    "kind": "music",
+    "primary_location": {
+      "city": "Indio",
+      "country": "USA",
+      "region": "California",
+      "coordinates": [
+        33.67598,
+        -116.23723
+      ],
+      "role": "Empire Polo Club, Coachella main stage"
+    },
+    "additional_locations": [],
+    "year_set": 2018,
+    "date": "2018-04-14",
+    "location_thesis": "The Coachella main stage in the desert, turned into an HBCU homecoming by the first Black woman to headline the festival.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Beyoncé at Coachella",
+      "genre": "Pop, R&B",
+      "competition": "Coachella",
+      "venue": "Empire Polo Club",
+      "people": [
+        "Beyoncé",
+        "Kelly Rowland",
+        "Michelle Williams",
+        "Jay-Z",
+        "Solange"
+      ],
+      "board": {
+        "top": "Coachella",
+        "score": "HOMECOMING",
+        "bottom": "Indio / 14 Apr 2018"
+      }
+    },
+    "read": [
+      "On 14 April 2018, Beyoncé headlined Coachella, at the Empire Polo Club in Indio, California. She was the first Black woman to headline the festival. She had been booked for 2017 but pulled out when doctors raised concerns about her pregnancy with twins.",
+      "The show was built around the homecoming weekends of historically Black colleges and universities, known as HBCUs. She brought a full marching band, majorettes, a step show and dancers dressed as pledges. Early in the set she sang Lift Every Voice and Sing, often called the Black national anthem. Kelly Rowland and Michelle Williams joined her as Destiny’s Child, and Jay-Z and her sister Solange came on too. She played the whole show again the next Saturday.",
+      "The live stream drew 458,000 viewers at once, the most for any Coachella set. A year later, on 17 April 2019, Netflix released the film of it, Homecoming, which won the Grammy for Best Music Film."
+    ],
+    "facts": {
+      "historical_context": "No Black woman had headlined Coachella before.",
+      "cultural_moment": "A Black college homecoming, marching band and all, on the main stage of a desert rock festival.",
+      "why_it_matters": "People called the festival Beychella, and the film made the show reach far beyond the desert."
+    },
+    "curator_notes": "First Black woman to headline, 2017 postponement over twin pregnancy, HBCU theme, marching band, majorettes, step show, Lift Every Voice and Sing, guests, second weekend 21 April, 458,000 concurrent stream viewers, Netflix 17 April 2019, Grammy for Best Music Film (Wikipedia, Homecoming: A Film by Beyoncé). Pinned at the Empire Polo Club (Nominatim). Song: Formation (Homecoming Live); the live album draws on both weekends, so this may not be the 14 April performance. Still to check: size of the band and cast (left out); the ‘41 million total viewers’ figure (left out).",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "kendrick-lamar-super-bowl-new-orleans-2025",
+    "kind": "music",
+    "primary_location": {
+      "city": "New Orleans",
+      "country": "USA",
+      "region": "Louisiana",
+      "coordinates": [
+        29.95105,
+        -90.08231
+      ],
+      "role": "Caesars Superdome"
+    },
+    "additional_locations": [],
+    "year_set": 2025,
+    "date": "2025-02-09",
+    "location_thesis": "Kendrick Lamar played the Super Bowl halftime show in the Superdome a week after Not Like Us won five Grammys.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Kendrick Lamar at the Super Bowl",
+      "genre": "Hip hop",
+      "competition": "Super Bowl LIX halftime show",
+      "venue": "Caesars Superdome",
+      "people": [
+        "Kendrick Lamar",
+        "SZA",
+        "Samuel L. Jackson",
+        "Serena Williams",
+        "Mustard"
+      ],
+      "board": {
+        "top": "Super Bowl LIX",
+        "score": "NOT LIKE US",
+        "bottom": "New Orleans / 9 Feb 2025"
+      }
+    },
+    "read": [
+      "On 9 February 2025, Kendrick Lamar played the halftime show at Super Bowl LIX, at the Caesars Superdome in New Orleans. He came out of a 1980s Buick GNX onto a stage laid out like part of a PlayStation controller.",
+      "Samuel L. Jackson played Uncle Sam, stepping in between songs to comment on the show. SZA sang Luther and All the Stars with him. A week earlier, Not Like Us, his song aimed at Drake, had won five Grammys, including Record and Song of the Year. He teased it early, joking that the other side loved to sue, then played it near the end. Serena Williams, who is also from Compton, danced on stage during it. One line was cut from the broadcast, and the crowd sang a later one for him.",
+      "The show averaged 133.5 million viewers in the US, the most for any halftime show, beating Michael Jackson’s from 1993. It later won the Emmy for Outstanding Variety Special (Live)."
+    ],
+    "facts": {
+      "historical_context": "Months after the Kendrick–Drake feud of 2024, with Not Like Us the biggest song of the year.",
+      "cultural_moment": "A diss track played to the largest halftime audience ever.",
+      "why_it_matters": "The most-watched halftime show in the US."
+    },
+    "curator_notes": "Date, venue, Buick GNX, PlayStation-controller stage, Uncle Sam, SZA songs, Serena Williams from Compton, the ‘love to sue’ tease, censored line, 133.5 million, Emmy (Wikipedia, Super Bowl LIX halftime show). Five Grammys on 2 Feb 2025 incl. Record and Song of the Year (CBS Sports, Hollywood Reporter, Stereogum). Pinned at the Caesars Superdome (Nominatim). Song: Not Like Us, the single, not the halftime performance. Still to check: the game result (Eagles–Chiefs) is not in the read; ‘Drake’ is named because the song is widely reported as a diss of him.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "fela-kalakuta-lagos-1977",
+    "kind": "music",
+    "primary_location": {
+      "city": "Lagos",
+      "country": "Nigeria",
+      "region": "Mushin",
+      "coordinates": [
+        6.52186,
+        3.35641
+      ],
+      "role": "Kalakuta Republic, Agege Motor Road, Idi-Oro"
+    },
+    "additional_locations": [],
+    "year_set": 1977,
+    "date": "1977-02-18",
+    "location_thesis": "Fela Kuti’s compound in Lagos, which he declared independent of the military state, burned by about a thousand soldiers after Zombie.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "The raid on Kalakuta",
+      "genre": "Afrobeat",
+      "competition": "Kalakuta Republic",
+      "venue": "Kalakuta Republic, Agege Motor Road",
+      "people": [
+        "Fela Kuti",
+        "Funmilayo Ransome-Kuti",
+        "Africa 70"
+      ],
+      "board": {
+        "top": "Kalakuta Republic",
+        "score": "ZOMBIE",
+        "bottom": "Lagos / 18 Feb 1977"
+      }
+    },
+    "read": [
+      "On 18 February 1977, about a thousand soldiers stormed the Kalakuta Republic, Fela Kuti’s compound on Agege Motor Road in Lagos. They beat him badly, threw his mother from a second-floor window and burned the place down, with his studio, instruments and master tapes inside.",
+      "Fela had declared the compound independent from Nigeria’s military government after he came back from America in 1970. It was home to his band, Africa 70, and his family. His record Zombie mocked soldiers as people who follow orders without thinking. It was a hit with the public, and the army was angry about it.",
+      "His mother, Funmilayo Ransome-Kuti, never recovered and died in April 1978, aged 77. Fela carried her coffin to Dodan Barracks, where the head of state lived, and wrote Coffin for Head of State and Unknown Soldier about it. In 2025, Zombie became the first Nigerian album in the Grammy Hall of Fame."
+    ],
+    "facts": {
+      "historical_context": "Nigeria under military rule, with General Obasanjo as head of state.",
+      "cultural_moment": "A musician who sang against soldiers, and the soldiers who came for him.",
+      "why_it_matters": "It cost Fela his home and his mother, and he kept writing about it."
+    },
+    "curator_notes": "Raid on 18 Feb 1977 with about 1,000 soldiers (Al Jazeera, Wikipedia); mother thrown from a second-storey window, died 13 April 1978 aged 77 (Wikipedia, Al Jazeera, which gives 76 at the time of the raid); studio, instruments, tapes destroyed; coffin to Dodan Barracks; songs Coffin for Head of State and Unknown Soldier; 2025 Grammy Hall of Fame (Wikipedia: Fela Kuti, Zombie album). Address 14 Agege Motor Road, Idi-Oro, Mushin (Wikipedia, Kalakuta Republic). Pinned at Idi-Oro, Mushin, where Agege Motor Road runs (Nominatim found the neighbourhood, not the building), so the pin is approximate. Song: Zombie, the 1976 studio recording, not tied to the day. Still to check: Zombie’s release date (Wikipedia gives Nigeria 1976, UK 1977, so the read avoids a date); the exact spot of 14 Agege Motor Road; the Kalakuta Museum opened in 2012 is at a different site (Fela’s later house in Ikeja), not this one, unconfirmed.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "buena-vista-social-club-havana-1996",
+    "kind": "music",
+    "primary_location": {
+      "city": "Havana",
+      "country": "Cuba",
+      "region": "Centro Habana",
+      "coordinates": [
+        23.13702,
+        -82.36628
+      ],
+      "role": "EGREM studios, Calle San Miguel 410"
+    },
+    "additional_locations": [],
+    "year_set": 1996,
+    "date": "1996",
+    "location_thesis": "An old studio on Calle San Miguel in Centro Habana, where a group of older son musicians recorded an album in about a week.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Buena Vista Social Club",
+      "genre": "Son cubano",
+      "competition": "Buena Vista Social Club",
+      "venue": "EGREM studios, Calle San Miguel",
+      "people": [
+        "Compay Segundo",
+        "Ibrahim Ferrer",
+        "Rubén González",
+        "Omara Portuondo",
+        "Eliades Ochoa",
+        "Ry Cooder",
+        "Juan de Marcos González"
+      ],
+      "board": {
+        "top": "EGREM, Havana",
+        "score": "CHAN CHAN",
+        "bottom": "Centro Habana / Mar 1996"
+      },
+      "date_label": "Recorded"
+    },
+    "read": [
+      "In March 1996, a group of Cuban musicians met at the EGREM studios on Calle San Miguel in Centro Habana to record an album. It took about a week.",
+      "It wasn’t the plan. Nick Gold of the London label World Circuit had booked the studio for a session with musicians from Mali, but their visas didn’t arrive. So the American guitarist Ry Cooder and the Cuban bandleader Juan de Marcos González gathered older Cuban musicians who played son, a traditional Cuban style: Compay Segundo, Ibrahim Ferrer, Rubén González, Omara Portuondo and Eliades Ochoa. The studio is in an old building dating back to the 1940s, and the engineer loved how the room sounded.",
+      "The album came out in 1997 and won a Grammy. It has sold more than eight million copies. In 1998 the group played Carnegie Hall in New York, and Wim Wenders filmed it for his 1999 documentary."
+    ],
+    "facts": {
+      "historical_context": "Havana in the mid-1990s, and a studio that had been recording Cuban music for decades.",
+      "cultural_moment": "A session planned for one group of musicians that became a record by another.",
+      "why_it_matters": "It took Cuban son to listeners around the world."
+    },
+    "curator_notes": "March 1996 at EGREM, Ry Cooder producing, Juan de Marcos González, Nick Gold/World Circuit, the Malian musicians’ visas, released 1997, 1998 Grammy, 8 million+ sold, Carnegie Hall 1998, Wenders 1999 (Wikipedia, album article). Address Calle San Miguel 410, Centro Habana, studios called Areíto (Wikipedia, EGREM; Sound On Sound). Engineer Jerry Boys on the room’s sound (RedShark News). Pinned at San Miguel 410 (Nominatim, listed as El Jelengue de Areíto). Date field is the year only because the day isn’t known; date_label ‘Recorded’. Song: Chan Chan, the album version recorded in these sessions. Still to check: length of sessions (six days per Wikipedia, seven per another source; read says ‘about a week’); the studio’s age (1940s per NPR/Wikipedia, 1950s per RedShark) — read says ‘dating back to the 1940s’, could soften. Musicians’ ages left out (not checked).",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "amy-winehouse-glastonbury-pilton-2008",
+    "kind": "music",
+    "primary_location": {
+      "city": "Pilton",
+      "country": "UK",
+      "region": "Somerset",
+      "coordinates": [
+        51.15555,
+        -2.58637
+      ],
+      "role": "Pyramid Stage, Worthy Farm"
+    },
+    "additional_locations": [],
+    "year_set": 2008,
+    "date": "2008-06-28",
+    "location_thesis": "The Pyramid Stage at Worthy Farm, where Amy Winehouse played just before Jay-Z on the Saturday night.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Amy Winehouse at Glastonbury",
+      "genre": "Soul, jazz",
+      "competition": "Glastonbury Festival",
+      "venue": "Pyramid Stage, Worthy Farm",
+      "people": [
+        "Amy Winehouse"
+      ],
+      "board": {
+        "top": "Glastonbury",
+        "score": "AMY WINEHOUSE",
+        "bottom": "Pilton / 28 Jun 2008"
+      }
+    },
+    "read": [
+      "On Saturday 28 June 2008, Amy Winehouse played the Pyramid Stage at Glastonbury, on Worthy Farm in Somerset. She went on at quarter past nine, just before Jay-Z closed the night. The evening before, she had sung in Hyde Park for Nelson Mandela’s 90th birthday.",
+      "Back to Black had come out in 2006, and that February she had won five Grammys. She was also in the papers every day, and her husband was in prison. She opened with Addicted and played 14 songs, including Back to Black, Love Is a Losing Game and covers of the Specials and Sam Cooke. She finished with Rehab, down in the photographers’ pit, and was filmed lashing out at someone in the crowd.",
+      "Reviews split. One called it close to shambolic. Another said she owned the night. Three years later, on 23 July 2011, she died at home in Camden, aged 27."
+    ],
+    "facts": {
+      "historical_context": "Summer 2008, at the height of both her fame and the tabloid coverage of her life.",
+      "cultural_moment": "A singer at her peak and at her most fragile, on the biggest stage in Britain.",
+      "why_it_matters": "One of the last big festival sets she played, and one of the most argued about."
+    },
+    "curator_notes": "Saturday 28 June 2008, Pyramid Stage, 21:15 (V&A Performing Glastonbury archive); before Jay-Z (eFestivals); Mandela 90th the day before, five Grammys Feb 2008, death 23 July 2011 in Camden aged 27 (Wikipedia); 14-song setlist, Rehab in the photographers’ pit, NME says no police complaint (Tone Deaf); ‘shambolic’ (Gigwise); husband in prison (Gigwise); positive review (PopMatters). Pinned at the Pyramid Stage (Nominatim). Song: Rehab, album version from Back to Black, not from Glastonbury; no Glastonbury 2008 recording found on Apple Music. Still to check: her age is left out (not checked); ‘lashing out’ is used because sources differ on whether it was a punch.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "biggie-ready-to-die-brooklyn-1994",
+    "kind": "music",
+    "primary_location": {
+      "city": "New York",
+      "country": "USA",
+      "region": "Clinton Hill, Brooklyn",
+      "coordinates": [
+        40.68353,
+        -73.9641
+      ],
+      "role": "226 St. James Place"
+    },
+    "additional_locations": [],
+    "year_set": 1994,
+    "date": "1994-09-13",
+    "location_thesis": "The apartment on St. James Place in Clinton Hill where Christopher Wallace grew up, the “one-room shack” in Juicy.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "The Notorious B.I.G., Ready to Die",
+      "genre": "Hip hop",
+      "competition": "Ready to Die",
+      "venue": "226 St. James Place",
+      "people": [
+        "The Notorious B.I.G.",
+        "Sean Combs",
+        "Voletta Wallace"
+      ],
+      "board": {
+        "top": "Ready to Die",
+        "score": "JUICY",
+        "bottom": "Clinton Hill / 1994"
+      },
+      "date_label": "Released"
+    },
+    "read": [
+      "The Notorious B.I.G. released his first album, Ready to Die, on 13 September 1994. He was Christopher Wallace, 22, and he had grown up in a third-floor apartment at 226 St. James Place in Clinton Hill, Brooklyn, with his mother, Voletta.",
+      "As a boy he spent his time around the corner on Fulton Street, where he started selling drugs. In 1991 he made a demo tape. DJ Mister Cee passed it on to The Source, which put him in its Unsigned Hype column in March 1992, and Sean Combs signed him. The album was recorded in Manhattan studios in 1993 and 1994. On Juicy, built on a sample of Mtume’s Juicy Fruit, he calls the apartment a “one-room shack”. His mother later said it was actually roomy.",
+      "Big Poppa and One More Chance both went top ten, and the album is six times platinum in the US. He was shot dead in Los Angeles on 9 March 1997, aged 24. In 2019 the corner of St. James Place and Fulton Street was named after him."
+    ],
+    "facts": {
+      "historical_context": "New York hip hop in the mid-1990s, with Bad Boy just starting out.",
+      "cultural_moment": "A Brooklyn kid’s life story, from the corner to the charts, on one album.",
+      "why_it_matters": "The record that made Biggie, and the block he named in it."
+    },
+    "curator_notes": "Release date 13 Sept 1994, Bad Boy, recorded at the Hit Factory and D&D Studios 1993–94, Juicy samples Mtume’s Juicy Fruit, Big Poppa No. 6 and One More Chance No. 2, six times platinum (Wikipedia, Ready to Die). Born 21 May 1972, Clinton Hill, Fulton Street, demo with DJ 50 Grand, Mister Cee, Unsigned Hype March 1992, death 9 March 1997 aged 24, 2019 corner renaming (Wikipedia, The Notorious B.I.G.). 226 St. James Place, third floor, with Voletta; ‘one-room shack’; mother said it was spacious (StreetEasy, Complex, 6sqft and others). Pinned at 226 St. James Place (Nominatim). Song: Juicy, original album version. Still to check: the date is a release date, so date_label is ‘Released’; Combs first signed him to Uptown, then Bad Boy — read simplifies to ‘signed him’.",
+    "read_draft": true,
+    "draft": true
   }
 ]

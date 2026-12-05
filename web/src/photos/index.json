@@ -19,6 +19,17 @@
     "width": 1280,
     "height": 827
   },
+  "cathy-freeman-sydney-2000": {
+    "file": "Cathy Freeman 2000 olympics.jpg",
+    "caption": "Cathy Freeman on the track after the 400 metres final, 25 September 2000. Photo: Ian @ ThePaperboy.com, CC BY-SA 2.0",
+    "focus": "40% 40%",
+    "author": "Ian @ ThePaperboy.com",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cathy_Freeman_2000_olympics.jpg",
+    "width": 408,
+    "height": 600
+  },
   "dani-alves-banana-villarreal-2014": {
     "file": "El Madrigal Stadium 02.jpg",
     "caption": "El Madrigal, Villarreal",
@@ -59,6 +70,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:2005_Champions_League_trophy_in_Anfield_museum.jpg",
     "width": 902,
     "height": 1858
+  },
+  "jackie-robinson-brooklyn-1947": {
+    "file": "Jackie Robinson in 1947.jpg",
+    "caption": "Jackie Robinson with the Brooklyn Dodgers, April 1947. Photo: John Rooney",
+    "focus": "50% 30%",
+    "author": "John Rooney",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jackie_Robinson_in_1947.jpg",
+    "width": 1280,
+    "height": 1686
   },
   "jesse-owens-berlin-1936": {
     "file": "Luz Long and Jesse Owens.png",

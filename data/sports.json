@@ -548,5 +548,771 @@
     ],
     "read_draft": true,
     "draft": true
+  },
+  {
+    "id": "ali-flame-atlanta-1996",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Atlanta",
+      "country": "United States",
+      "region": "Centennial Olympic Stadium",
+      "coordinates": [
+        33.73553,
+        -84.38865
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1996,
+    "date": "1996-07-19",
+    "location_thesis": "The opening ceremony of the 1996 Olympics in Atlanta, where the last person to carry the torch was kept secret until he stepped out.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Muhammad Ali lights the Olympic flame",
+      "sport": "Olympics",
+      "competition": "Summer Olympics",
+      "venue": "Centennial Olympic Stadium",
+      "people": [
+        "Muhammad Ali",
+        "Janet Evans"
+      ],
+      "board": {
+        "top": "Atlanta 1996",
+        "score": "Opening ceremony",
+        "bottom": "Centennial Olympic Stadium / 19 Jul 1996"
+      }
+    },
+    "facts": {
+      "historical_context": "Ali won Olympic boxing gold in Rome in 1960, aged 18. He made public in 1984 that he had Parkinson’s syndrome.",
+      "cultural_moment": "With his left hand shaking, Ali lit the wick that carried the flame up to the cauldron, in front of a crowd that hadn’t known it would be him.",
+      "why_it_matters": "One of the best-remembered opening ceremony moments, watched by an estimated 3.6 billion people."
+    },
+    "read": [
+      "On the night of 19 July 1996, at the opening ceremony of the Atlanta Olympics, the swimmer Janet Evans ran the torch up a long ramp at the north end of Centennial Olympic Stadium. Waiting at the top was Muhammad Ali.",
+      "Ali had won Olympic gold in Rome in 1960, aged 18. In 1984 he had made public that he had Parkinson’s syndrome, and his left hand shook as he held the torch. He leaned over to light a wick that was carried up a wire to the cauldron above. It was slow to catch, and he held the torch steady until it did. The organisers had kept his name secret; only a handful of people knew.",
+      "The ceremony was watched by an estimated 3.6 billion people. Later in the Games, at the men’s basketball final, the IOC president Juan Antonio Samaranch gave Ali a replacement for his 1960 gold medal. Ali had said he threw the first one into the Ohio River, though friends later disputed that. The stadium became Turner Field, home of the Atlanta Braves, and is now Georgia State University’s football ground."
+    ],
+    "curator_notes": "Date, Evans, ramp at north end, 85,600 attendance, 3.6 billion viewers (Wikipedia: 1996 Summer Olympics opening ceremony, Olympics.com torch relay). Left hand shaking, wick lifted by a wire (Deseret News, 20 Jul 1996). Slow to light, held steady, secret known to few, replacement medal from Samaranch at the USA–Yugoslavia basketball final (Muhammad Ali Center). Parkinson’s made public 1984, Ohio River story disputed (Wikipedia: Muhammad Ali). Stadium history (Wikipedia: Center Parc Stadium). Pinned at Center Parc Stadium, the same structure, rebuilt. Still to check: Deseret says Evander Holyfield brought the torch into the stadium before Evans; attendance given as 83,000 (Deseret) vs 85,600 (Wikipedia), so no crowd figure in the read.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "jackie-robinson-brooklyn-1947",
+    "kind": "sport",
+    "primary_location": {
+      "city": "New York",
+      "country": "United States",
+      "region": "Ebbets Field (site), Brooklyn",
+      "coordinates": [
+        40.66494,
+        -73.95813
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1947,
+    "date": "1947-04-15",
+    "location_thesis": "Opening day of the 1947 season at Ebbets Field in Brooklyn, where the major leagues’ colour line was broken. The ballpark is gone; apartment blocks stand on the site.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Jackie Robinson’s first game",
+      "sport": "Baseball",
+      "competition": "Major League Baseball",
+      "venue": "Ebbets Field",
+      "people": [
+        "Jackie Robinson",
+        "Branch Rickey"
+      ],
+      "board": {
+        "top": "Opening day 1947",
+        "score": "BRO 5–3 BOS",
+        "bottom": "Ebbets Field / 15 Apr 1947"
+      }
+    },
+    "facts": {
+      "historical_context": "Major League Baseball had no Black players in the 20th century before 1947. Black players played in the Negro leagues.",
+      "cultural_moment": "Robinson started at first base for the Brooklyn Dodgers on opening day, in front of 26,623 people, more than 14,000 of them Black.",
+      "why_it_matters": "It ended segregation in the major leagues. In 1997 every team retired his number, 42."
+    },
+    "read": [
+      "On 15 April 1947, opening day of the baseball season, Jackie Robinson played first base for the Brooklyn Dodgers against the Boston Braves at Ebbets Field. He was the first Black player in the major leagues in the modern era. Of the 26,623 people in the ground, more than 14,000 were Black.",
+      "Branch Rickey, who ran the Dodgers, had been scouting the Negro leagues. When they met in August 1945, he told Robinson he needed a player with “guts enough not to fight back.” Robinson spent 1946 with the club’s farm team, the Montreal Royals.",
+      "He didn’t get a hit that day, but he reached base on an error and scored the winning run in a 5–3 win. At the end of the season he was named the first Rookie of the Year. In 1997 every major league team retired his number, 42. The Dodgers left for Los Angeles after 1957, and Ebbets Field was knocked down in 1960. Apartment blocks stand on the site now."
+    ],
+    "curator_notes": "Date, opponent, first base, 26,623 attendance with 14,000+ Black, 5–3, no hit but scored winning run, Rickey quote and Aug 1945 meeting, Montreal 1946, first Rookie of the Year, 42 retired 1997 (Wikipedia: Jackie Robinson; SABR Games Project; History.com). Ebbets Field at 55 Sullivan Place, Dodgers left after 1957, demolition began 23 Feb 1960, Ebbets Field Apartments opened 1962 (Wikipedia: Ebbets Field). Pinned at the Ebbets Field Apartments (Nominatim), matching Wikipedia’s stadium coordinates. Photo: John Rooney, 11 Apr 1947, public domain per Commons. Still to check: “first Black player in the modern era” wording, since Moses Fleetwood Walker played in 1884.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "mandela-springbok-johannesburg-1995",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "region": "Ellis Park Stadium",
+      "coordinates": [
+        -26.19748,
+        28.06077
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1995,
+    "date": "1995-06-24",
+    "location_thesis": "The 1995 Rugby World Cup final at Ellis Park, a year after South Africa’s first democratic election, where the new president wore the shirt of a team long tied to apartheid.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Mandela in the Springbok shirt",
+      "sport": "Rugby union",
+      "competition": "Rugby World Cup",
+      "venue": "Ellis Park Stadium",
+      "people": [
+        "Nelson Mandela",
+        "François Pienaar",
+        "Joel Stransky",
+        "Chester Williams"
+      ],
+      "board": {
+        "top": "Rugby World Cup 1995",
+        "score": "RSA 15–12 NZL",
+        "bottom": "Final (a.e.t.) / Ellis Park"
+      }
+    },
+    "facts": {
+      "historical_context": "Mandela was freed in 1990 after 27 years in prison and became South Africa’s first Black head of state in 1994.",
+      "cultural_moment": "He wore the Springbok shirt and cap, symbols of the white game, with the captain’s number 6 on his back.",
+      "why_it_matters": "It is remembered as one of the first big moments of the new South Africa."
+    },
+    "read": [
+      "On 24 June 1995, South Africa played New Zealand in the Rugby World Cup final at Ellis Park in Johannesburg. Before kick-off, President Nelson Mandela went into the South African changing room wearing a green Springbok shirt with the number 6 on the back, the number of the captain, François Pienaar.",
+      "Mandela had been freed in 1990 after 27 years in prison, and in 1994 he became the country’s first Black head of state. For many South Africans the Springbok stood for a white man’s game and for the government that had locked him up. It was the first World Cup South Africa had played in. Chester Williams was the only player of colour in the team.",
+      "The final was the first to go to extra time. Joel Stransky scored all of South Africa’s points, and his drop goal won it 15–12. Mandela, still in the shirt and cap, handed the Webb Ellis Cup to Pienaar. Afterwards Pienaar said the team had not had the support of the 63,000 in the ground that day, but of the whole country."
+    ],
+    "curator_notes": "Date, venue, 15–12 a.e.t., first final to need extra time, Stransky all 15 points, Mandela in No. 6 shirt and cap presenting the cup (Wikipedia: 1995 Rugby World Cup final). Changing-room visit, first World Cup SA played in, Williams the only player of colour (World Rugby). Springbok as symbol of ‘the white man’s game and the regime’, Pienaar’s 63,000 quote (Irish Times). Release 1990, 27 years, first Black head of state 1994 (Wikipedia: Nelson Mandela). Still to check: Pienaar’s quote is paraphrased; Irish Times gives ‘42 million’, other retellings ‘43 million’, so the number was left out. Attendance given as 59,870 and 65,000 on Wikipedia. Crowd chant (‘Nelson!’ or ‘Mandela!’) not confirmed; left out. Stadium now called Emirates Airline Park (Nominatim result ‘Emirates Park’).",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "cathy-freeman-sydney-2000",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Sydney",
+      "country": "Australia",
+      "region": "Stadium Australia, Sydney Olympic Park",
+      "coordinates": [
+        -33.84711,
+        151.06338
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2000,
+    "date": "2000-09-25",
+    "location_thesis": "The women’s 400 metres final at the Sydney Olympics, won by an Aboriginal Australian who had lit the cauldron ten days before.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Cathy Freeman wins the 400 m",
+      "sport": "Athletics",
+      "competition": "Summer Olympics",
+      "venue": "Stadium Australia",
+      "people": [
+        "Cathy Freeman",
+        "Lorraine Graham",
+        "Katharine Merry"
+      ],
+      "board": {
+        "top": "Sydney 2000",
+        "score": "49.11",
+        "bottom": "400 m / Freeman · Graham · Merry"
+      }
+    },
+    "facts": {
+      "historical_context": "Freeman was world number one and unbeaten over 400 metres in 2000, and had lit the Olympic cauldron at the opening ceremony.",
+      "cultural_moment": "After the race she sat on the track, then ran a lap carrying the Aboriginal and Australian flags together.",
+      "why_it_matters": "She became only the second Aboriginal Olympic champion, after Nova Peris in 1996."
+    },
+    "read": [
+      "On 25 September 2000, Cathy Freeman ran the 400 metres final at the Sydney Olympics in front of about 112,000 people at Stadium Australia. She wore a full-length green bodysuit. She won in 49.11 seconds, 0.47 ahead of Lorraine Graham of Jamaica, with Katharine Merry of Britain third.",
+      "Freeman is Aboriginal. Ten days earlier she had been the last torchbearer at the opening ceremony and lit the Olympic cauldron. She came into the final as world number one, unbeaten over 400 metres all year, and the expectation on her was heavy.",
+      "After the line she sat down on the track and pulled off her shoes. Then she ran a lap carrying both the Aboriginal and the Australian flags. She was only the second Aboriginal Olympic champion, after the hockey player Nova Peris in 1996. The stadium is now called Accor Stadium and still stands at Sydney Olympic Park."
+    ],
+    "curator_notes": "Date, 112,000 crowd, 49.11, 0.47 margin, sat and pulled off shoes, world No. 1 unbeaten in 2000 (World Athletics heritage feature). Graham silver, Merry bronze (Wikipedia: women’s 400 m at 2000 Olympics). Victory lap with both flags, second Aboriginal Olympic champion after Nova Peris (Wikipedia: Cathy Freeman). Cauldron at the opening ceremony on 15 Sep, bodysuit (Olympics.com, NFSA). Accor Stadium name (Wikipedia: Stadium Australia). Photo: Ian @ ThePaperboy.com, CC BY-SA 2.0, taken 25 Sep 2000; shows her at the finish area in the hooded suit, clock 20:09. Still to check: suit colour described as green and white (Olympics.com) or green and silver (NFSA), so only ‘green’ in the read. Graham listed as ‘Lorraine Fenton’ in one Wikipedia table (later married name).",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "miracle-on-ice-lake-placid-1980",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Lake Placid",
+      "country": "United States",
+      "region": "Olympic Center (Herb Brooks Arena)",
+      "coordinates": [
+        44.28327,
+        -73.98563
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1980,
+    "date": "1980-02-22",
+    "location_thesis": "A Winter Olympics ice hockey game in a small town in upstate New York, between a team of American college players and the Soviet Union, during the Cold War.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Miracle on Ice",
+      "sport": "Ice hockey",
+      "competition": "Winter Olympics",
+      "venue": "Olympic Center",
+      "people": [
+        "Herb Brooks",
+        "Mike Eruzione",
+        "Jim Craig",
+        "Mark Johnson"
+      ],
+      "board": {
+        "top": "Lake Placid 1980",
+        "score": "USA 4–3 URS",
+        "bottom": "Medal round / 22 Feb 1980"
+      }
+    },
+    "facts": {
+      "historical_context": "The Soviet Union had invaded Afghanistan in December 1979, and President Carter was weighing a boycott of the Moscow Summer Olympics.",
+      "cultural_moment": "A team of mostly college players, the youngest the US had sent, came from behind to beat the Soviet team.",
+      "why_it_matters": "Al Michaels’s call, “Do you believe in miracles? Yes!”, gave the game its name."
+    },
+    "read": [
+      "On 22 February 1980, at the Winter Olympics in Lake Placid, New York, the United States played the Soviet Union at ice hockey in the Olympic Center. The American team were mostly college players, the youngest the country had ever sent. Less than two weeks before, the Soviets had beaten them 10–3 at Madison Square Garden.",
+      "The coach was Herb Brooks. The Soviet Union had invaded Afghanistan two months earlier. The Soviets went ahead three times, and three times the Americans drew level; Mark Johnson scored twice. With exactly ten minutes left, the captain, Mike Eruzione, scored to make it 4–3. In goal, Jim Craig held on.",
+      "As the clock ran out, the ABC commentator Al Michaels said, “Do you believe in miracles? Yes!” ABC showed the game on tape delay that evening. It wasn’t the final: two days later the Americans beat Finland 4–2 to win gold. In 2005 the arena was renamed after Herb Brooks."
+    ],
+    "curator_notes": "Date, Olympic Center, 4–3, goal sequence, Eruzione captain at 10:00 of the third, Michaels’s call, college players and youngest US team, 10–3 exhibition at MSG on 9 Feb, tape delay (5 pm start, ABC wanted 8 pm), Finland 4–2, Afghanistan invasion Dec 1979, renamed Herb Brooks Arena 2005 (Wikipedia: Miracle on Ice). Pinned at Herb Brooks Arena, the 1980 rink inside the Olympic Center (Nominatim). Still to check: Craig’s save count not confirmed, so not given. No free photo of the game found; a public-domain AP photo of Craig with a flag is from 24 Feb (after the Finland game), not used.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "tiger-woods-augusta-1997",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Augusta",
+      "country": "United States",
+      "region": "Augusta National Golf Club",
+      "coordinates": [
+        33.5025,
+        -82.02
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1997,
+    "date": "1997-04-13",
+    "location_thesis": "The 1997 Masters at Augusta National, a Georgia club that admitted its first Black member in 1990, won by a 21-year-old who was the first champion there who wasn’t white.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Tiger Woods wins the Masters",
+      "sport": "Golf",
+      "competition": "The Masters",
+      "venue": "Augusta National Golf Club",
+      "people": [
+        "Tiger Woods",
+        "Tom Kite",
+        "Lee Elder"
+      ],
+      "board": {
+        "top": "The Masters 1997",
+        "score": "−18",
+        "bottom": "Augusta National / 13 Apr 1997"
+      }
+    },
+    "facts": {
+      "historical_context": "Lee Elder became the first Black golfer to play the Masters in 1975. Augusta National admitted its first Black member, Ron Townsend, in 1990.",
+      "cultural_moment": "Woods, 21, won his first major by 12 shots, a Masters record margin.",
+      "why_it_matters": "He was the youngest Masters champion and the first who wasn’t white."
+    },
+    "read": [
+      "On 13 April 1997, Tiger Woods won the Masters at Augusta National Golf Club in Georgia. He was 21. He finished on 270, 18 under par, twelve shots ahead of Tom Kite. It was his first major.",
+      "It didn’t start well. In the first round he took 40 for the front nine, four over par, then came home in 30. Augusta National had admitted its first Black member only in 1990. Lee Elder had become the first Black golfer to play in the Masters in 1975. Elder drove to Augusta to watch Woods win.",
+      "Woods was the youngest Masters champion and the first who wasn’t white. His 270 was a tournament record until Dustin Johnson beat it in 2020. The twelve-shot margin is still the largest in Masters history. About 44 million Americans watched the final round on television, a record for golf."
+    ],
+    "curator_notes": "Dates 10–13 Apr, age 21, 270 (−18), 12 shots over Kite, record margin, youngest and first non-white winner, first-round 40 and 30, 270 record broken by Dustin Johnson 2020, 44 million US viewers (Wikipedia: 1997 Masters Tournament). Elder 1975 and drove to Augusta in 1997 (History.com, NPR, Wikipedia: Lee Elder). Ron Townsend first Black member 1990 (Wikipedia: Augusta National). Coordinates from Wikipedia (Augusta National infobox), as Nominatim couldn’t find the club; roughly the course centre. Still to check: ‘still the largest margin’ is as of the Wikipedia page read today.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "jordan-the-shot-richfield-1989",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Richfield",
+      "country": "United States",
+      "region": "Richfield Coliseum (site), Ohio",
+      "coordinates": [
+        41.24816,
+        -81.59504
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1989,
+    "date": "1989-05-07",
+    "location_thesis": "A playoff decider at the Richfield Coliseum, an arena in open country between Cleveland and Akron. It was torn down in 1999 and the site is now a meadow in a national park.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Jordan’s “The Shot” over Ehlo",
+      "sport": "Basketball",
+      "competition": "NBA Playoffs",
+      "venue": "Richfield Coliseum",
+      "people": [
+        "Michael Jordan",
+        "Craig Ehlo",
+        "Brad Sellers"
+      ],
+      "board": {
+        "top": "NBA Playoffs 1989",
+        "score": "CHI 101–100 CLE",
+        "bottom": "First round, Game 5 / Richfield Coliseum"
+      }
+    },
+    "facts": {
+      "historical_context": "Cleveland had won 57 games in 1988–89 and beaten Chicago in all six regular-season meetings.",
+      "cultural_moment": "With three seconds left and the Bulls a point behind, Jordan hung in the air over Craig Ehlo and scored.",
+      "why_it_matters": "It is one of the best-known shots of Jordan’s career, and his celebration one of its best-known images."
+    },
+    "read": [
+      "On 7 May 1989, the Chicago Bulls played the Cleveland Cavaliers in the deciding fifth game of their first-round playoff series at the Richfield Coliseum in Ohio. With three seconds left, Craig Ehlo drove in for a layup to put Cleveland ahead 100–99.",
+      "Cleveland had won 57 games that season and beaten Chicago all six times they’d met. The Coliseum stood in open country between Cleveland and Akron and had opened in 1974. After a timeout, Brad Sellers threw the ball in to Michael Jordan. Ehlo jumped to block the shot, and Jordan hung in the air until he’d gone past, then shot. It went in. Jordan leapt and punched the air again and again.",
+      "Chicago won 101–100. Jordan scored 44. The Bulls beat the New York Knicks in the next round, then lost to the Detroit Pistons. The Cavaliers left the Coliseum in 1994, and it was torn down in 1999. The site is now a grassy meadow in Cuyahoga Valley National Park."
+    ],
+    "curator_notes": "Three seconds left, Ehlo layup for 100–99, Sellers inbound, 57–25 record, 6–0 season series, celebration, Knicks then Pistons (Wikipedia: The Shot (Bulls–Cavaliers)). Jordan hanging in the air as Ehlo passed (NBA.com). 44 points, 101–100 (Wikipedia, NBA.com). Coliseum at 2923 Streetsboro Rd, opened 1974, Cavs left 1994, demolished Mar–May 1999, site now meadow in the national park (Wikipedia: Richfield Coliseum). Pinned at the OSM feature ‘Former site of Coliseum at Richfield’ (Nominatim), close to Wikipedia’s 41.24528, -81.59389. Still to check: whether the shot beat the buzzer exactly; left as ‘It went in’.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "kobe-81-los-angeles-2006",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Los Angeles",
+      "country": "United States",
+      "region": "Staples Center (now Crypto.com Arena)",
+      "coordinates": [
+        34.043,
+        -118.26714
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2006,
+    "date": "2006-01-22",
+    "location_thesis": "A regular-season Lakers game at the Staples Center in downtown Los Angeles, where Kobe Bryant scored 81 points.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Kobe Bryant scores 81",
+      "sport": "Basketball",
+      "competition": "NBA regular season",
+      "venue": "Staples Center",
+      "people": [
+        "Kobe Bryant",
+        "Phil Jackson"
+      ],
+      "board": {
+        "top": "Lakers v Raptors",
+        "score": "81 PTS",
+        "bottom": "Staples Center / 22 Jan 2006"
+      }
+    },
+    "facts": {
+      "historical_context": "Only Wilt Chamberlain, with 100, had scored more in an NBA game.",
+      "cultural_moment": "Bryant scored 55 in the second half, more than the whole Toronto team, to turn an 18-point deficit into a 122–104 win.",
+      "why_it_matters": "It stood as the second-highest score in NBA history for twenty years."
+    },
+    "read": [
+      "On 22 January 2006, Kobe Bryant scored 81 points for the Los Angeles Lakers against the Toronto Raptors at the Staples Center. The Lakers won 122–104.",
+      "It was an ordinary regular-season game, and for a while it was going badly. The Lakers were 14 points down at half-time and 18 behind in the third quarter. Bryant scored 55 in the second half; the whole Raptors team scored 41. He made 28 of his 46 shots, seven of his 13 three-pointers and 18 of his 20 free throws. The crowd was 18,997.",
+      "Only Wilt Chamberlain, with his 100-point game, had scored more in the NBA. Bryant’s 81 stayed second for twenty years, until Bam Adebayo of the Miami Heat scored 83 in March 2026. Since Christmas Day 2021 the arena has been called Crypto.com Arena."
+    ],
+    "curator_notes": "Date, 122–104, 28/46, 7/13, 18/20, 55–41 second half, 14 down at half and 18 in the third, 18,997, Jackson coach, second only to Chamberlain (Wikipedia: Kobe Bryant’s 81-point game). Adebayo 83 v Washington on 10 Mar 2026 (NPR, ESPN, NBC Sports). Rename effective 25 Dec 2021 (NPR, ABC7). Pinned at Crypto.com Arena (Nominatim). Still to check: nothing major.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "bolt-beijing-2008",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Beijing",
+      "country": "China",
+      "region": "Beijing National Stadium",
+      "coordinates": [
+        39.9914,
+        116.39029
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2008,
+    "date": "2008-08-16",
+    "location_thesis": "The 100 metres final at the 2008 Beijing Olympics, where a 21-year-old Jamaican broke the world record while slowing down.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Usain Bolt runs 9.69",
+      "sport": "Athletics",
+      "competition": "Summer Olympics",
+      "venue": "Beijing National Stadium",
+      "people": [
+        "Usain Bolt",
+        "Richard Thompson",
+        "Walter Dix"
+      ],
+      "board": {
+        "top": "Beijing 2008",
+        "score": "9.69",
+        "bottom": "100 m / Bolt · Thompson · Dix"
+      }
+    },
+    "facts": {
+      "historical_context": "China’s first Olympic Games. Bolt had set the 100 m world record, 9.72, in New York that May.",
+      "cultural_moment": "Bolt spread his arms and slapped his chest before the finish line, with a shoelace untied, and still broke the record.",
+      "why_it_matters": "Jamaica’s first Olympic 100 m title, and the start of Bolt’s run as the fastest man in the world."
+    },
+    "read": [
+      "On 16 August 2008, Usain Bolt won the 100 metres final at the Beijing Olympics in 9.69 seconds, a world record. The race was at the Beijing National Stadium. Bolt was five days short of his 22nd birthday.",
+      "He already held the old record, 9.72, set in New York that May. In Beijing he was clear of the field long before the end. With some way still to run, he spread his arms and slapped his chest, and he was visibly slowing as he crossed the line. One of his shoelaces was untied.",
+      "Richard Thompson of Trinidad and Tobago was second in 9.89, a fifth of a second behind. Some said the celebration had cost Bolt an even faster time. Four days later he won the 200 metres in 19.30, another world record. A year later, in Berlin, he ran the 100 metres in 9.58."
+    ],
+    "curator_notes": "Final 16 Aug 2008; 9.69 WR; old record 9.72 New York 31 May 2008; Thompson 9.89; slowed to celebrate, shoelace untied; Akabusi showboating criticism; 200 m 19.30; Berlin 2009 9.58 (Wikipedia: Usain Bolt; Athletics at the 2008 Summer Olympics – Men’s 100 metres). Born 21 Aug 1986. Still to check: 200 m final date (20 Aug 2008, so ‘four days later’); Bolt’s 4×100 m relay gold from Beijing was later stripped (Nesta Carter doping), not mentioned. Photo: none checked.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "aguero-manchester-2012",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "region": "Etihad Stadium",
+      "coordinates": [
+        53.48314,
+        -2.20053
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2012,
+    "date": "2012-05-13",
+    "location_thesis": "The last day of the 2011–12 Premier League season, when Manchester City won the title in stoppage time, at home, ahead of Manchester United on goal difference.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Agüero’s 93:20 goal",
+      "sport": "Football",
+      "competition": "Premier League",
+      "venue": "Etihad Stadium",
+      "people": [
+        "Sergio Agüero",
+        "Mario Balotelli",
+        "Edin Džeko",
+        "Roberto Mancini"
+      ],
+      "board": {
+        "top": "Premier League 2012",
+        "score": "MCI 3–2 QPR",
+        "bottom": "Etihad Stadium / 13 May 2012"
+      }
+    },
+    "facts": {
+      "historical_context": "City had not been champions since 1968, while their neighbours United had won the league most seasons in between.",
+      "cultural_moment": "Two goals in stoppage time, the second at 93:20, while United had already won at Sunderland.",
+      "why_it_matters": "City’s first league title in 44 years, and the only Premier League title decided on goal difference."
+    },
+    "read": [
+      "On 13 May 2012, the last day of the Premier League season, Manchester City played Queens Park Rangers at the Etihad Stadium. City and Manchester United were level on 86 points. City were well ahead on goal difference, so a win would make them champions.",
+      "Pablo Zabaleta put City ahead before half-time. QPR equalised, had Joey Barton sent off, and then went 2–1 up with ten men. Up at Sunderland, United won 1–0. In the second minute of stoppage time Edin Džeko headed City level. Two minutes later Mario Balotelli passed to Sergio Agüero, who scored. The clock read 93:20.",
+      "City won 3–2. It was their first league title since 1968, and the first Premier League title decided on goal difference. QPR lost but stayed up, because Bolton only drew with Stoke. On the tenth anniversary of the goal, the club unveiled a statue of Agüero."
+    ],
+    "curator_notes": "Goals and minutes (Zabaleta 39, Cissé 48, Mackie 66, Džeko 90+2, Agüero 90+4), Barton red 55, level on 86 points, United 1–0 at Sunderland, first title since 1967–68, Bolton drew 2–2 with Stoke, statue 2022 (Wikipedia: Manchester City F.C. 3–2 Queens Park Rangers F.C.; 2011–12 Manchester City F.C. season); 93:20 and Balotelli assist (theScore, Al Jazeera). Still to check: one source gives 93:30, most say 93:20. ‘12 times in the Premier League era’ in historical_context is from memory, not sourced; check or cut. Photo: none checked.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "leicester-champions-leicester-2016",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Leicester",
+      "country": "United Kingdom",
+      "region": "King Power Stadium",
+      "coordinates": [
+        52.6204,
+        -1.14234
+      ]
+    },
+    "additional_locations": [
+      {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "Stamford Bridge",
+        "coordinates": [
+          51.48169,
+          -0.19103
+        ],
+        "role": "Chelsea 2–2 Tottenham, the result that made Leicester champions"
+      }
+    ],
+    "year_set": 2016,
+    "date": "2016-05-02",
+    "location_thesis": "Leicester City, 5000–1 outsiders, became Premier League champions when Tottenham drew at Chelsea. Pinned at Leicester’s ground, the King Power Stadium, where the season was built and the trophy was lifted five days later; the players watched the decisive game at a private house, which shouldn’t be pinned.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Leicester City are champions",
+      "sport": "Football",
+      "competition": "Premier League",
+      "venue": "King Power Stadium",
+      "people": [
+        "Claudio Ranieri",
+        "Jamie Vardy",
+        "Wes Morgan"
+      ],
+      "board": {
+        "top": "Premier League 2016",
+        "score": "5000–1",
+        "bottom": "Champions / King Power Stadium"
+      }
+    },
+    "facts": {
+      "historical_context": "A year earlier Leicester had spent four and a half months bottom of the table before saving themselves.",
+      "cultural_moment": "The squad watched Chelsea against Tottenham at Jamie Vardy’s house and celebrated there when Chelsea drew 2–2.",
+      "why_it_matters": "Bookmakers had made them 5000–1 to win the league. It is usually counted among the biggest upsets in English sport."
+    },
+    "read": [
+      "On the night of 2 May 2016, Leicester City became champions of England without playing. At Stamford Bridge in London, Tottenham, the only team who could still catch them, led Chelsea 2–0 at half-time. Chelsea came back to draw 2–2. Leicester’s players were watching on television at Jamie Vardy’s house, and the party started there.",
+      "Before the season, bookmakers had put Leicester’s chances of winning the league at 5000–1. The season before, they had spent four and a half months at the bottom of the table, then won seven of their last nine games to stay up. Their manager now was Claudio Ranieri. Vardy scored in 11 Premier League games in a row, a record.",
+      "Five days later, at their own ground, the King Power Stadium, Leicester beat Everton 3–1, and Vardy scored twice. Afterwards the captain, Wes Morgan, lifted the trophy. Leicester finished with 81 points and lost only three league games all season."
+    ],
+    "curator_notes": "Pinned at King Power Stadium: the title was settled at Stamford Bridge (added as an additional location) and celebrated at Vardy’s private home (Melton Mowbray per ESPN; not pinned). 5000–1, 81 points, 3 defeats, Vardy 11-game record, Everton 3–1 on 7 May (Wikipedia: 2015–16 Leicester City F.C. season); 2014–15 bottom for four and a half months, 7 wins from last 9, finished 14th (Wikipedia: 2014–15 season); Vardy’s house (Sky Sports, ITV, Irish Examiner); trophy lifted by Wes Morgan after Everton game at King Power (Sky Sports, ITV). Still to check: Sky says Morgan and Ranieri lifted it together, others say Morgan; ‘usually counted among the biggest upsets’ in facts is a judgement, not sourced. Ranieri replaced Nigel Pearson in summer 2015 (not confirmed in a source read, so read says only ‘Their manager now was’). Photo: none checked.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "cameroon-argentina-milan-1990",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Milan",
+      "country": "Italy",
+      "region": "San Siro (Stadio Giuseppe Meazza)",
+      "coordinates": [
+        45.4782,
+        9.12396
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1990,
+    "date": "1990-06-08",
+    "location_thesis": "The opening match of the 1990 World Cup, where Cameroon beat the holders, Argentina, with nine men, at the start of the run that made Roger Milla famous.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Cameroon beat Argentina",
+      "sport": "Football",
+      "competition": "FIFA World Cup",
+      "venue": "San Siro",
+      "people": [
+        "François Omam-Biyik",
+        "Roger Milla",
+        "André Kana-Biyik",
+        "Benjamin Massing"
+      ],
+      "board": {
+        "top": "Italia 90",
+        "score": "ARG 0–1 CMR",
+        "bottom": "Opening match / San Siro"
+      }
+    },
+    "facts": {
+      "historical_context": "Argentina were the world champions. No African team had ever reached a World Cup quarter-final.",
+      "cultural_moment": "Cameroon won with nine men; Roger Milla, 38, came on near the end, back from international retirement at the president’s request.",
+      "why_it_matters": "Cameroon went on to become the first African team in a World Cup quarter-final."
+    },
+    "read": [
+      "On 8 June 1990 the World Cup opened at the San Siro in Milan, in front of 73,780 people. Argentina, the holders, played Cameroon. Cameroon won 1–0.",
+      "Cameroon had André Kana-Biyik sent off after 61 minutes. Six minutes later François Omam-Biyik scored the only goal. Benjamin Massing was sent off near the end, so they finished with nine men. Roger Milla, who was 38, came on for the last ten minutes. He had retired from international football in 1988, but Cameroon’s president, Paul Biya, had phoned and asked him to come back.",
+      "Cameroon won their group. Milla scored four goals in the tournament, all as a substitute, and danced at the corner flag after each one. Cameroon became the first African team to reach a World Cup quarter-final, where they lost 3–2 to England after extra time. Argentina recovered and reached the final."
+    ],
+    "curator_notes": "Score, minutes, red cards (61, 88), Milla on 81 for Makanaky, attendance 73,780 (Wikipedia: 1990 FIFA World Cup Group B); Milla aged 38, retired 1988, Biya’s call, four goals as substitute, corner-flag dance, first African quarter-finalists, lost 3–2 to England aet (Wikipedia: Roger Milla); opening match in Milan, Argentina runners-up (Wikipedia: 1990 FIFA World Cup). Milla did not score in this match; the moment is pinned here because it began Cameroon’s run. Still to check: Maradona played (left out of the read because not confirmed in a source read). Photo: none checked.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "suarez-handball-johannesburg-2010",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "region": "Soccer City (FNB Stadium)",
+      "coordinates": [
+        -26.23471,
+        27.98264
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2010,
+    "date": "2010-07-02",
+    "location_thesis": "A World Cup quarter-final at the first World Cup held in Africa, where a Uruguay player’s handball on the line stopped Ghana becoming the first African semi-finalists.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Suárez’s handball against Ghana",
+      "sport": "Football",
+      "competition": "FIFA World Cup",
+      "venue": "Soccer City",
+      "people": [
+        "Luis Suárez",
+        "Asamoah Gyan",
+        "Dominic Adiyiah",
+        "Sebastián Abreu"
+      ],
+      "board": {
+        "top": "World Cup 2010",
+        "score": "URU 1–1 GHA",
+        "bottom": "Quarter-final / Uruguay won 4–2 on pens"
+      }
+    },
+    "facts": {
+      "historical_context": "The first World Cup in Africa. No African team had reached a semi-final.",
+      "cultural_moment": "In the last seconds of extra time Suárez kept out a header with his hand; Gyan hit the bar with the penalty.",
+      "why_it_matters": "A goal would have put Ghana in the semi-finals. Suárez has been a hated figure in Ghana since."
+    },
+    "read": [
+      "On 2 July 2010, Uruguay played Ghana in a World Cup quarter-final at Soccer City in Johannesburg, in front of 84,017 people. It was the first World Cup held in Africa.",
+      "Sulley Muntari put Ghana ahead just before half-time, and Diego Forlán equalised with a free kick. In the last seconds of extra time, Luis Suárez blocked a shot on his goal line, then knocked Dominic Adiyiah’s header away with his hand. He was sent off and Ghana were given a penalty. A goal would have made them the first African team in a World Cup semi-final. Asamoah Gyan hit the crossbar.",
+      "Uruguay won the shoot-out 4–2. Gyan scored his kick this time, but John Mensah and Adiyiah were both saved, and Sebastián Abreu chipped the winning penalty. Suárez was banned for the semi-final. Afterwards he said, “The Hand of God now belongs to me.”"
+    ],
+    "curator_notes": "Date, venue, attendance 84,017, Muntari/Forlán, Appiah shot blocked then Adiyiah header handled, Benquerença, Gyan crossbar, shoot-out 4–2, Mensah and Adiyiah saved, Abreu’s chipped penalty, ‘first African semi-finalist’ (ESPN Africa ‘Classic clashes’; Sky Sports match log); Suárez quote and semi-final ban (Sports Illustrated; quote is a translation from Spanish). ‘First World Cup held in Africa’ is general knowledge, not from a source read. Still to check: ESPN reports a referee analyst’s claim that Appiah was offside before the handball; left out. ‘Hated figure in Ghana’ in facts follows ESPN; soften if needed. Photo: none checked.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "ronaldinho-ovation-madrid-2005",
+    "kind": "sport",
+    "primary_location": {
+      "city": "Madrid",
+      "country": "Spain",
+      "region": "Santiago Bernabéu",
+      "coordinates": [
+        40.45304,
+        -3.6882
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2005,
+    "date": "2005-11-19",
+    "location_thesis": "El Clásico at Real Madrid’s ground, where the home crowd stood to applaud a Barcelona player.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Ronaldinho applauded at the Bernabéu",
+      "sport": "Football",
+      "competition": "La Liga",
+      "venue": "Santiago Bernabéu",
+      "people": [
+        "Ronaldinho",
+        "Samuel Eto’o",
+        "Sergio Ramos",
+        "Iker Casillas"
+      ],
+      "board": {
+        "top": "El Clásico 2005",
+        "score": "RMA 0–3 BAR",
+        "bottom": "Santiago Bernabéu / 19 Nov 2005"
+      }
+    },
+    "facts": {
+      "historical_context": "Real Madrid’s ‘Galácticos’ side of expensive stars, against a Barcelona team built around Ronaldinho.",
+      "cultural_moment": "After Ronaldinho’s second goal, parts of the Madrid crowd stood and applauded him.",
+      "why_it_matters": "Only Diego Maradona, in 1983, had been given that as a Barcelona player at the Bernabéu."
+    },
+    "read": [
+      "On 19 November 2005, Barcelona played Real Madrid at the Santiago Bernabéu and won 3–0. Samuel Eto’o scored first. Ronaldinho scored the other two.",
+      "It came in the same week that Ronaldinho was named European Footballer of the Year, on top of being FIFA’s World Player of the Year. Around the hour mark he ran past Sergio Ramos, who ended up on the floor, and beat Iker Casillas at the near post. Seventeen minutes later he got past Ramos again and slid the ball into the other corner.",
+      "As he celebrated the second goal, parts of the Madrid crowd stood and applauded. The last Barcelona player to get that at the Bernabéu was Diego Maradona, in 1983. Ronaldinho said later, “I will never forget this because it is very rare for any footballer to be applauded in this way by the opposition fans.”"
+    ],
+    "curator_notes": "Score and scorers (Eto’o 15, Ronaldinho 59 and 75 per Wikipedia 2005–06 Real Madrid CF season); standing ovation (FC Barcelona ‘On this day’); Maradona 1983 precedent and Ronaldinho quote (Wikipedia: Ronaldinho); goal descriptions, 17 minutes apart, award that week, Galácticos (Planet Football). Still to check: minutes differ (75 vs 77; Planet Football says 17 minutes after the first, so 59 and 76); whether the whole ground or ‘sections’ stood — read says ‘parts’. Ballon d’Or 2005 was announced around 28 Nov per memory; Planet Football says ‘the week’, so check exact timing. Photo: none checked.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "senna-interlagos-sao-paulo-1991",
+    "kind": "sport",
+    "primary_location": {
+      "city": "São Paulo",
+      "country": "Brazil",
+      "region": "Autódromo José Carlos Pace (Interlagos)",
+      "coordinates": [
+        -23.70182,
+        -46.69692
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 1991,
+    "date": "1991-03-24",
+    "location_thesis": "The 1991 Brazilian Grand Prix at Interlagos, where Ayrton Senna won his home race for the first time.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Senna wins at home",
+      "sport": "Formula One",
+      "competition": "Brazilian Grand Prix",
+      "venue": "Interlagos",
+      "people": [
+        "Ayrton Senna",
+        "Riccardo Patrese",
+        "Gerhard Berger"
+      ],
+      "board": {
+        "top": "Brazilian GP 1991",
+        "score": "SENNA P1",
+        "bottom": "Interlagos / 24 Mar 1991"
+      }
+    },
+    "facts": {
+      "historical_context": "Senna was born and raised in São Paulo, and had never won his home race.",
+      "cultural_moment": "He finished with only sixth gear working and had to be lifted out of the car.",
+      "why_it_matters": "His first home win, in his eighth Formula One season, in the year he won his third world title."
+    },
+    "read": [
+      "On 24 March 1991, Ayrton Senna won the Brazilian Grand Prix at Interlagos, in São Paulo, the city where he was born and grew up. It was his eighth season in Formula One, and the first time he had won his home race.",
+      "He started from pole in his McLaren and led. During the race his gearbox began to fail. He lost fourth gear, then fifth, then third, and had to hold it in sixth, even through the slow corners, where he nearly stalled several times. Rain fell late in the race. He held on to win the 71 laps by 2.9 seconds from Riccardo Patrese.",
+      "After the finish he had to be lifted out of the car, exhausted, and was driven to the podium in the medical car. There he could barely lift the trophy. His teammate Gerhard Berger was third. Later that year Senna won his third world championship."
+    ],
+    "curator_notes": "Date, 71 laps, pole, eighth season, first home win, lost 4th/5th/3rd and held 6th, nearly stalled, lifted from car, medical car to podium, barely lifted trophy, 2.9 s from Patrese, Berger third, rain later (Wikipedia: 1991 Brazilian Grand Prix); born São Paulo, McLaren 1988–93, third title 1991 (Wikipedia: Ayrton Senna). Still to check: ‘led’ from start (Wikipedia says won from pole; confirm he led throughout); whether rain fell in the final laps specifically (source only says ‘rainy later’). Pinned at the circuit; span widened for the track. Photo: none checked.",
+    "read_draft": true,
+    "draft": true
+  },
+  {
+    "id": "osaka-us-open-new-york-2018",
+    "kind": "sport",
+    "primary_location": {
+      "city": "New York",
+      "country": "United States",
+      "region": "Arthur Ashe Stadium",
+      "coordinates": [
+        40.7499,
+        -73.84704
+      ]
+    },
+    "additional_locations": [],
+    "year_set": 2018,
+    "date": "2018-09-08",
+    "location_thesis": "The 2018 US Open women’s final, where a 20-year-old from Japan beat Serena Williams in a match overshadowed by a row with the umpire.",
+    "category": "cultural_classic",
+    "event": {
+      "title": "Osaka beats Serena Williams",
+      "sport": "Tennis",
+      "competition": "US Open",
+      "venue": "Arthur Ashe Stadium",
+      "people": [
+        "Naomi Osaka",
+        "Serena Williams",
+        "Carlos Ramos"
+      ],
+      "board": {
+        "top": "US Open 2018",
+        "score": "6–2 6–4",
+        "bottom": "Women’s final / Arthur Ashe Stadium"
+      }
+    },
+    "facts": {
+      "historical_context": "Williams was one title short of Margaret Court’s record of 24 Grand Slam singles titles.",
+      "cultural_moment": "Three code violations against Williams in the second set, and a trophy ceremony where the crowd booed and Osaka cried.",
+      "why_it_matters": "The first Grand Slam singles title won by a player from Japan."
+    },
+    "read": [
+      "On 8 September 2018, Naomi Osaka beat Serena Williams 6–2, 6–4 in the US Open final at Arthur Ashe Stadium in New York. Osaka was 20. She became the first player from Japan to win a Grand Slam singles title.",
+      "Williams was trying to equal Margaret Court’s record of 24 Grand Slam titles. In the second set the umpire, Carlos Ramos, gave her a warning for coaching, after her coach, Patrick Mouratoglou, gestured to her from the stands. Williams said she had never cheated. Later she smashed her racket, which cost her a point, and then called Ramos a “thief”, which cost her a game and put Osaka 5–3 up. Mouratoglou admitted afterwards that he had been coaching, but said he didn’t think Williams had seen it.",
+      "At the trophy ceremony the crowd booed and Osaka cried. Williams put an arm round her and said she had deserved to win. Williams was fined $17,000 for the three violations. Four months later Osaka won the Australian Open and became world No. 1."
+    ],
+    "curator_notes": "Score, seeds, Court record, three violations, Mouratoglou admission, booing (Wikipedia: 2018 US Open – Women’s singles final); fine breakdown $4,000/$3,000/$10,000, ‘thief’ put Osaka 5–3 up, Williams comforted Osaka, first Japanese Grand Slam singles champion (PBS NewsHour/AP); 2019 Australian Open and No. 1 (Wikipedia: Naomi Osaka). Age 20 worked out from birth date 16 Oct 1997. The read states the rulings and both sides without taking one; Williams argued afterwards that male players were not treated the same way, and many disagreed about Ramos’s calls — not in the read because no source read covered it in detail. Still to check: ‘said she had deserved to win’ comes from a search summary of CBS coverage, confirm wording. Photo: none checked.",
+    "read_draft": true,
+    "draft": true
   }
 ]
