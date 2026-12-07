@@ -2,7 +2,7 @@
 
 A daily app about moments in film, sport and music. Each moment is one thing that happened in one place, in one year.
 
-Everyone sees the same moment on the same day. There’s also a daily guessing game and Save one, which shows films or albums from a year and asks you to keep one.
+Everyone sees the same moment on the same day. There’s also Save one, which shows films or albums from a year and asks you to keep one. The web app also has a daily guessing game; the iOS app dropped it.
 
 The web app is live at https://takeatrip.up.railway.app. It’s the testbed: what works there goes into the iOS app.
 
